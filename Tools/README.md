@@ -42,7 +42,7 @@ QuickGameStudio 的**游戏制作工具集**。放"服务于小游戏快速开�
 ## 美术软件与 MCP（外部工具）
 
 这些是**桌面软件 + 配套 MCP 服务器**，不是仓库内工程，因此**不进上面的 manifest 索引**
-（`gf.mjs` 会校验 `path` 真实存在，外部软件没有仓内路径）。MCP 统一配在用户级 `~/.pi/agent/mcp.json`。
+（`gf.mjs` 会校验 `path` 真实存在，外部软件没有仓内路径）。MCP 由使用者在自己的 MCP 客户端中配置，本仓库不内置客户端配置文件。
 
 | 软件 | 用途 | 安装位置 | MCP 名 | 备注 |
 |------|------|----------|--------|------|
@@ -64,7 +64,7 @@ kritapilot snapshot out.png # 把当前画布存成 PNG
 ```
 
 - 安装：`pip install kritapilot` → 关着 Krita 跑一次 `kritapilot install`（装插件并在 `kritarc` 里启用）。
-- MCP 配置（已写入 `~/.pi/agent/mcp.json`）：
+- MCP 配置示例（在兼容 MCP 的客户端里注册）：
   `command = <Python311>\Scripts\kritapilot.exe`，`args = ["--transport", "stdio"]`。
 - 用哪个：像素 → Aseprite；3D → Blender；精确硬表面 → Sculta；**手绘/厚涂/背景插画 → Krita**。
 
@@ -95,4 +95,4 @@ kritapilot snapshot out.png # 把当前画布存成 PNG
 3. **外部依赖保留整份源码副本**：外部包/框架以**完整源码**形式入库放在 [`../Packages/`](../Packages/)（`../Packages/manifest.json` 仅作清单），不使用包管理器只拉引用。副本目录的 `README.md` 必须标注：来源 URL、来源 commit、同步方向（谁向谁同步）。
 4. **一目录一工程**：每个工具目录自带构建入口（`package.json` / `.csproj` / `.slnx`），不依赖仓库根的脚本；启动脚本用 `%~dp0` 定位自身，保证整体搬目录后仍可用。
 5. **命名**：目录名用 PascalCase 工具名；命令行脚本用 `gen_<对象>.<语言>`（生成类）或 `<校验项>_check.*`（校验类）。
-6. **生成器只生成，不改注册表**：脚手架把工程铺到 `GamePrograms/` 后，`GamePrograms/README.md` 的登记仍由开发者按槽位规则 G-004 手写——工具不代改 `developerOnly` 文件。
+6. **生成器只生成，不改注册表**：脚手架把工程铺到 `GamePrograms/` 后，在 `GamePrograms/manifest.json` 登记一条并运行 `node Tools/gf.mjs programs` 派生索引表——工具不代改 `developerOnly` 文件。

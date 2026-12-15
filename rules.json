@@ -1,5 +1,5 @@
 {
-  "note": "QuickGameStudio 顶级规则条款的唯一真相源。规则正文只写在这里，AGENTS.md / README 只做引用，不复制条款。通用编码规范（语言偏好、注释、C# 语法限制、禁止测试代码）以 ~/.agent/AGENTS.md 为准，本文件不重复，避免双写漂移。doc / developerOnly 的路径一律相对仓库根。",
+  "note": "QuickGameStudio 顶级规则条款的唯一真相源。规则正文只写在这里，AGENTS.md / README 只做引用，不复制条款。通用编码规范（语言偏好、注释、C# 语法限制、禁止测试代码）以 docs/CODING-STANDARDS.md 为准，本文件不重复，避免双写漂移。doc / developerOnly 的路径一律相对仓库根。",
   "version": 2,
   "levels": {
     "must": "硬约束：违反即视为错误，需要修改后才算完成",
@@ -87,8 +87,8 @@
       "id": "R-012",
       "level": "must",
       "title": "通用编码规范不在此重复",
-      "text": "语言偏好、注释即文档要求、Unity 不支持的现代 C# 特性、禁止测试代码等通用规范，统一以 ~/.agent/AGENTS.md 为准；本文件只收本仓库专属条款，不再抄一份。",
-      "doc": "~/.agent/AGENTS.md"
+      "text": "语言偏好、注释即文档要求、Unity 不支持的现代 C# 特性、禁止测试代码等通用规范，统一以 docs/CODING-STANDARDS.md 为准；本文件只收本仓库专属条款，不再抄一份。",
+      "doc": "docs/CODING-STANDARDS.md"
     },
     {
       "id": "R-013",

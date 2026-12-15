@@ -87,6 +87,7 @@ QuickGameStudio/
 | [`Tools/README.md`](./Tools/README.md) | 工具目录划分、manifest 字段、准入规则 |
 | [`GamePrograms/README.md`](./GamePrograms/README.md) | 游戏工程槽位规则与新建方式 |
 | [`Packages/README.md`](./Packages/README.md) | 外部依赖副本来源、同步流程与能力速查 |
+| [`docs/CODING-STANDARDS.md`](./docs/CODING-STANDARDS.md) | 通用编码规范（语言偏好、注释即文档、C#/Unity 兼容性、禁止测试代码等） |
 | [`Tools/Cli/GameGen/TEMPLATE-SPEC.md`](./Tools/Cli/GameGen/TEMPLATE-SPEC.md) | 模板五层结构、内核契约、相机/时间/对象池/竖屏 UI 细则 |
 
 ## 装配

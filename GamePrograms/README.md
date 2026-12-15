@@ -39,6 +39,7 @@ npm run dev
 | [仙途副本](./xiuxian-dungeon/) | 竖屏 3D 动作 · 45° 固定视角打 Boss，自动普攻 + 三个主动技能，走位躲冲撞（联机待接） | 3D | 动作 | 4460 | `cd GamePrograms/xiuxian-dungeon && npm run dev`（<http://localhost:4460>） | 原型 |
 | [修仙路](./xiuxian-path/) | 2D 俯视 · 打坐修炼 + 下山打怪双轨，串起背包 / 属性 / 任务 / 奖励四个系统，进度存服务端 data/save.json | 2D | 冒险 | 4470 | `cd GamePrograms/xiuxian-path && npm run dev`（<http://localhost:4470>） | 原型 |
 | [问心](./xiuxian-story/) | 2D 剧情短篇 · 道心/修为/灵石三条数值驱动的分支剧情，3 结局；剧本是数据（public/data/story.json），由 StoryStudio 编辑 | 2D | 剧情 | 4480 | `cd GamePrograms/xiuxian-story && npm run dev`（<http://localhost:4480>） | 原型 |
+| [问道九州](./xiuxian-world/) | 横屏 3D 固定 45° 俯视 · 修仙题材小服级 MMO 探索原型：JSON 数据驱动任务链 / 背包装备 / 技能与妖物 AI / SSE+POST 联机 / 玩家存档 | 3D | MMO | 4490 | `cd GamePrograms/xiuxian-world && npm run dev`（<http://localhost:4490>） | 原型 |
 
 <!-- gf:index:end -->
 

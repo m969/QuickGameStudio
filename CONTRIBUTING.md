@@ -22,9 +22,10 @@
 
 - `rules.json`、`AGENTS.md`
 - `Tools/manifest.json`、`Packages/manifest.json`
-- `GamePrograms/manifest.json`、`GamePrograms/rules.json`、`GamePrograms/README.md`
+- `GamePrograms/rules.json`、`GamePrograms/README.md`
 
-索引表（`Tools/README.md` 与 `GamePrograms/README.md` 的生成区段）由 `Tools/gf.mjs` 派生，也请不要手改。
+`GamePrograms/manifest.json` 可直接在 PR 中登记游戏工程；新增 / 改名后请运行 `node Tools/gf.mjs programs` 派生索引表。
+索引表（`Tools/README.md` 与 `GamePrograms/README.md` 的生成区段）由 `Tools/gf.mjs` 派生，请不要手改。
 
 ## 提交前自检
 

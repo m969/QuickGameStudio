@@ -9,7 +9,7 @@
 | 本仓库专属的顶级条款（槽位契约、工具准入、命名、产物归属等） | [`rules.json`](./rules.json)（仓库根） |
 | 装进 `GamePrograms/` 的游戏工程需遵守的槽位规则 | [`GamePrograms/rules.json`](./GamePrograms/rules.json) |
 | 游戏工程注册表与准入（索引表来源） | [`GamePrograms/manifest.json`](./GamePrograms/manifest.json)、[`GamePrograms/README.md`](./GamePrograms/README.md) |
-| 通用编码规范（中文回复、注释即文档、Unity 不支持的现代 C# 特性、禁止测试代码等） | `~/.agent/AGENTS.md`，本仓库不重复 |
+| 通用编码规范（中文回复、注释即文档、Unity 不支持的现代 C# 特性、禁止测试代码等） | [`docs/CODING-STANDARDS.md`](./docs/CODING-STANDARDS.md)，本仓库不重复 |
 | 框架定位与槽位说明（叙述性文档） | [`README.md`](./README.md) |
 | 工具槽注册表与准入规则 | [`Tools/manifest.json`](./Tools/manifest.json)、[`Tools/README.md`](./Tools/README.md) |
 | GameGen 模板规范（五层结构、内核纯净、改动过校验） | `rules.json` 的 R-013 ~ R-015；细则见 [`Tools/Cli/GameGen/TEMPLATE-SPEC.md`](./Tools/Cli/GameGen/TEMPLATE-SPEC.md) |

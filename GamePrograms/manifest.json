@@ -61,6 +61,16 @@
       "port": 4480,
       "start": "npm run dev",
       "status": "prototype"
+    },
+    "xiuxian-world": {
+      "title": "问道九州",
+      "path": "xiuxian-world",
+      "purpose": "横屏 3D 固定 45° 俯视 · 修仙题材小服级 MMO 探索原型：JSON 数据驱动任务链 / 背包装备 / 技能与妖物 AI / SSE+POST 联机 / 玩家存档",
+      "engine": "3d",
+      "category": "MMO",
+      "port": 4490,
+      "start": "npm run dev",
+      "status": "prototype"
     }
   }
 }

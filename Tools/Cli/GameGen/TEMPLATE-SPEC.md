@@ -230,7 +230,7 @@ node Tools/Cli/GameGen/template_spec_check.mjs --all     # 全部模板
 | 项 | 参考工程 | 本规范 | 原因 |
 |---|---|---|---|
 | 语言/构建 | 纯 JS，import map 直跑 ESM，无打包器 | TypeScript + Vite | 内核契约靠类型约束；且与既有模板一致 |
-| 测试 | `test/*.test.js` + `scripts/simulate.js` | **不提供** | 本仓 `~/.agent/AGENTS.md` 禁止测试代码与测试流程 |
+| 测试 | `test/*.test.js` + `scripts/simulate.js` | **不提供** | 本仓 [`docs/CODING-STANDARDS.md`](../../../docs/CODING-STANDARDS.md) 禁止测试代码与测试流程 |
 | 多区域 | `kernel` 内三区域（city/sect/wild） | 单场景；需要时在 `kernel` 内加 `zone` 字段 | 小游戏先做单场景，加区域不改分层 |
 | 代码校验 | `node --check` 逐文件 | `tsc --noEmit` | TS 的静态检查已覆盖语法与类型 |
 

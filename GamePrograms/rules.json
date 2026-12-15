@@ -59,7 +59,6 @@
     }
   ],
   "developerOnly": [
-    "GamePrograms/manifest.json",
     "GamePrograms/rules.json",
     "GamePrograms/README.md"
   ]
