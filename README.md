@@ -14,13 +14,17 @@
 
 ## 界面预览
 
-<img src="./docs/assets/xiuxian-world.jpg" alt="问道九州" width="820" />
+<img src="./docs/assets/playstudio-xiuxian-world.png" alt="问道九州 · PlayStudio 横屏试玩" width="820" />
 
-《问道九州》：横屏固定 45° 俯视的修仙题材小服级 MMO 探索原型（示例游戏，五层结构 + SSE/POST 联机）。
+《问道九州》：横屏固定 45° 俯视的修仙题材小服级 MMO 探索原型（示例游戏，五层结构 + SSE/POST 联机），上图通过 PlayStudio 的「横屏 844×390」预设打开。
 
 <img src="./docs/assets/studiolauncher.png" alt="StudioLauncher 启动器" width="820" />
 
 StudioLauncher：本地游戏与编辑器的卡片式入口，一键启停、打开与跳转试玩 / 编辑器。
+
+<img src="./docs/assets/template-mall.png" alt="StudioLauncher 模板商城" width="820" />
+
+模板商城：拉取远程模板索引，把成品工程整包 zip 安装为新的游戏工程。
 
 <img src="./docs/assets/playstudio.png" alt="PlayStudio 试玩台" width="820" />
 
