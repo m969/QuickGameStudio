@@ -12,6 +12,16 @@
 - **npm**（各工具 / 游戏工程在自己的目录内安装依赖）
 - 当前工具与启动脚本主要在 **Windows** 下验证（`start-dev.cmd` 使用 `%~dp0` 定位自身）；Node 脚本本身跨平台
 
+## 界面预览
+
+<img src="./docs/assets/xiuxian-world.jpg" alt="问道九州" width="820" />
+
+《问道九州》：横屏固定 45° 俯视的修仙题材小服级 MMO 探索原型（示例游戏，五层结构 + SSE/POST 联机）。
+
+<img src="./docs/assets/quickstudiohub.png" alt="QuickStudioHub 仓库装配工作台" width="820" />
+
+QuickStudioHub：仓库装配工作台，查看三槽位装载、注册表漂移与索引表校验。
+
 ## 快速开始
 
 ```powershell
