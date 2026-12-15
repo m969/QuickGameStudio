@@ -1,0 +1,66 @@
+{
+  "note": "GamePrograms 槽位的局部规则：只约束装进本槽位的游戏工程，条款正文只写在这里。上位规则见 parent（仓库根 rules.json），本文件不重复其中的槽位契约与「游戏工程不反向依赖工具」，只写本槽位内部约定的细节。doc / developerOnly / parent 的路径一律相对仓库根。levels 的含义与上位规则一致。",
+  "version": 2,
+  "scope": "GamePrograms 槽位（游戏工程）",
+  "parent": "rules.json",
+  "levels": {
+    "must": "硬约束：违反即视为错误，需要修改后才算完成",
+    "should": "软约束：偏离时应在回复中说明理由"
+  },
+  "rules": [
+    {
+      "id": "G-001",
+      "level": "must",
+      "title": "工程根直接放在槽位下",
+      "text": "新建游戏工程时把工程根直接放成本目录下的一级子目录（GamePrograms/<工程名>/），不在槽位根散落源码、构建入口文件或临时目录。",
+      "doc": "GamePrograms/README.md"
+    },
+    {
+      "id": "G-002",
+      "level": "must",
+      "title": "自带构建入口",
+      "text": "工程目录内必须有构建入口（package.json / *.csproj / *.slnx 之一），能只在本目录内完成完整构建，不调用仓库根的脚本。",
+      "doc": "README.md"
+    },
+    {
+      "id": "G-003",
+      "level": "must",
+      "title": "可独立构建",
+      "text": "构建不依赖 Tools/ 内工具的运行状态，也不依赖 Packages/ 里其他工程的中间产物；依赖通过工程自身的包清单还原，缺失时能在本目录内装好。",
+      "doc": "README.md"
+    },
+    {
+      "id": "G-004",
+      "level": "must",
+      "title": "登记定位与启动方式",
+      "text": "工程目录内写 README.md 说明定位、构建/启动命令与数据目录；同时在 GamePrograms/manifest.json 的 programs 里登记一条（path / title / purpose / engine / port / category / start / status），GamePrograms/README.md 的「当前装载」索引表由 node Tools/gf.mjs programs 生成（--check 校验），表区不要手改。",
+      "doc": "GamePrograms/README.md"
+    },
+    {
+      "id": "G-005",
+      "level": "should",
+      "title": "接收工具产物",
+      "text": "制作工具的导出结果（资产、配置）落在工程内的固定子目录（如 assets/、data/），具体路径由工具参数决定；工程侧只读取这些文件，不引用 Tools/ 的源码路径或仓库相对路径。",
+      "doc": "Tools/README.md"
+    },
+    {
+      "id": "G-006",
+      "level": "must",
+      "title": "槽位根保持干净",
+      "text": "GamePrograms/ 根只放工程目录、本规则文件与 README.md；构建产物、缓存、临时文件由工程自身与根 .gitignore 覆盖，不入库。",
+      "doc": ".gitignore"
+    },
+    {
+      "id": "G-007",
+      "level": "should",
+      "title": "新工程默认走五层模板",
+      "text": "新建小游戏工程默认用 node Tools/Cli/GameGen/gen_game.mjs --name <工程名> [--template game-2d|game-3d] 生成，得到五层结构（kernel / present / render / client / server）。手工新建或从外部装入的工程可以不满足五层，但必须在工程 README 里写明结构、来源与不采用模板的理由。",
+      "doc": "Tools/Cli/GameGen/TEMPLATE-SPEC.md"
+    }
+  ],
+  "developerOnly": [
+    "GamePrograms/manifest.json",
+    "GamePrograms/rules.json",
+    "GamePrograms/README.md"
+  ]
+}

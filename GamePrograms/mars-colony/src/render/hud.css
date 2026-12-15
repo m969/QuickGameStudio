@@ -1,0 +1,406 @@
+/*
+ * render · HUD 样式
+ *
+ * 布局模型（TEMPLATE-SPEC §8.5）：
+ *   舞台 = 固定设计分辨率 390×844 的等比容器，居中显示，超出部分留边（letterbox）。
+ *   这样任何设备上"顶部数值 / 场景 / 底部建造栏"的相对位置与大小完全一致，
+ *   相机也不必再按宽高比反算（见 src/present/camera.ts）。
+ *   舞台内部一律绝对定位：canvas 打底，UI 叠在上面；只有可点元素开 pointer-events。
+ *
+ * 其他约定：
+ *   - 根容器 100dvh，不用 100vh（移动端地址栏会顶掉底部）
+ *   - 四周留 safe-area，刘海与手势条不挡内容
+ *   - 卡片与按钮最小 44px，主按钮胶囊形
+ *   - touch-action: none 只给画布，不掐死整页
+ */
+:root {
+    /* 火星主题：纸白面板 + 铁锈与青绿，与 3D 场景的淡橙天空 / 红沙地表配套。 */
+    color-scheme: light;
+    --bg: #6d3a26;
+    --stage: #e8b98d;
+    --panel: rgba(255, 252, 245, 0.94);
+    --line: rgba(90, 70, 50, 0.18);
+    --text: #3a2d20;
+    --muted: rgba(58, 45, 32, 0.58);
+    --gold: #b9761f;
+    /* 铁锈红：火星语义的强调色。 */
+    --rust: #a8452a;
+    --accent: #2f8f92;
+    --bad: #c0392b;
+    /* 面板阴影在亮底上要更轻，否则显脏。 */
+    --shadow: 0 2px 10px rgba(70, 50, 30, 0.12);
+    /* 设计分辨率：改这里同时要改 camera.ts 的 DESIGN_W/H。 */
+    --design-w: 390;
+    --design-h: 844;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", sans-serif;
+    overflow: hidden;
+}
+
+/* 窗口比舞台大时，舞台居中、四周是 --bg 的留边。 */
+body {
+    display: grid;
+    place-items: center;
+    height: 100dvh;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * 舞台：宽 = min(视口宽, 视口高 × 设计宽高比)，高度由 aspect-ratio 推出来。
+ * 这样窗口无论怎么变，舞台始终保持 390:844，游戏内部看到的画面完全一致。
+ */
+#stage {
+    position: relative;
+    width: min(100vw, calc(100dvh * var(--design-w) / var(--design-h)));
+    aspect-ratio: var(--design-w) / var(--design-h);
+    max-height: 100dvh;
+    overflow: hidden;
+    background: var(--stage);
+    /* 真机上留出刘海/手势条；桌面浏览器里 env() 解析为 0，不影响布局。 */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: border-box;
+}
+
+/* ---- 画布：打底层 ---- */
+#game {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+/* ---- 顶部数值区：两行，金币/星级一行，评分/游客/建筑一行 ---- */
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 14px 11px;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 253, 248, 0.92), rgba(255, 253, 248, 0));
+}
+
+#hud .row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+#hud .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#hud .stat strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+#hud-coins-block strong {
+    color: var(--gold);
+}
+
+/* 星级：实心 + 空心，金色。 */
+#hud .stars {
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+/* 事件徽标：沙尘暴红、考察团青、平时灰。 */
+#hud-event {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+#hud-event.alert {
+    color: var(--bad);
+    font-weight: 600;
+}
+
+#hud-event.boost {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* 访客多于补给位、或氧气见底时标红。 */
+#hud-tourists-block.overloaded strong,
+#hud-oxygen-block.overloaded strong {
+    color: var(--bad);
+}
+
+/* 顶部右侧的小按钮组：导出 / 导入 / 重开。 */
+#export,
+#import,
+#reset {
+    min-height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    color: var(--muted);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+/* 第一个按钮把整组推到右边。 */
+#hud .row:first-child #export {
+    margin-left: auto;
+}
+
+#hud-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 1;
+    height: 3px;
+    background: rgba(90, 70, 50, 0.14);
+}
+
+#hud-progress-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.15s linear;
+}
+
+/* ---- 底部建造栏 ---- */
+#catalog {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 8px 10px 12px;
+    background: linear-gradient(0deg, rgba(255, 253, 248, 0.96), rgba(255, 253, 248, 0.7));
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 62px;
+    padding: 8px 4px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color 0.12s, transform 0.12s, background 0.12s;
+}
+
+.card:active {
+    transform: scale(0.97);
+}
+
+.card.active {
+    border-color: var(--accent);
+    background: rgba(47, 143, 146, 0.14);
+    box-shadow: 0 0 0 2px rgba(47, 143, 146, 0.18);
+}
+
+/* 金币不够只是变灰，仍可点——点了要给"金币不足"的提示。 */
+.card.poor {
+    opacity: 0.45;
+}
+
+.card-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.card-cost {
+    font-size: 13px;
+    color: var(--gold);
+}
+
+/* 文案必须单行：桌面预览时舞台会被缩得很窄，折行会把卡片撑高。 */
+.card-rate {
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.card.locked {
+    opacity: 0.4;
+    border-style: dashed;
+}
+
+.card.locked .card-cost {
+    color: var(--muted);
+}
+
+/* ---- 选中建筑的拆除条 ---- */
+#selection-bar {
+    position: absolute;
+    left: 50%;
+    bottom: 92px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 6px 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    font-size: 13px;
+    transform: translateX(-50%);
+}
+
+#selection-bar[hidden] {
+    display: none;
+}
+
+#selection-demolish {
+    min-height: 36px;
+    min-width: 44px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(192, 57, 43, 0.12);
+    color: var(--bad);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ---- 建筑头顶进度条（建造 = 金色 / 生产 = 青色） ---- */
+#bar-layer,
+#coin-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#bar-layer {
+    z-index: 1;
+}
+
+#coin-layer {
+    z-index: 3;
+}
+
+.bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 253, 248, 0.9);
+    box-shadow: 0 0 0 1px rgba(70, 50, 30, 0.35);
+    overflow: hidden;
+}
+
+.bar-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: var(--accent);
+}
+
+/* 建造中的条用金色，与生产区分开。 */
+.bar.building .bar-fill {
+    background: #d99b3a;
+}
+
+/* ---- 飞向 HUD 的金币：胶囊 + 金额 ---- */
+.coin {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: #f0b23c;
+    color: #3a2a06;
+    box-shadow: 0 1px 6px rgba(120, 80, 20, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    visibility: hidden;
+    will-change: transform, opacity;
+}
+
+/* ---- 提示 ---- */
+#toast {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 3;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 252, 245, 0.96);
+    box-shadow: var(--shadow);
+    font-size: 14px;
+    /* 空内容 + opacity:0 的胶囊在部分合成器上仍会留下残影，所以用 visibility 彻底不渲染。 */
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(0.94);
+    transition: opacity 0.14s, transform 0.14s, visibility 0.14s;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+#toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/*
+ * 空内容时彻底不渲染：这个胶囊靠 padding 撑出 30×15 的盒子，
+ * 只靠 opacity/visibility 在部分合成路径下仍会被画出来（表现为画面正中一个米色亮斑）。
+ */
+#toast:empty {
+    display: none;
+}
+
+/* ---- 底部操作提示：放在建造栏上方，不压可点区域 ---- */
+#hint {
+    position: absolute;
+    left: 50%;
+    bottom: 100px;
+    z-index: 1;
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    transform: translateX(-50%);
+    pointer-events: none;
+    white-space: nowrap;
+}

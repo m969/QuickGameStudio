@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "realms": [
+    { "id": "lianqi-1", "name": "练气一层", "expToNext": 60, "maxHp": 160, "atk": 14 },
+    { "id": "lianqi-2", "name": "练气二层", "expToNext": 140, "maxHp": 220, "atk": 20 },
+    { "id": "lianqi-3", "name": "练气三层", "expToNext": 260, "maxHp": 300, "atk": 28 },
+    { "id": "zhuji-1", "name": "筑基初期", "expToNext": 420, "maxHp": 400, "atk": 38 },
+    { "id": "zhuji-2", "name": "筑基中期", "expToNext": 0, "maxHp": 540, "atk": 52 }
+  ]
+}

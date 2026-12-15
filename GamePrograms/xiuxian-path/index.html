@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0d14" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>修仙路</title>
+  </head>
+
+  <body>
+    <!-- 游戏画面：Canvas2D 自己画（世界/角色/特效）。 -->
+    <canvas id="game"></canvas>
+
+    <!--
+      界面层：FairyGUI 包 public/ui/XiuxianHud.fui 由 Pixi 渲染到这里的 canvas 上。
+      排版在 ui/gen_project.mjs 定义，界面样式不再用 CSS。
+    -->
+    <div id="gui"></div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

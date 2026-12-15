@@ -1,0 +1,10 @@
+{
+  "realms": [{ "hp": 300, "atk": 20 }, { "hp": 500, "atk": 35 }, { "hp": 800, "atk": 55 }],
+  "skills": [
+    { "cd": 4, "multiplier": 3.5, "reach": 3.2 },
+    { "cd": 6, "multiplier": 2, "reach": 4, "invuln": 0.35 },
+    { "cd": 12, "multiplier": 8, "reach": 3.2 }
+  ],
+  "boss": { "hp": 6000, "recover": 0.9 },
+  "bossSkill": [{ "cd": 8, "warmup": 1, "active": 0.75, "length": 7, "damage": 60, "knockback": 2.2 }]
+}

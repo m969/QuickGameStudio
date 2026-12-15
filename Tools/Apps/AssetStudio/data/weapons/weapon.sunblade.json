@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "weapon.sunblade",
+  "type": "weapon",
+  "name": "日耀长剑",
+  "tags": [
+    "近战",
+    "稀有"
+  ],
+  "model": null,
+  "preview": {
+    "camera": "studio",
+    "pose": "display",
+    "displayTransform": {
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotationDeg": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      }
+    }
+  }
+}

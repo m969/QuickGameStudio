@@ -1,0 +1,194 @@
+/*
+ * PlayStudio · 样式
+ *
+ * 结构：顶栏（地址 + 设备 + 自定义宽高）／舞台（设备框）／底部信息条，三行 grid。
+ * 舞台用 overflow:hidden + grid 居中：设备框按逻辑分辨率渲染，再整体 scale 适配窗口，
+ * 所以窗口怎么变都不会出现滚动条，也不会改变游戏看到的比例。
+ */
+:root {
+    color-scheme: dark;
+    --bg: #080c14;
+    --panel: #121a29;
+    --line: rgba(120, 150, 200, 0.18);
+    --text: #e8eefc;
+    --muted: rgba(232, 238, 252, 0.55);
+    --accent: #4dd0e1;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", sans-serif;
+}
+
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* ---- 顶栏 ---- */
+#bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(18, 26, 41, 0.72);
+}
+
+.group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#bar label {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+#url {
+    width: 216px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(8, 12, 20, 0.9);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+}
+
+#url:focus {
+    outline: 1px solid var(--accent);
+    border-color: var(--accent);
+}
+
+input[type="number"] {
+    width: 68px;
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(8, 12, 20, 0.9);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+}
+
+button {
+    padding: 6px 12px;
+    min-height: 30px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(8, 12, 20, 0.9);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+}
+
+button:hover {
+    border-color: rgba(120, 150, 200, 0.42);
+}
+
+#open {
+    border-color: rgba(77, 208, 225, 0.5);
+    background: rgba(77, 208, 225, 0.14);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* 设备预设按钮 */
+.chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.chip.active {
+    border-color: var(--accent);
+    background: rgba(77, 208, 225, 0.16);
+    color: var(--accent);
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ---- 舞台 ---- */
+#area {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(45, 70, 110, 0.28), rgba(8, 12, 20, 0) 62%),
+        var(--bg);
+}
+
+#frame {
+    position: relative;
+    transform-origin: center center;
+    border: 1px solid rgba(120, 150, 200, 0.28);
+    border-radius: 22px;
+    overflow: hidden;
+    background: #0b1220;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.4),
+        0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+#game {
+    display: block;
+    border: 0;
+    background: #0b1220;
+}
+
+/* 安全区参考线：刘海（顶部）与手势条（底部）。只是提示，不拦截点击。 */
+#safe-top,
+#safe-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    border-color: rgba(255, 209, 102, 0.55);
+    border-style: dashed;
+}
+
+#safe-top {
+    top: 0;
+    height: 47px;
+    border-width: 0 0 1px 0;
+}
+
+#safe-bottom {
+    bottom: 0;
+    height: 34px;
+    border-width: 1px 0 0 0;
+}
+
+#safe-top[hidden],
+#safe-bottom[hidden] {
+    display: none;
+}
+
+/* ---- 底部信息条 ---- */
+#info {
+    padding: 8px 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

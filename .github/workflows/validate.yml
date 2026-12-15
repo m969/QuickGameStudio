@@ -1,0 +1,27 @@
+name: 规则校验
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 工具索引表校验
+        run: node Tools/gf.mjs docs --check
+
+      - name: 游戏工程索引表校验
+        run: node Tools/gf.mjs programs --check
+
+      - name: GameGen 模板规范校验
+        run: node Tools/Cli/GameGen/template_spec_check.mjs --all

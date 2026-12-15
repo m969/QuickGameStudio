@@ -1,0 +1,38 @@
+/*
+ * render · 画布承载样式
+ *
+ * 只做两件事：让两张画布铺满窗口、把页面滚动条去掉。
+ * 界面本身的视觉全部在 FairyGUI 包里（ui/gen_project.mjs → .fui），
+ * 所以这里刻意保持最小——不要在这里加"面板长什么样"的规则。
+ */
+html,
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #0a0d14;
+    font-family: system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 游戏画面（Canvas2D）铺满，作为底层。 */
+#game {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 界面层（FairyGUI → Pixi canvas）叠在游戏画面上方，不挡键盘。 */
+#gui {
+    position: fixed;
+    inset: 0;
+    pointer-events: auto;
+}
+
+#gui canvas {
+    display: block;
+}

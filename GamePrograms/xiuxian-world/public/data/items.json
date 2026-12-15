@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "demon-core",
+      "name": "妖丹",
+      "type": "material",
+      "desc": "妖物体内凝结的浊气核心，可用于炼器与交付",
+      "color": "#8be28b",
+      "stackable": true
+    },
+    {
+      "id": "wolf-pelt",
+      "name": "狼皮",
+      "type": "material",
+      "desc": "青毛妖狼的厚皮，可换些灵石",
+      "color": "#a8b3a0",
+      "stackable": true
+    },
+    {
+      "id": "spirit-herb",
+      "name": "灵草",
+      "type": "material",
+      "desc": "生于山林的灵草，可入药",
+      "color": "#7fd48f",
+      "stackable": true
+    },
+    {
+      "id": "king-core",
+      "name": "狼王内丹",
+      "type": "material",
+      "desc": "赤目妖狼王的内丹，灵韵逼人",
+      "color": "#ff8a65",
+      "stackable": true
+    },
+    {
+      "id": "spirit-stone",
+      "name": "灵石",
+      "type": "material",
+      "desc": "蕴含灵气的晶石",
+      "color": "#9ad8ff",
+      "stackable": true
+    },
+    {
+      "id": "qingfeng-sword",
+      "name": "青锋剑",
+      "type": "weapon",
+      "desc": "青石谷匠人打造的长剑，攻击 +8",
+      "color": "#7fe7ff",
+      "stats": { "atk": 8 }
+    },
+    {
+      "id": "cloth-robe",
+      "name": "粗布道袍",
+      "type": "armor",
+      "desc": "缝有护身符纹的道袍，生命 +40",
+      "color": "#c8b28a",
+      "stats": { "hp": 40 }
+    },
+    {
+      "id": "wolf-fang-blade",
+      "name": "狼牙刃",
+      "type": "weapon",
+      "desc": "以狼王利齿磨成的兵器，攻击 +12",
+      "color": "#ffb86b",
+      "stats": { "atk": 12 }
+    },
+    {
+      "id": "healing-pill",
+      "name": "回气丹",
+      "type": "consumable",
+      "desc": "服下后回复 50 点生命",
+      "color": "#ff9c6e",
+      "heal": 50,
+      "stackable": true
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "note": "GamePrograms 槽位唯一真相源：每个游戏工程一条（path / title / purpose / engine / port / category / start / status）。README.md 的「当前装载」索引表由 node Tools/gf.mjs programs 生成，表区（gf:index 之间）不要手改；port 必须与工程 vite.config.ts 的 port 一致（gf.mjs programs 会交叉校验）。",
+  "version": 1,
+  "programs": {
+    "island-tycoon": {
+      "title": "岛屿工坊",
+      "path": "island-tycoon",
+      "purpose": "竖屏 3D 沙盒经营：12×12 泥土小岛，点评级 → 游客 → 收入，含居民租金 / 星级解锁 / 里程碑 / 存档",
+      "engine": "3d",
+      "category": "经营",
+      "port": 4350,
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "mars-colony": {
+      "title": "火星开发模拟器",
+      "path": "mars-colony",
+      "purpose": "竖屏 3D 沙盒经营 · 同一套经营框架换到火星红沙，设施为居住舱 / 补给站 / 精炼厂 / 温室",
+      "engine": "3d",
+      "category": "经营",
+      "port": 4450,
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "tower-defense": {
+      "title": "守卫防线",
+      "path": "tower-defense",
+      "purpose": "竖屏 3D · 波次防守塔防，敌人沿固定蛇形路径从传送门走向核心，花金币建箭塔/炮塔/冰塔拦截，八波清空即胜、命归零即败",
+      "engine": "3d",
+      "category": "塔防",
+      "port": 4360,
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "xiuxian-dungeon": {
+      "title": "仙途副本",
+      "path": "xiuxian-dungeon",
+      "purpose": "竖屏 3D 动作 · 45° 固定视角打 Boss，自动普攻 + 三个主动技能，走位躲冲撞（联机待接）",
+      "engine": "3d",
+      "category": "动作",
+      "port": 4460,
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "xiuxian-path": {
+      "title": "修仙路",
+      "path": "xiuxian-path",
+      "purpose": "2D 俯视 · 打坐修炼 + 下山打怪双轨，串起背包 / 属性 / 任务 / 奖励四个系统，进度存服务端 data/save.json",
+      "engine": "2d",
+      "category": "冒险",
+      "port": 4470,
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "xiuxian-story": {
+      "title": "问心",
+      "path": "xiuxian-story",
+      "purpose": "2D 剧情短篇 · 道心/修为/灵石三条数值驱动的分支剧情，3 结局；剧本是数据（public/data/story.json），由 StoryStudio 编辑",
+      "engine": "2d",
+      "category": "剧情",
+      "port": 4480,
+      "start": "npm run dev",
+      "status": "prototype"
+    }
+  }
+}

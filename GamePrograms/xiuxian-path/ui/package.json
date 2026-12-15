@@ -1,0 +1,18 @@
+{
+  "name": "xiuxian-path-ui",
+  "private": true,
+  "type": "module",
+  "description": "FairyGUI 工程授权管线：用代码生成 .fairy 工程 XML，再由 ofgui 发布成 .fui",
+  "scripts": {
+    "gen": "node gen_project.mjs",
+    "regen": "node gen_project.mjs --force",
+    "validate": "ofgui validate ./project --json",
+    "publish": "ofgui publish ./project --output ./release && node copy_release.mjs",
+    "publish:regen": "node gen_project.mjs --force && npm run validate && npm run publish"
+  },
+  "devDependencies": {
+    "@openfairygui/cli": "0.10.0",
+    "@openfairygui/core": "0.10.0",
+    "@openfairygui/functions": "0.10.0"
+  }
+}

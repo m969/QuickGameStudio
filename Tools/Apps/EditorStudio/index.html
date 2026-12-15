@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EditorStudio 编辑器工作台</title>
+  </head>
+
+  <body>
+    <!-- 顶栏：切换编辑器 + 画布尺寸 + 刷新 -->
+    <header id="bar">
+      <div class="group">
+        <label for="editor">编辑器</label>
+        <select id="editor" title="自动发现的 Tools/Apps 工程">
+          <option value="">（扫描中…）</option>
+        </select>
+        <span id="state" class="dot stopped" title="该工程的 dev server 状态"></span>
+        <span id="state-text" class="state-text">未启动</span>
+        <button id="power" type="button" title="启动 / 停止该工程的 dev server" disabled>启动</button>
+      </div>
+
+      <div class="group">
+        <label for="url">或手填地址</label>
+        <input id="url" type="url" spellcheck="false" placeholder="http://localhost:4332" />
+        <button id="open" type="button">打开</button>
+        <button id="reload" type="button" title="重新加载 iframe">刷新</button>
+      </div>
+
+      <div class="group" id="sizes"></div>
+    </header>
+
+    <!-- 舞台：桌面尺寸的 iframe，等比缩放到窗口 -->
+    <main id="area">
+      <div id="frame">
+        <iframe id="app" title="编辑器"></iframe>
+      </div>
+    </main>
+
+    <footer id="info"></footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

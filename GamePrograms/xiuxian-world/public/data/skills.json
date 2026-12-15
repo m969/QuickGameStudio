@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "id": "sword-qi",
+      "name": "剑气斩",
+      "key": "1",
+      "kind": "damage",
+      "cooldown": 2.5,
+      "castRange": 6,
+      "damageMul": 2.6,
+      "color": "#7fe7ff",
+      "desc": "对选中目标或最近的妖物斩出剑气，造成 2.6 倍攻击伤害"
+    },
+    {
+      "id": "rejuvenate",
+      "name": "回春诀",
+      "key": "2",
+      "kind": "heal",
+      "cooldown": 10,
+      "healRatio": 0.45,
+      "color": "#8ff0a8",
+      "desc": "引灵气修复己身，回复 45% 最大生命"
+    }
+  ]
+}

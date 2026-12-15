@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# 进程记录（运行时状态，由启动器自己维护）
+.state/

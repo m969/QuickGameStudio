@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TuningEditor 数值工作台</title>
+  </head>
+
+  <body>
+    <!-- 顶部读数：当前选中的字段 -->
+    <header id="hud">
+      <div class="hud-main">
+        <span id="hud-name">（未选中）</span>
+        <strong id="hud-value">—</strong>
+      </div>
+      <div class="hud-sub">
+        <span id="hud-range">点一行选中，按住左右或上下拖动调值</span>
+        <span id="hud-dirty">已同步</span>
+      </div>
+    </header>
+
+    <!-- 中间：分组 + 字段行（由 render/hud.ts 生成） -->
+    <main id="list"></main>
+
+    <!-- 底部操作条 -->
+    <footer id="bar">
+      <button id="save" type="button">保存到工程</button>
+      <button id="reload" type="button">重读文件</button>
+      <button id="reset" type="button">恢复默认</button>
+      <span id="status">…</span>
+      <span class="hint">点行选中 · 拖动调值 · ↑↓ 微调 · Tab 切换</span>
+    </footer>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

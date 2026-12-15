@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "monsters": [
+    {
+      "id": "green-wolf",
+      "name": "青毛妖狼",
+      "maxHp": 45,
+      "atk": 3,
+      "speed": 3.4,
+      "aggroRange": 4.2,
+      "attackRange": 1.8,
+      "attackInterval": 2.0,
+      "leashRange": 15,
+      "radius": 0.55,
+      "exp": 20,
+      "color": "#6fbf73",
+      "respawn": 8,
+      "loot": [
+        { "itemId": "demon-core", "chance": 0.75, "min": 1, "max": 1 },
+        { "itemId": "wolf-pelt", "chance": 0.35, "min": 1, "max": 1 }
+      ]
+    },
+    {
+      "id": "mountain-spirit",
+      "name": "山林山精",
+      "maxHp": 80,
+      "atk": 5,
+      "speed": 3.0,
+      "aggroRange": 4.5,
+      "attackRange": 2.0,
+      "attackInterval": 2.0,
+      "leashRange": 15,
+      "radius": 0.65,
+      "exp": 28,
+      "color": "#a7c47a",
+      "respawn": 10,
+      "loot": [
+        { "itemId": "spirit-herb", "chance": 0.55, "min": 1, "max": 2 },
+        { "itemId": "demon-core", "chance": 0.3, "min": 1, "max": 1 }
+      ]
+    },
+    {
+      "id": "wolf-king",
+      "name": "赤目妖狼王",
+      "maxHp": 420,
+      "atk": 13,
+      "speed": 3.6,
+      "aggroRange": 8,
+      "attackRange": 2.6,
+      "attackInterval": 2.2,
+      "leashRange": 22,
+      "radius": 1.0,
+      "exp": 150,
+      "color": "#d9534f",
+      "respawn": 45,
+      "loot": [
+        { "itemId": "king-core", "chance": 1, "min": 1, "max": 1 },
+        { "itemId": "spirit-stone", "chance": 1, "min": 2, "max": 3 }
+      ]
+    }
+  ]
+}

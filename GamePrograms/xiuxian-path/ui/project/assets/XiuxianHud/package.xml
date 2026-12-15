@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<packageDescription id="pkgxphud">
+  <resources>
+    <component id="comphud" name="Hud.xml" path="/" exported="true"/>
+  </resources>
+  <publish name="XiuxianHud"/>
+</packageDescription>

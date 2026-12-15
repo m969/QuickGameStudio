@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "character.hero",
+  "type": "character",
+  "name": "星旅者",
+  "tags": ["主角", "冒险"],
+  "model": null,
+  "preview": {
+    "camera": "studio",
+    "pose": "idle",
+    "displayTransform": {
+      "position": { "x": 0, "y": 0, "z": 0 },
+      "rotationDeg": { "x": 0, "y": 0, "z": 0 },
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    }
+  }
+}

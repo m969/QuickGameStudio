@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<projectDescription id="xphud0001" type="Pixi" version="5.0.0">
+  <settings>
+    <binaryFormat>true</binaryFormat>
+    <textureSize>1024</textureSize>
+    <compressPNG>true</compressPNG>
+  </settings>
+  <packages>
+    <package id="pkgxphud" name="XiuxianHud" path="assets/XiuxianHud"/>
+  </packages>
+</projectDescription>

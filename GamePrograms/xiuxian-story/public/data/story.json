@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "title": "问心",
+  "start": "c1.gate",
+  "variables": {
+    "dao": {
+      "label": "道心",
+      "initial": 5,
+      "min": 0,
+      "max": 10,
+      "lowLabel": "无情",
+      "highLabel": "有情"
+    },
+    "qi": {
+      "label": "修为",
+      "initial": 0,
+      "min": 0,
+      "max": 100
+    },
+    "shi": {
+      "label": "灵石",
+      "initial": 5,
+      "min": 0,
+      "max": 20
+    }
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "第一章 · 山门"
+    },
+    {
+      "id": "ch2",
+      "title": "第二章 · 古井"
+    },
+    {
+      "id": "ch3",
+      "title": "第三章 · 问心"
+    }
+  ],
+  "nodes": {
+    "c1.gate": {
+      "chapter": "ch1",
+      "speaker": "",
+      "text": "青云宗山门立于云海之上。今日是你入门的第三年，剑已练得像样了，师父却说你差些什么。",
+      "next": "c1.master"
+    },
+    "c1.master": {
+      "chapter": "ch1",
+      "text": "山门外来了个乞儿，拿着只破碗，说要拿一身家当换你一块干粮。你怎么办？",
+      "speaker": "师父",
+      "choices": [
+        {
+          "text": "把干粮分他一半，再塞一枚灵石",
+          "next": "c1.give",
+          "effects": [
+            {
+              "var": "dao",
+              "add": 2
+            },
+            {
+              "var": "shi",
+              "add": -1
+            }
+          ]
+        },
+        {
+          "text": "只给干粮",
+          "next": "c1.food",
+          "effects": [
+            {
+              "var": "dao",
+              "add": 1
+            }
+          ]
+        },
+        {
+          "text": "挥手赶他走",
+          "next": "c1.drive",
+          "effects": [
+            {
+              "var": "dao",
+              "add": -2
+            }
+          ]
+        }
+      ]
+    },
+    "c1.give": {
+      "chapter": "ch1",
+      "speaker": "师父",
+      "text": "师父看着你笑了一下：出手倒阔绰。你摸了摸荷包，还剩 {shi} 枚灵石。",
+      "next": "c1.test"
+    },
+    "c1.food": {
+      "chapter": "ch1",
+      "speaker": "师父",
+      "text": "嗯，分寸尚可。既不吝啬，也不糊涂。",
+      "next": "c1.test"
+    },
+    "c1.drive": {
+      "chapter": "ch1",
+      "speaker": "师父",
+      "text": "……三年了，你的剑越练越快，心却越收越紧。",
+      "next": "c1.test"
+    },
+    "c1.test": {
+      "chapter": "ch1",
+      "speaker": "师父",
+      "text": "后山有口古井，井中灵气紊乱，下去的弟子没有一个不变了心性的。你敢去吗？",
+      "choices": [
+        {
+          "text": "提剑下井",
+          "effects": [
+            {
+              "var": "qi",
+              "add": 10
+            }
+          ],
+          "next": "c2.well"
+        },
+        {
+          "text": "先在井边打坐一夜",
+          "effects": [
+            {
+              "var": "qi",
+              "add": 15
+            }
+          ],
+          "next": "c2.well"
+        },
+        {
+          "text": "推说身子不适",
+          "effects": [
+            {
+              "var": "dao",
+              "add": -1
+            }
+          ],
+          "next": "c1.refuse"
+        }
+      ]
+    },
+    "c1.refuse": {
+      "chapter": "ch1",
+      "speaker": "师父",
+      "text": "师父没说什么，只把一枚旧玉牌递给你：等你哪天敢下去了，它自会亮。",
+      "next": "c2.well"
+    },
+    "c2.well": {
+      "chapter": "ch2",
+      "speaker": "",
+      "text": "井底没有水。灵石散在尘土里，映着幽光，像谁特意摆在这里等人来拿。",
+      "choices": [
+        {
+          "text": "尽数取走",
+          "effects": [
+            {
+              "var": "shi",
+              "add": 8
+            },
+            {
+              "var": "dao",
+              "add": -3
+            },
+            {
+              "flag": "greed"
+            }
+          ],
+          "next": "c2.guard"
+        },
+        {
+          "text": "只取一枚",
+          "effects": [
+            {
+              "var": "shi",
+              "add": 1
+            },
+            {
+              "var": "dao",
+              "add": 1
+            }
+          ],
+          "next": "c2.guard"
+        },
+        {
+          "text": "一枚不取，只采井壁灵草",
+          "effects": [
+            {
+              "var": "qi",
+              "add": 8
+            },
+            {
+              "var": "dao",
+              "add": 2
+            }
+          ],
+          "next": "c2.guard"
+        }
+      ]
+    },
+    "c2.guard": {
+      "chapter": "ch2",
+      "speaker": "井灵",
+      "text": "一个淡青色的影子浮起来：那些灵石，是我替山下人攒的。你也要拿吗？",
+      "choices": [
+        {
+          "text": "把取走的灵石一枚枚放回去",
+          "if": {
+            "flag": "greed"
+          },
+          "req": "需先取走过灵石",
+          "effects": [
+            {
+              "var": "shi",
+              "add": -8
+            },
+            {
+              "var": "dao",
+              "add": 3
+            },
+            {
+              "flag": "redeemed"
+            }
+          ],
+          "next": "c2.end"
+        },
+        {
+          "text": "从自己荷包里取一枚赔罪",
+          "if": {
+            "var": "shi",
+            "gte": 1
+          },
+          "effects": [
+            {
+              "var": "shi",
+              "add": -1
+            },
+            {
+              "var": "dao",
+              "add": 2
+            }
+          ],
+          "next": "c2.end"
+        },
+        {
+          "text": "什么也不说，转身离开",
+          "next": "c2.end"
+        }
+      ]
+    },
+    "c2.end": {
+      "chapter": "ch2",
+      "speaker": "",
+      "text": "你回到山门。夜风穿过松林，像有人在耳边问了一句：你修仙，是为了什么？",
+      "next": "c3.heart"
+    },
+    "c3.heart": {
+      "chapter": "ch3",
+      "speaker": "心魔",
+      "text": "井水映出你的脸，却先开了口：你怕的不是死，是白活。",
+      "choices": [
+        {
+          "text": "直面心魔：修仙不是躲开尘世，是护得住眼前人",
+          "if": {
+            "var": "dao",
+            "gte": 7
+          },
+          "effects": [
+            {
+              "var": "dao",
+              "add": 1
+            }
+          ],
+          "next": "end.clear"
+        },
+        {
+          "text": "以修为压下心魔",
+          "if": {
+            "var": "qi",
+            "gte": 20
+          },
+          "effects": [
+            {
+              "var": "qi",
+              "add": -10
+            }
+          ],
+          "next": "end.sword"
+        },
+        {
+          "text": "转身便走",
+          "effects": [
+            {
+              "var": "dao",
+              "add": -2
+            }
+          ],
+          "next": "end.dust"
+        }
+      ]
+    },
+    "end.clear": {
+      "chapter": "ch3",
+      "ending": true,
+      "endingTitle": "明心见性",
+      "speaker": "",
+      "text": "你答得很慢，却一个字也没改。井水在心里散了，天光从井口落下来。你带着一身清水气回到山门，剑未出鞘，师父却先点了点头。"
+    },
+    "end.sword": {
+      "chapter": "ch3",
+      "ending": true,
+      "endingTitle": "剑心通明",
+      "speaker": "",
+      "text": "你以修为压下心魔。剑更利了，井水里的那张脸却从此不再说话。你成了同辈里最快的那一个，只是偶尔夜里会想起那句——你怕的不是死，是白活。"
+    },
+    "end.dust": {
+      "chapter": "ch3",
+      "ending": true,
+      "endingTitle": "归于尘世",
+      "speaker": "",
+      "text": "你走出山门，回头时山在云里，像从来没存在过。山下有炊烟，有市集，有与你无关的一千种活法。你走进去了。"
+    }
+  }
+}

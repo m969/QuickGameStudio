@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "qingshi-valley",
+  "name": "青石谷",
+  "bounds": { "minX": -40, "maxX": 40, "minZ": -40, "maxZ": 40 },
+  "spawn": { "x": 0, "z": -24 },
+  "npcs": [
+    {
+      "id": "elder",
+      "name": "清虚长老",
+      "title": "青石谷执事",
+      "x": 3,
+      "z": -22,
+      "color": "#e6c76a"
+    },
+    {
+      "id": "herbalist",
+      "name": "采药童子",
+      "title": "青石谷药庐",
+      "x": -6,
+      "z": -20,
+      "color": "#8fd694"
+    }
+  ],
+  "obstacles": [
+    { "x": -12, "z": -8, "r": 1.6, "kind": "rock" },
+    { "x": 10, "z": -6, "r": 1.4, "kind": "rock" },
+    { "x": 28, "z": 2, "r": 1.8, "kind": "rock" },
+    { "x": -30, "z": 2, "r": 2.0, "kind": "rock" },
+    { "x": 2, "z": 20, "r": 1.5, "kind": "rock" },
+    { "x": -8, "z": 26, "r": 1.7, "kind": "rock" },
+    { "x": 22, "z": 18, "r": 1.4, "kind": "rock" },
+    { "x": -24, "z": 22, "r": 1.9, "kind": "rock" },
+    { "x": -34, "z": -32, "r": 1.2, "kind": "tree" },
+    { "x": -28, "z": -10, "r": 1.1, "kind": "tree" },
+    { "x": -16, "z": -30, "r": 1.2, "kind": "tree" },
+    { "x": -32, "z": 12, "r": 1.1, "kind": "tree" },
+    { "x": -10, "z": 4, "r": 1.0, "kind": "tree" },
+    { "x": 6, "z": 2, "r": 1.1, "kind": "tree" },
+    { "x": 20, "z": -12, "r": 1.2, "kind": "tree" },
+    { "x": 32, "z": -18, "r": 1.1, "kind": "tree" },
+    { "x": 34, "z": 10, "r": 1.3, "kind": "tree" },
+    { "x": 12, "z": 28, "r": 1.1, "kind": "tree" },
+    { "x": -2, "z": 32, "r": 1.2, "kind": "tree" },
+    { "x": -26, "z": 32, "r": 1.2, "kind": "tree" },
+    { "x": 8, "z": -30, "r": 1.1, "kind": "tree" },
+    { "x": 30, "z": -32, "r": 1.3, "kind": "tree" },
+    { "x": -34, "z": 26, "r": 1.1, "kind": "tree" },
+    { "x": 36, "z": 30, "r": 1.2, "kind": "tree" }
+  ],
+  "spawns": [
+    { "monsterId": "green-wolf", "count": 6, "x": 16, "z": 8, "radius": 13 },
+    { "monsterId": "mountain-spirit", "count": 5, "x": -18, "z": 10, "radius": 13 },
+    { "monsterId": "wolf-king", "count": 1, "x": 26, "z": 28, "radius": 2 }
+  ]
+}

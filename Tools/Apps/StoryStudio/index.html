@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StoryStudio · 剧本工作台</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <strong id="story-title">剧本工作台</strong>
+          <span id="story-meta"></span>
+        </div>
+        <div class="actions">
+          <span id="status" class="status"></span>
+          <button id="reload" type="button">重新读取</button>
+          <button id="save" type="button" class="primary">保存到游戏工程</button>
+        </div>
+      </header>
+
+      <main class="cols">
+        <aside class="panel left">
+          <div class="panel-head">
+            <h2>节点</h2>
+            <button id="add-node" type="button">+ 新节点</button>
+          </div>
+          <div id="node-list" class="node-list"></div>
+          <div class="panel-head"><h2>变量</h2></div>
+          <div id="var-list" class="var-list"></div>
+        </aside>
+
+        <section class="panel center">
+          <div class="panel-head">
+            <h2 id="form-title">节点编辑</h2>
+            <button id="remove-node" type="button" class="danger">删除节点</button>
+          </div>
+          <div id="form-body" class="form-body"></div>
+        </section>
+
+        <aside class="panel right">
+          <div class="panel-head">
+            <h2>校验</h2>
+          </div>
+          <div id="report" class="report"></div>
+          <div class="panel-head">
+            <h2>试玩（实时）</h2>
+            <button id="preview-reset" type="button">从头</button>
+          </div>
+          <div id="preview" class="preview"></div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

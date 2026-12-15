@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AssetStudio · 资源工作台</title>
+    </head>
+    <body>
+        <!--
+            静态骨架：三栏布局的"坑位"一次摆好，动态内容由 src/render/hud.ts 填充。
+            这样 index.html 只描述结构，hud.ts 只描述数据怎么落进结构。
+        -->
+        <div class="studio">
+            <aside class="sidebar">
+                <div class="brand">
+                    <span class="brand-mark">A</span>
+                    <div class="brand-copy">
+                        <strong>AssetStudio</strong>
+                        <span>资源工作台</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="eyebrow">当前项目</span>
+                    <strong>卡通角色库</strong>
+                    <span class="project-path">本地项目 · 开发版</span>
+                </div>
+
+                <nav class="asset-nav" aria-label="资源类别">
+                    <span class="eyebrow nav-heading">资源库</span>
+                    <button class="nav-item active" data-filter="all">
+                        <span class="nav-icon">▦</span>
+                        <span>全部资源</span>
+                    </button>
+                    <button class="nav-item" data-filter="character">
+                        <span class="nav-icon character-icon">◉</span>
+                        <span>角色</span>
+                    </button>
+                    <button class="nav-item" data-filter="weapon">
+                        <span class="nav-icon weapon-icon">✦</span>
+                        <span>武器</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-bottom">
+                    <div class="service-status">
+                        <span class="status-dot"></span>
+                        <span>本地服务已连接</span>
+                    </div>
+                    <span class="sidebar-version">五层结构 · 数据保存在项目目录</span>
+                </div>
+            </aside>
+
+            <section class="workspace">
+                <header class="topbar">
+                    <div class="breadcrumbs">
+                        <span>资源库</span>
+                        <span class="breadcrumb-divider">/</span>
+                        <strong id="breadcrumb-kind">工作台</strong>
+                        <span class="breadcrumb-divider">/</span>
+                        <strong class="current-asset" id="breadcrumb-name" hidden></strong>
+                    </div>
+                    <div class="topbar-actions">
+                        <span class="save-state">
+                            <span class="save-dot" id="save-dot"></span>
+                            <span id="save-state">已同步</span>
+                        </span>
+                        <button class="button button-secondary" id="export">⇧ 生成运行清单</button>
+                        <button class="button button-primary" id="save" disabled>保存更改</button>
+                    </div>
+                </header>
+
+                <section class="asset-browser">
+                    <div class="browser-heading">
+                        <div>
+                            <h1>资源工作台</h1>
+                            <p>预览并编辑角色与武器的展示数据</p>
+                        </div>
+                        <label class="search-box">
+                            <span>⌕</span>
+                            <input id="search" aria-label="搜索资源" placeholder="搜索名称、标签或 ID" />
+                        </label>
+                    </div>
+
+                    <div class="editor-grid">
+                        <section class="asset-list panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">项目资源</span>
+                                    <strong id="asset-count">0 个资源</strong>
+                                </div>
+                            </div>
+                            <div class="asset-list-items" id="asset-list-items"></div>
+                            <div class="list-footer">
+                                <span class="legend-dot ready"></span> 已绑定模型
+                                <span class="legend-dot placeholder"></span> 占位预览
+                            </div>
+                        </section>
+
+                        <section class="viewport-panel panel">
+                            <div class="viewport-top">
+                                <div class="viewport-title">
+                                    <span class="live-indicator"></span>
+                                    <strong>实时预览</strong>
+                                    <span class="viewport-divider"></span>
+                                    <span id="preview-title">未选择资源</span>
+                                </div>
+                                <div class="viewport-controls">
+                                    <span class="view-chip">透视</span>
+                                    <span class="viewport-separator"></span>
+                                    <span class="view-chip">拖动旋转 · 滚轮缩放</span>
+                                </div>
+                            </div>
+                            <div class="viewport-canvas" id="preview-canvas"></div>
+                            <div class="viewport-footer">
+                                <span>预览场景</span>
+                                <span class="footer-value">工作室 · 柔光</span>
+                                <span class="footer-spacer"></span>
+                                <span class="footer-value">单位：编辑器单位</span>
+                            </div>
+                        </section>
+
+                        <aside class="inspector panel">
+                            <div class="inspector-heading">
+                                <div>
+                                    <span class="eyebrow">检查器</span>
+                                    <strong>资源属性</strong>
+                                </div>
+                                <span class="type-pill" id="type-pill" hidden>—</span>
+                            </div>
+                            <div class="empty-state inspector-empty" id="inspector-empty">选择资源以编辑属性</div>
+                            <div class="inspector-scroll" id="inspector-body" hidden></div>
+                        </aside>
+                    </div>
+
+                    <div class="toast" id="status-line" role="status" hidden>
+                        <span></span>
+                        <button id="status-close" aria-label="关闭提示">×</button>
+                    </div>
+                </section>
+            </section>
+        </div>
+
+        <script type="module" src="/src/client/main.ts"></script>
+    </body>
+</html>

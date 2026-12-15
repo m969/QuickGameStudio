@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover：让 safe-area-inset-* 生效，竖屏刘海与手势条不挡 UI。 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#d6e9f2" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>岛屿工坊</title>
+  </head>
+
+  <body>
+    <!--
+      舞台：固定设计分辨率 390×844 的等比容器。
+      窗口比它宽/高时四周留边（letterbox），游戏内部坐标与 UI 位置在所有设备上完全一致。
+    -->
+    <div id="stage">
+      <!-- 3D 画布：铺满舞台作为背景层，场景内容全在 src/render/scene.ts 里搭。 -->
+      <canvas id="game"></canvas>
+
+      <!-- 收入周期进度：每条满一圈，游客消费一次。 -->
+      <div id="hud-progress"><span id="hud-progress-fill"></span></div>
+
+      <!-- 顶部数值：金币 / 星级 / 评分 / 游客与接待 / 建筑数。沙盒没有倒计时。 -->
+      <div id="hud">
+        <div class="row">
+          <span class="stat" id="hud-coins-block"><strong id="hud-coins">50</strong>金币</span>
+          <span class="stars" id="hud-stars">★☆☆☆☆</span>
+          <button id="export" type="button" title="把当前岛屿导出成 JSON 文件">导出</button>
+          <button id="import" type="button" title="从 JSON 文件恢复岛屿">导入</button>
+          <button id="reset" type="button" title="清空岛屿重来">重开</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden />
+        </div>
+        <div class="row">
+          <span class="stat">评分 <strong id="hud-rating">0.0</strong></span>
+          <span class="stat">居民 <strong id="hud-residents">0</strong>/<span id="hud-homes">0</span></span>
+          <span class="stat" id="hud-tourists-block">游客 <strong id="hud-tourists">0</strong>/<span id="hud-capacity">0</span></span>
+        </div>
+        <div class="row">
+          <span class="stat">建筑 <strong id="hud-built">0</strong></span>
+          <span class="stat">成就 <strong id="hud-achievements">0</strong>/<span id="hud-achievements-total">10</span></span>
+        </div>
+      </div>
+
+      <!-- 贴在建筑上方的建造/收入进度条，以及飞向 HUD 的金币；由 render/hud.ts 驱动。 -->
+      <div id="bar-layer"></div>
+      <div id="coin-layer"></div>
+
+      <p id="hint">拖动平移 · 点卡片选建筑 · 点格子放置 · 点建筑可拆除</p>
+
+      <!-- 底部建造栏：卡片由 render/hud.ts 按 kernel 的建筑表生成。 -->
+      <div id="catalog"></div>
+
+      <!-- 选中建筑时出现：显示拆除退款并提供拆除按钮。 -->
+      <div id="selection-bar" hidden>
+        <span id="selection-label"></span>
+        <button id="selection-demolish" type="button">拆除</button>
+      </div>
+
+      <div id="toast"></div>
+    </div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

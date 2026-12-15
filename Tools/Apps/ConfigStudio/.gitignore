@@ -1,0 +1,5 @@
+node_modules/
+dist/
+export/
+src-tauri/target/
+*.log

@@ -1,0 +1,312 @@
+/*
+ * render · HUD 样式（对话界面）
+ *
+ * 排版约定：整页一屏，标题与数值条在顶部，中间是"舞台"（背景画布 + 对话框 + 选项），
+ * 底部只放两个按钮。文本是主角，所以字号与行高按阅读排版来设，不按"控件"来设。
+ */
+:root {
+    color-scheme: dark;
+    --ink: #e9eefb;
+    --ink-dim: #9aa7bd;
+    --ink-faint: #66738a;
+    --panel: rgba(9, 14, 22, 0.72);
+    --line: rgba(140, 165, 200, 0.22);
+    --gold: #d8b45c;
+    --qi: #7fc4ff;
+    --dao: #c9a6ff;
+    --shi: #9ee493;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #070b12;
+    color: var(--ink);
+    font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#bg {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#app {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 14px 18px 12px;
+    gap: 10px;
+    pointer-events: none;
+}
+
+#app > * { pointer-events: auto; }
+
+/* ---------- 顶栏 ---------- */
+.top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.titles h1 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.titles span {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--ink-faint);
+    font-family: system-ui, "Microsoft YaHei", sans-serif;
+}
+
+.vars {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.var {
+    display: grid;
+    grid-template-columns: auto 90px auto;
+    align-items: center;
+    gap: 6px;
+    font-family: system-ui, "Microsoft YaHei", sans-serif;
+    font-size: 12px;
+    color: var(--ink-dim);
+}
+
+.var-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+}
+
+.var-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #4a86c8, var(--qi));
+    transition: width 220ms ease;
+}
+
+.var:nth-child(1) .var-fill { background: linear-gradient(90deg, #6b4fa0, var(--dao)); }
+.var:nth-child(3) .var-fill { background: linear-gradient(90deg, #3f8f68, var(--shi)); }
+
+.var-value {
+    min-width: 22px;
+    text-align: right;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 舞台 ---------- */
+.stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    min-height: 0;
+    padding: 0 min(8vw, 120px) 4px;
+}
+
+.dialogue {
+    position: relative;
+    padding: 16px 22px 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+    min-height: 150px;
+    cursor: pointer;
+}
+
+.speaker {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 6px;
+    font-family: system-ui, "Microsoft YaHei", sans-serif;
+}
+
+.speaker.narrator { color: var(--ink-faint); }
+
+.text {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--ink);
+    min-height: 3.8em;
+    white-space: pre-wrap;
+}
+
+.hint {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-align: right;
+    font-family: system-ui, "Microsoft YaHei", sans-serif;
+}
+
+.hint.dim { opacity: 0.35; }
+
+/* ---------- 选项 ---------- */
+.choices {
+    display: grid;
+    gap: 7px;
+}
+
+.choices:empty { display: none; }
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    color: var(--ink);
+    background: rgba(14, 20, 32, 0.82);
+    border: 1px solid rgba(140, 165, 200, 0.26);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 120ms, background 120ms, transform 120ms;
+}
+
+.choice:hover:not(.disabled) {
+    border-color: var(--gold);
+    background: rgba(216, 180, 92, 0.10);
+    transform: translateX(3px);
+}
+
+.choice.disabled {
+    color: var(--ink-faint);
+    border-style: dashed;
+    cursor: not-allowed;
+}
+
+.choice-index {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    font-size: 11px;
+    font-family: system-ui, sans-serif;
+    color: var(--ink-faint);
+    border: 1px solid rgba(140, 165, 200, 0.35);
+    border-radius: 50%;
+}
+
+.choice-text { flex: 1; }
+
+.choice-req {
+    font-size: 11px;
+    color: #c8a86a;
+    font-family: system-ui, "Microsoft YaHei", sans-serif;
+    white-space: nowrap;
+}
+
+/* ---------- 结局 ---------- */
+.ending {
+    padding: 18px 22px;
+    background: rgba(20, 16, 10, 0.72);
+    border: 1px solid rgba(216, 180, 92, 0.4);
+    border-radius: 12px;
+    backdrop-filter: blur(6px);
+}
+
+.ending h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.ending p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--ink);
+}
+
+/* ---------- 底部与回看 ---------- */
+.bottom {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.bottom button {
+    padding: 6px 14px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink-dim);
+    background: rgba(14, 20, 32, 0.8);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: system-ui, "Microsoft YaHei", sans-serif;
+}
+
+.bottom button:hover { color: var(--ink); border-color: var(--gold); }
+
+/* hidden 必须真的不占位：.history 自己设了 display:grid，会盖过 UA 的 [hidden] 规则。 */
+[hidden] {
+    display: none !important;
+}
+
+.history {
+    position: fixed;
+    top: 62px;
+    right: 18px;
+    width: min(380px, 80vw);
+    max-height: 52vh;
+    overflow-y: auto;
+    padding: 12px 14px;
+    background: rgba(9, 14, 22, 0.94);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: grid;
+    gap: 8px;
+    font-family: system-ui, "Microsoft YaHei", sans-serif;
+}
+
+.history p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-dim);
+}
+
+.history strong {
+    display: block;
+    font-size: 11px;
+    color: var(--gold);
+    margin-bottom: 2px;
+}
+
+/* 窄屏：缩小边距与字号。 */
+@media (max-width: 720px) {
+    #app { padding: 10px 10px 8px; }
+    .stage { padding: 0 2vw 2px; }
+    .text { font-size: 15px; }
+    .titles h1 { font-size: 18px; }
+}

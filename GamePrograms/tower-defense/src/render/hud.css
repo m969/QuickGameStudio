@@ -1,0 +1,181 @@
+/*
+ * render · HUD 样式
+ *
+ * 竖屏约定（TEMPLATE-SPEC §8.5）：
+ *   - 根容器 100dvh，不用 100vh（移动端地址栏会顶掉底部）
+ *   - 四周留 safe-area，刘海与手势条不挡内容
+ *   - 三行 grid：顶部 HUD / 场景 / 底部建造栏，不靠绝对定位叠放
+ *   - touch-action: none 只给画布，不掐死整页滚动
+ */
+:root {
+    color-scheme: dark;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: #0b0e14;
+    color: #e8eefc;
+    font-family: system-ui, "Segoe UI", sans-serif;
+    overflow: hidden;
+}
+
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 画布铺满三行，作为背景层；grid-area 让它与 HUD 重叠而不是把布局撑开。 */
+#game {
+    grid-row: 1 / -1;
+    grid-column: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+#hud {
+    grid-row: 1;
+    grid-column: 1;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    pointer-events: none;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+#hud-prep {
+    margin-left: auto;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(232, 238, 252, 0.6);
+}
+
+/* 波次提示：钉在 HUD 下方居中，纵向堆叠；透明度由 hud.ts 按寿命写入。 */
+#toasts {
+    position: fixed;
+    top: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+}
+
+#toasts p {
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: rgba(17, 22, 33, 0.82);
+    color: #e8eefc;
+    font-size: 14px;
+    font-weight: 600;
+    transition: opacity 0.15s linear;
+}
+
+/* 建造栏：底部三张塔卡片；点击选塔类型，再点同卡取消。 */
+#buildbar {
+    grid-row: 3;
+    grid-column: 1;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 12px 16px;
+}
+
+#buildbar button {
+    flex: 1;
+    max-width: 112px;
+    padding: 10px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    background: rgba(23, 29, 41, 0.9);
+    color: #e8eefc;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#buildbar button.active {
+    border-color: #4dd0e1;
+    background: rgba(77, 208, 225, 0.18);
+}
+
+#buildbar button.dim {
+    opacity: 0.45;
+}
+
+/* 塔操作条：浮在建造栏上方；选中已有塔时由 hud.ts 显隐。 */
+#towerbar {
+    position: fixed;
+    bottom: 88px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 12px;
+    background: rgba(17, 22, 33, 0.9);
+}
+
+#towerbar button {
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    background: rgba(23, 29, 41, 0.9);
+    color: #e8eefc;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#towerbar button[disabled] {
+    opacity: 0.45;
+}
+
+/* hidden 要盖过上面的 display: flex，否则操作条关不掉。 */
+#towerbar[hidden] {
+    display: none;
+}
+
+/* 结算层：铺满屏幕的半透明遮罩，点它等于重开。 */
+#over {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(6, 8, 12, 0.72);
+    color: rgba(232, 238, 252, 0.65);
+    font-size: 15px;
+}
+
+#over strong {
+    font-size: 32px;
+    font-weight: 700;
+    color: #e8eefc;
+}
+
+#over[hidden] {
+    display: none;
+}

@@ -1,0 +1,121 @@
+{
+  "note": "QuickGameStudio 顶级规则条款的唯一真相源。规则正文只写在这里，AGENTS.md / README 只做引用，不复制条款。通用编码规范（语言偏好、注释、C# 语法限制、禁止测试代码）以 ~/.agent/AGENTS.md 为准，本文件不重复，避免双写漂移。doc / developerOnly 的路径一律相对仓库根。",
+  "version": 2,
+  "levels": {
+    "must": "硬约束：违反即视为错误，需要修改后才算完成",
+    "should": "软约束：偏离时应在回复中说明理由"
+  },
+  "rules": [
+    {
+      "id": "R-001",
+      "level": "must",
+      "title": "槽位契约",
+      "text": "GamePrograms/ 装载的游戏工程必须可独立构建并自带构建入口；Tools/ 下的工具必须一目录一工程、自带 README 说明输入输出；Packages/ 的外部依赖必须保留整份源码副本或登记来源 URL。",
+      "doc": "README.md"
+    },
+    {
+      "id": "R-002",
+      "level": "must",
+      "title": "仓库根不放统一构建脚本",
+      "text": "每个工程在自己目录内自带构建入口（package.json / *.csproj / *.slnx），仓库根不提供跨工程的统一构建脚本。",
+      "doc": "README.md"
+    },
+    {
+      "id": "R-003",
+      "level": "must",
+      "title": "工具不进游戏工程",
+      "text": "所有制作工具放在 Tools/ 下，不放进 GamePrograms/；工具定位目标工程一律用参数（--project / --data-dir），禁止用 ../../.. 数层数的相对路径。",
+      "doc": "Tools/README.md"
+    },
+    {
+      "id": "R-004",
+      "level": "must",
+      "title": "游戏工程不反向依赖工具",
+      "text": "游戏工程不得引用具体工具的实现或产物路径；依赖方向只能是工具读取游戏工程。",
+      "doc": "README.md"
+    },
+    {
+      "id": "R-005",
+      "level": "must",
+      "title": "产物落回游戏工程",
+      "text": "工具目录内的 data/、export/、缓存只放工具自身的元数据；游戏资产与配置必须导出到目标游戏工程目录，否则游戏侧读不到。",
+      "doc": "Tools/README.md"
+    },
+    {
+      "id": "R-006",
+      "level": "must",
+      "title": "manifest.json 是唯一真相源",
+      "text": "工具、工程与外部依赖的清单以各槽位 manifest.json 为唯一真相源：Tools/manifest.json（工具）、GamePrograms/manifest.json（游戏工程）、Packages/manifest.json（外部依赖）。索引表分别由 node Tools/gf.mjs docs 与 node Tools/gf.mjs programs 生成，并用对应的 --check 校验；索引区（gf:index 之间）禁止手改。",
+      "doc": "Tools/README.md"
+    },
+    {
+      "id": "R-007",
+      "level": "must",
+      "title": "外部依赖保留整份源码副本",
+      "text": "外部包以完整源码入库到 Packages/，副本目录的 README.md 必须标注来源 URL、来源 commit 与同步方向；增删副本同步更新 Packages/manifest.json。",
+      "doc": "Packages/README.md"
+    },
+    {
+      "id": "R-008",
+      "level": "must",
+      "title": "一目录一工程",
+      "text": "每个工具目录自带构建入口，不依赖仓库根脚本；启动脚本用 %~dp0 定位自身，保证整体搬目录后仍可用。",
+      "doc": "Tools/README.md"
+    },
+    {
+      "id": "R-009",
+      "level": "must",
+      "title": "命名约定",
+      "text": "工具目录名用 PascalCase；命令行脚本生成类用 gen_<对象>.<语言>，校验类用 <校验项>_check.*。",
+      "doc": "Tools/README.md"
+    },
+    {
+      "id": "R-010",
+      "level": "must",
+      "title": "不预建空目录",
+      "text": "Tools/ 下按形态存在的目录（Apps/Editor/Cli/Shared）只在首个成员落地时创建，空目录不提前建，避免被当成杂物区。",
+      "doc": "Tools/README.md"
+    },
+    {
+      "id": "R-011",
+      "level": "should",
+      "title": "装配与卸载留痕",
+      "text": "装配：把目录放进对应槽位 → 在对应 manifest.json 登记 → 目录内写 README（定位、输入、输出、启动命令、限制）；卸载：删目录 → 删 manifest 条目 → 全局搜索工程名清掉残留引用。",
+      "doc": "README.md"
+    },
+    {
+      "id": "R-012",
+      "level": "must",
+      "title": "通用编码规范不在此重复",
+      "text": "语言偏好、注释即文档要求、Unity 不支持的现代 C# 特性、禁止测试代码等通用规范，统一以 ~/.agent/AGENTS.md 为准；本文件只收本仓库专属条款，不再抄一份。",
+      "doc": "~/.agent/AGENTS.md"
+    },
+    {
+      "id": "R-013",
+      "level": "must",
+      "title": "模板五层结构",
+      "text": "GameGen 的每个模板必须是五层：src/kernel（纯数据 + 纯函数）、src/present（world → view model）、src/render（唯一碰渲染 API 与 DOM）、src/client（输入与主循环）、src/server（权威世界）。依赖方向单向：client → render → present → kernel，server → kernel；反向 import 视为错误。",
+      "doc": "Tools/Cli/GameGen/TEMPLATE-SPEC.md"
+    },
+    {
+      "id": "R-014",
+      "level": "must",
+      "title": "内核与表现层纯净",
+      "text": "kernel 内禁止 three、DOM、Math.random、Date / performance、网络与异步：时间只能由调用方通过 step(world, dt) 传入，随机只能来自可序列化的 world.rng。present 同样禁 three、DOM 与随机源。渲染库只允许出现在 render 层。",
+      "doc": "Tools/Cli/GameGen/TEMPLATE-SPEC.md"
+    },
+    {
+      "id": "R-015",
+      "level": "must",
+      "title": "模板改动过校验",
+      "text": "新增或修改 GameGen 模板后必须运行 node Tools/Cli/GameGen/template_spec_check.mjs --all 并全部通过。细则（相机与投影公式、对象池阀值、竖屏 UI、脚本集合、tsconfig 开关）写在 Tools/Cli/GameGen/TEMPLATE-SPEC.md，本文件不重复其正文。",
+      "doc": "Tools/Cli/GameGen/TEMPLATE-SPEC.md"
+    }
+  ],
+  "developerOnly": [
+    "rules.json",
+    "AGENTS.md",
+    "Tools/manifest.json",
+    "Packages/manifest.json"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "tools": {
+    "ConfigStudio": {
+      "form": "app",
+      "path": "Apps/ConfigStudio",
+      "purpose": "通用配置工作台（当前承载持久世界规则：地图 / 角色 / 魔魂 / 炼丹房）+ Three.js 预览",
+      "scope": "generic",
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "AssetStudio": {
+      "form": "app",
+      "path": "Apps/AssetStudio",
+      "purpose": "角色 / 武器元数据编辑、GLB 导入与 Three.js 预览",
+      "scope": "generic",
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "QuickStudioHub": {
+      "form": "app",
+      "path": "Apps/QuickStudioHub",
+      "purpose": "仓库装配工作台：三槽位总览、注册表漂移检测、索引表校验与派生",
+      "scope": "generic",
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "GameGen": {
+      "form": "cli",
+      "path": "Cli/GameGen",
+      "purpose": "小游戏工程生成器：把 templates 下的五层骨架（2D / 3D）铺成 GamePrograms 下的可跑工程",
+      "scope": "generic",
+      "start": "node gen_game.mjs --name my-game",
+      "status": "usable"
+    },
+    "PlayStudio": {
+      "form": "app",
+      "path": "Apps/PlayStudio",
+      "purpose": "试玩台：按设备预设的逻辑分辨率试玩游戏工程（等比缩放 + 安全区参考线）",
+      "scope": "generic",
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "TuningEditor": {
+      "form": "app",
+      "path": "Apps/TuningEditor",
+      "purpose": "数值工作台（游戏栈实现）：22 个参数摆成 3D 卡片板，点选拖动调值，写回工程的 data/tuning.json",
+      "scope": "game:xiuxian-dungeon",
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "EditorStudio": {
+      "form": "app",
+      "path": "Apps/EditorStudio",
+      "purpose": "编辑器工作台：自动发现 Tools/Apps 下的编辑器工程，下拉切换 + 桌面尺寸预览 + 一键启停它们的 dev server",
+      "scope": "generic",
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "StoryStudio": {
+      "form": "app",
+      "path": "Apps/StoryStudio",
+      "purpose": "剧本工作台（游戏栈实现）：节点树 / 节点表单 / 校验 + 实时试玩，读写 xiuxian-story 的 public/data/story.json，校验与试玩直接复用游戏内核",
+      "scope": "game:xiuxian-story",
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "StudioLauncher": {
+      "form": "app",
+      "path": "Apps/StudioLauncher",
+      "purpose": "启动器：本地游戏（GamePrograms/manifest.json）与本地编辑器（Tools/Apps）卡片列表，一键启动/停止（子进程独立存活）、打开与跳转 EditorStudio/PlayStudio；模板商城拉远程索引、把成品工程整包 zip 安装成新工程",
+      "scope": "generic",
+      "start": "npm run dev",
+      "status": "prototype"
+    }
+  }
+}

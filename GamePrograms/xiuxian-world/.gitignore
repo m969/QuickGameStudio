@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.local
+
+# 服务端玩家存档（运行时产物，不入库）
+server/data/

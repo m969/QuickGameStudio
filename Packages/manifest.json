@@ -1,0 +1,23 @@
+{
+  "note": "Packages 槽位的唯一真相源：登记每个外部依赖副本的来源与用途。这里是对象格式（不是 name→url 字符串），purpose/use 是给人和 Agent 选型时读的一行摘要；form 只说明形态（app = 可运行演示项目，library = 可被引用的代码库）。副本本体连同 README 一起入库，本文件只是清单。",
+  "packages": {
+    "SkillPlayground": {
+      "url": "https://github.com/m969/SkillPlayground",
+      "purpose": "技能特效实验场：一组可运行的演示项目",
+      "use": "抄视觉与手感、找参考实现",
+      "form": "app"
+    },
+    "SkillFlow": {
+      "url": "https://github.com/m969/SkillFlow",
+      "purpose": "技能 / 战斗流程解释器（C# 库 + ES module，零第三方依赖）",
+      "use": "技能系统、连招、buff 流程、CD、事件等待",
+      "form": "library"
+    },
+    "VFXTweens": {
+      "url": "https://github.com/m969/VFXTweens",
+      "purpose": "代码 + 缓动组合的特效模板库（Unity 编参数 → JSON → Three.js 播放）",
+      "use": "冲击环、地面波纹、弧形斩击等程序化特效",
+      "form": "library"
+    }
+  }
+}

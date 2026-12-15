@@ -1,0 +1,551 @@
+/*
+ * render · HUD 样式
+ *
+ * 横屏 MMO 取向（故意偏离 TEMPLATE-SPEC §8.5 的竖屏分区，理由见 README 决策表）：
+ *   - 根容器 100dvh，四周 safe-area；画面中央留给探索视野
+ *   - 左上自身状态 / 顶部中央目标框 / 右上任务追踪 / 底部技能栏 / 左下日志
+ *   - touch-action: none 只给画布，不掐死整页滚动
+ */
+:root {
+    color-scheme: dark;
+}
+
+/* hidden 统一强制隐藏：避免局部的 display 声明把 hidden 属性盖掉。 */
+[hidden] {
+    display: none !important;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: #0d1411;
+    color: #e8eefc;
+    font-family: system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+    overflow: hidden;
+}
+
+/* 画布铺满视口，作为背景层。 */
+#game {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100vw;
+    height: 100dvh;
+    touch-action: none;
+}
+
+/* HUD 根层：不拦截指针，只有可交互面板恢复 pointer-events。 */
+#hud-root {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.panel {
+    position: absolute;
+    z-index: 2;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(120, 200, 170, 0.22);
+    background: rgba(10, 16, 14, 0.82);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    font-size: 13px;
+    line-height: 1.45;
+    color: #e8eefc;
+}
+
+.panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.panel-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: rgba(155, 227, 200, 0.85);
+    margin-bottom: 4px;
+}
+
+/* ---------- 左上：自身状态 ---------- */
+#self-panel {
+    top: 14px;
+    left: 14px;
+    width: 236px;
+}
+
+#self-name {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#self-realm {
+    font-size: 12px;
+    color: #ffd166;
+}
+
+.bar {
+    height: 8px;
+    margin-top: 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.bar > span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 4px;
+    transition: width 0.12s linear;
+}
+
+.bar-hp > span {
+    background: linear-gradient(90deg, #6fcf97, #27ae60);
+}
+
+.bar-exp {
+    height: 5px;
+}
+
+.bar-exp > span {
+    background: linear-gradient(90deg, #4dd0e1, #3f8ed6);
+}
+
+.bar-target > span {
+    background: linear-gradient(90deg, #ff8a80, #e74c3c);
+}
+
+.bar-sub {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3px;
+    font-size: 11px;
+    color: rgba(232, 238, 252, 0.65);
+}
+
+/* ---------- 顶部中央：目标框 ---------- */
+#target-panel {
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    text-align: center;
+}
+
+#target-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffb86b;
+}
+
+/* ---------- 右上：任务追踪 ---------- */
+#quest-panel {
+    top: 14px;
+    right: 14px;
+    width: 256px;
+    max-height: 46vh;
+    overflow-y: auto;
+}
+
+#quest-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffe08a;
+}
+
+#quest-summary {
+    margin-top: 3px;
+    font-size: 12px;
+    color: rgba(232, 238, 252, 0.62);
+}
+
+#quest-objectives,
+#dialogue-objectives {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+}
+
+#quest-objectives li,
+#dialogue-objectives li {
+    padding: 1px 0;
+    font-size: 12px;
+    color: rgba(232, 238, 252, 0.85);
+}
+
+li.done {
+    color: #8ff0a8;
+}
+
+#quest-hint {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 12px;
+    color: #ffd166;
+}
+
+/* ---------- NPC 交互提示与对话 ---------- */
+#npc-prompt {
+    position: absolute;
+    left: 50%;
+    bottom: 112px;
+    transform: translateX(-50%);
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 224, 138, 0.45);
+    background: rgba(10, 16, 14, 0.86);
+    color: #ffe08a;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#dialogue-panel {
+    left: 50%;
+    bottom: 104px;
+    transform: translateX(-50%);
+    width: min(560px, 68vw);
+    z-index: 5;
+    pointer-events: auto;
+}
+
+#dialogue-title {
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffe08a;
+}
+
+#dialogue-text {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(232, 238, 252, 0.88);
+}
+
+#dialogue-rewards {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #8ff0a8;
+}
+
+.dialogue-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+    min-height: 36px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(120, 200, 170, 0.4);
+    background: rgba(47, 107, 69, 0.55);
+    color: #e8eefc;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: rgba(64, 143, 92, 0.7);
+}
+
+.btn.primary {
+    border-color: rgba(77, 208, 225, 0.6);
+    background: rgba(31, 105, 120, 0.65);
+}
+
+.btn.primary:hover {
+    background: rgba(42, 140, 160, 0.8);
+}
+
+.btn.small {
+    min-height: 28px;
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+/* ---------- 背包与装备 ---------- */
+#inventory-panel {
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    width: 310px;
+    max-height: 72vh;
+    overflow-y: auto;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+#inv-stats {
+    margin: 4px 0 8px;
+    font-size: 12px;
+    color: rgba(232, 238, 252, 0.72);
+}
+
+#inv-equipment {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    margin-bottom: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e8eefc;
+    font-family: inherit;
+    font-size: 12px;
+    text-align: left;
+}
+
+button.item-row {
+    cursor: pointer;
+}
+
+button.item-row:hover {
+    border-color: rgba(120, 200, 170, 0.5);
+    background: rgba(120, 200, 170, 0.12);
+}
+
+.item-row:disabled {
+    cursor: default;
+    opacity: 0.72;
+}
+
+.item-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.item-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e8eefc;
+}
+
+.item-desc {
+    color: rgba(232, 238, 252, 0.55);
+}
+
+.item-side {
+    flex-shrink: 0;
+    font-weight: 700;
+    color: #ffd166;
+}
+
+/* ---------- 左下：事件日志 ---------- */
+#log-panel {
+    position: absolute;
+    z-index: 2;
+    left: 14px;
+    bottom: 16px;
+    width: 330px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+    line-height: 1.45;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- 右下：操作提示与联机状态 ---------- */
+#control-hint {
+    position: absolute;
+    z-index: 2;
+    right: 14px;
+    bottom: 14px;
+    max-width: 520px;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: right;
+    color: rgba(232, 238, 252, 0.45);
+}
+
+#status-line {
+    position: absolute;
+    z-index: 2;
+    right: 14px;
+    bottom: 50px;
+    font-size: 11px;
+    text-align: right;
+    color: rgba(155, 227, 200, 0.72);
+}
+
+/* ---------- 底部中央：技能栏 ---------- */
+#action-bar {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.skill-btn {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    min-height: 72px;
+    padding: 6px;
+    border-radius: 12px;
+    border: 1px solid var(--skill-color, rgba(120, 200, 170, 0.45));
+    background: rgba(10, 16, 14, 0.82);
+    color: #e8eefc;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.skill-btn:hover {
+    background: rgba(22, 38, 32, 0.9);
+}
+
+.skill-btn.disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.skill-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--skill-color, #e8eefc);
+}
+
+.skill-key {
+    position: absolute;
+    right: 5px;
+    bottom: 3px;
+    font-size: 11px;
+    color: rgba(232, 238, 252, 0.6);
+}
+
+.skill-cd {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.62);
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffd166;
+}
+
+.skill-cd[hidden] {
+    display: none;
+}
+
+/* ---------- 死亡遮罩 ---------- */
+#death-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(40, 6, 6, 0.5);
+    color: rgba(255, 220, 220, 0.85);
+    font-size: 14px;
+}
+
+#death-overlay strong {
+    font-size: 30px;
+    color: #ff8a80;
+}
+
+#death-overlay[hidden] {
+    display: none;
+}
+
+/* ---------- 世界坐标投影层 ---------- */
+#nameplate-layer,
+#float-layer {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.nameplate {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    will-change: transform;
+}
+
+.np-name {
+    line-height: 1.2;
+}
+
+.np-bar {
+    width: 46px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+.np-fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 2px;
+}
+
+.float {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+    will-change: transform, opacity;
+}

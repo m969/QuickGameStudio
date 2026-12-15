@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "world.main",
+  "name": "持久世界基础配置",
+  "world": {
+    "mapWidth": 80,
+    "mapDepth": 80,
+    "respawnPoint": {
+      "x": 40,
+      "z": 40
+    }
+  },
+  "character": {
+    "moveSpeedPerSecond": 5,
+    "initialHealth": 1500,
+    "maxHealth": 1500,
+    "respawnDelaySeconds": 5
+  },
+  "monster": {
+    "id": "soul-001",
+    "spawnPointId": "soul-spawn-001",
+    "type": "soul",
+    "name": "魔魂",
+    "position": {
+      "x": 60,
+      "z": 40
+    },
+    "maxHealth": 60,
+    "attackDamage": 5,
+    "attackIntervalSeconds": 2,
+    "respawnDelaySeconds": 15,
+    "killReward": {
+      "resourceCode": "construction_material",
+      "amount": 1
+    }
+  },
+  "alchemyRoom": {
+    "buildingType": "alchemy_room",
+    "buildCost": {
+      "resourceCode": "construction_material",
+      "amount": 15
+    },
+    "buildDurationSeconds": 15,
+    "productionCost": {
+      "resourceCode": "construction_material",
+      "amount": 1
+    },
+    "productionDurationSeconds": 15,
+    "output": {
+      "itemCode": "recovery_pill",
+      "amount": 1,
+      "healAmount": 80
+    }
+  }
+}

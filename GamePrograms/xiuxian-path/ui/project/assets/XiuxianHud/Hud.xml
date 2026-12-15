@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component size="1440,900">
+  <displayList>
+    <graph id="n0_top_bg" name="top.bg" xy="10,10" size="1420,64" type="rect" lineSize="1" lineColor="#2a3446" fillColor="#0e141e"/>
+    <text id="n1_top_realmName" name="top.realmName" xy="28,18" size="90,26" fontSize="20" color="#d8b45c" align="left" vAlign="middle" singleLine="true" text="炼气"/>
+    <text id="n2_top_realmIndex" name="top.realmIndex" xy="28,44" size="90,18" fontSize="11" color="#6b7789" align="left" vAlign="middle" singleLine="true" text="第 1 境"/>
+    <text id="n3_top_cultText" name="top.cultText" xy="130,18" size="300,18" fontSize="12" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text="修为 0 / 120"/>
+    <graph id="n4_top_cultTrack" name="top.cultTrack" xy="130,38" size="1120,8" type="rect" lineSize="0" lineColor="#1b2331" fillColor="#1b2331"/>
+    <graph id="n5_top_cultBar" name="top.cultBar" xy="130,38" size="1,8" type="rect" lineSize="0" lineColor="#7fc4ff" fillColor="#7fc4ff"/>
+    <text id="n6_top_hpText" name="top.hpText" xy="130,50" size="300,16" fontSize="12" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text="气血 0 / 0"/>
+    <graph id="n7_top_hpTrack" name="top.hpTrack" xy="130,66" size="1120,6" type="rect" lineSize="0" lineColor="#1b2331" fillColor="#1b2331"/>
+    <graph id="n8_top_hpBar" name="top.hpBar" xy="130,66" size="1,6" type="rect" lineSize="0" lineColor="#59c08a" fillColor="#59c08a"/>
+    <graph id="n9_stats_bg" name="stats.bg" xy="10,84" size="260,196" type="rect" lineSize="1" lineColor="#2a3446" fillColor="#0e141e"/>
+    <text id="n10_stats_title" name="stats.title" xy="24,92" size="120,22" fontSize="12" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text="道体"/>
+    <text id="n11_stats_colBase" name="stats.colBase" xy="114,94" size="46,18" fontSize="10" color="#6b7789" align="right" vAlign="middle" singleLine="true" text="基础"/>
+    <text id="n12_stats_colBonus" name="stats.colBonus" xy="166,94" size="46,18" fontSize="10" color="#6b7789" align="right" vAlign="middle" singleLine="true" text="装备"/>
+    <text id="n13_stats_colFinal" name="stats.colFinal" xy="218,94" size="42,18" fontSize="10" color="#6b7789" align="right" vAlign="middle" singleLine="true" text="最终"/>
+    <text id="n14_stat_maxHp_label" name="stat.maxHp.label" xy="24,120" size="92,20" fontSize="12" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text="气血上限"/>
+    <text id="n15_stat_maxHp_base" name="stat.maxHp.base" xy="114,120" size="46,20" fontSize="12" color="#6b7789" align="right" vAlign="middle" singleLine="true" text="0"/>
+    <text id="n16_stat_maxHp_bonus" name="stat.maxHp.bonus" xy="166,120" size="46,20" fontSize="12" color="#59c08a" align="right" vAlign="middle" singleLine="true" text="—"/>
+    <text id="n17_stat_maxHp_final" name="stat.maxHp.final" xy="218,120" size="42,20" fontSize="12" color="#e8eefc" align="right" vAlign="middle" singleLine="true" text="0"/>
+    <text id="n18_stat_atk_label" name="stat.atk.label" xy="24,154" size="92,20" fontSize="12" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text="攻击"/>
+    <text id="n19_stat_atk_base" name="stat.atk.base" xy="114,154" size="46,20" fontSize="12" color="#6b7789" align="right" vAlign="middle" singleLine="true" text="0"/>
+    <text id="n20_stat_atk_bonus" name="stat.atk.bonus" xy="166,154" size="46,20" fontSize="12" color="#59c08a" align="right" vAlign="middle" singleLine="true" text="—"/>
+    <text id="n21_stat_atk_final" name="stat.atk.final" xy="218,154" size="42,20" fontSize="12" color="#e8eefc" align="right" vAlign="middle" singleLine="true" text="0"/>
+    <text id="n22_stat_def_label" name="stat.def.label" xy="24,188" size="92,20" fontSize="12" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text="防御"/>
+    <text id="n23_stat_def_base" name="stat.def.base" xy="114,188" size="46,20" fontSize="12" color="#6b7789" align="right" vAlign="middle" singleLine="true" text="0"/>
+    <text id="n24_stat_def_bonus" name="stat.def.bonus" xy="166,188" size="46,20" fontSize="12" color="#59c08a" align="right" vAlign="middle" singleLine="true" text="—"/>
+    <text id="n25_stat_def_final" name="stat.def.final" xy="218,188" size="42,20" fontSize="12" color="#e8eefc" align="right" vAlign="middle" singleLine="true" text="0"/>
+    <text id="n26_stat_cultSpeed_label" name="stat.cultSpeed.label" xy="24,222" size="92,20" fontSize="12" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text="修炼速率"/>
+    <text id="n27_stat_cultSpeed_base" name="stat.cultSpeed.base" xy="114,222" size="46,20" fontSize="12" color="#6b7789" align="right" vAlign="middle" singleLine="true" text="0"/>
+    <text id="n28_stat_cultSpeed_bonus" name="stat.cultSpeed.bonus" xy="166,222" size="46,20" fontSize="12" color="#59c08a" align="right" vAlign="middle" singleLine="true" text="—"/>
+    <text id="n29_stat_cultSpeed_final" name="stat.cultSpeed.final" xy="218,222" size="42,20" fontSize="12" color="#e8eefc" align="right" vAlign="middle" singleLine="true" text="0"/>
+    <graph id="n30_quests_bg" name="quests.bg" xy="10,292" size="260,492" type="rect" lineSize="1" lineColor="#2a3446" fillColor="#0e141e"/>
+    <text id="n31_quests_title" name="quests.title" xy="24,300" size="120,22" fontSize="12" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text="任务"/>
+    <graph id="n32_quest_0_bg" name="quest.0.bg" xy="18,324" size="244,84" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <graph id="n33_quest_0_status" name="quest.0.status" xy="18,324" size="3,84" type="rect" lineSize="0" lineColor="#7fc4ff" fillColor="#7fc4ff"/>
+    <text id="n34_quest_0_title" name="quest.0.title" xy="28,330" size="224,20" fontSize="13" color="#e8eefc" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n35_quest_0_goal" name="quest.0.goal" xy="28,348" size="224,18" fontSize="11" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n36_quest_0_track" name="quest.0.track" xy="28,368" size="208,4" type="rect" lineSize="0" lineColor="#1b2331" fillColor="#1b2331"/>
+    <graph id="n37_quest_0_bar" name="quest.0.bar" xy="28,368" size="1,4" type="rect" lineSize="0" lineColor="#7fc4ff" fillColor="#7fc4ff"/>
+    <text id="n38_quest_0_reward" name="quest.0.reward" xy="28,374" size="224,16" fontSize="10" color="#6b7789" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n39_quest_0_claim" name="quest.0.claim" xy="192,390" size="56,20" fontSize="12" color="#d8b45c" align="right" vAlign="middle" singleLine="true" text="领取"/>
+    <graph id="n40_quest_1_bg" name="quest.1.bg" xy="18,416" size="244,84" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <graph id="n41_quest_1_status" name="quest.1.status" xy="18,416" size="3,84" type="rect" lineSize="0" lineColor="#7fc4ff" fillColor="#7fc4ff"/>
+    <text id="n42_quest_1_title" name="quest.1.title" xy="28,422" size="224,20" fontSize="13" color="#e8eefc" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n43_quest_1_goal" name="quest.1.goal" xy="28,440" size="224,18" fontSize="11" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n44_quest_1_track" name="quest.1.track" xy="28,460" size="208,4" type="rect" lineSize="0" lineColor="#1b2331" fillColor="#1b2331"/>
+    <graph id="n45_quest_1_bar" name="quest.1.bar" xy="28,460" size="1,4" type="rect" lineSize="0" lineColor="#7fc4ff" fillColor="#7fc4ff"/>
+    <text id="n46_quest_1_reward" name="quest.1.reward" xy="28,466" size="224,16" fontSize="10" color="#6b7789" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n47_quest_1_claim" name="quest.1.claim" xy="192,482" size="56,20" fontSize="12" color="#d8b45c" align="right" vAlign="middle" singleLine="true" text="领取"/>
+    <graph id="n48_quest_2_bg" name="quest.2.bg" xy="18,508" size="244,84" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <graph id="n49_quest_2_status" name="quest.2.status" xy="18,508" size="3,84" type="rect" lineSize="0" lineColor="#7fc4ff" fillColor="#7fc4ff"/>
+    <text id="n50_quest_2_title" name="quest.2.title" xy="28,514" size="224,20" fontSize="13" color="#e8eefc" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n51_quest_2_goal" name="quest.2.goal" xy="28,532" size="224,18" fontSize="11" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n52_quest_2_track" name="quest.2.track" xy="28,552" size="208,4" type="rect" lineSize="0" lineColor="#1b2331" fillColor="#1b2331"/>
+    <graph id="n53_quest_2_bar" name="quest.2.bar" xy="28,552" size="1,4" type="rect" lineSize="0" lineColor="#7fc4ff" fillColor="#7fc4ff"/>
+    <text id="n54_quest_2_reward" name="quest.2.reward" xy="28,558" size="224,16" fontSize="10" color="#6b7789" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n55_quest_2_claim" name="quest.2.claim" xy="192,574" size="56,20" fontSize="12" color="#d8b45c" align="right" vAlign="middle" singleLine="true" text="领取"/>
+    <graph id="n56_quest_3_bg" name="quest.3.bg" xy="18,600" size="244,84" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <graph id="n57_quest_3_status" name="quest.3.status" xy="18,600" size="3,84" type="rect" lineSize="0" lineColor="#7fc4ff" fillColor="#7fc4ff"/>
+    <text id="n58_quest_3_title" name="quest.3.title" xy="28,606" size="224,20" fontSize="13" color="#e8eefc" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n59_quest_3_goal" name="quest.3.goal" xy="28,624" size="224,18" fontSize="11" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n60_quest_3_track" name="quest.3.track" xy="28,644" size="208,4" type="rect" lineSize="0" lineColor="#1b2331" fillColor="#1b2331"/>
+    <graph id="n61_quest_3_bar" name="quest.3.bar" xy="28,644" size="1,4" type="rect" lineSize="0" lineColor="#7fc4ff" fillColor="#7fc4ff"/>
+    <text id="n62_quest_3_reward" name="quest.3.reward" xy="28,650" size="224,16" fontSize="10" color="#6b7789" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n63_quest_3_claim" name="quest.3.claim" xy="192,666" size="56,20" fontSize="12" color="#d8b45c" align="right" vAlign="middle" singleLine="true" text="领取"/>
+    <graph id="n64_quest_4_bg" name="quest.4.bg" xy="18,692" size="244,84" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <graph id="n65_quest_4_status" name="quest.4.status" xy="18,692" size="3,84" type="rect" lineSize="0" lineColor="#7fc4ff" fillColor="#7fc4ff"/>
+    <text id="n66_quest_4_title" name="quest.4.title" xy="28,698" size="224,20" fontSize="13" color="#e8eefc" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n67_quest_4_goal" name="quest.4.goal" xy="28,716" size="224,18" fontSize="11" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n68_quest_4_track" name="quest.4.track" xy="28,736" size="208,4" type="rect" lineSize="0" lineColor="#1b2331" fillColor="#1b2331"/>
+    <graph id="n69_quest_4_bar" name="quest.4.bar" xy="28,736" size="1,4" type="rect" lineSize="0" lineColor="#7fc4ff" fillColor="#7fc4ff"/>
+    <text id="n70_quest_4_reward" name="quest.4.reward" xy="28,742" size="224,16" fontSize="10" color="#6b7789" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n71_quest_4_claim" name="quest.4.claim" xy="192,758" size="56,20" fontSize="12" color="#d8b45c" align="right" vAlign="middle" singleLine="true" text="领取"/>
+    <graph id="n72_equip_bg" name="equip.bg" xy="1172,84" size="258,128" type="rect" lineSize="1" lineColor="#2a3446" fillColor="#0e141e"/>
+    <text id="n73_equip_title" name="equip.title" xy="1186,92" size="120,22" fontSize="12" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text="法宝"/>
+    <text id="n74_equip_weapon_label" name="equip.weapon.label" xy="1186,118" size="46,22" fontSize="11" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n75_equip_weapon_name" name="equip.weapon.name" xy="1238,118" size="174,22" fontSize="12" color="#e8eefc" align="right" vAlign="middle" singleLine="true" text=""/>
+    <text id="n76_equip_armor_label" name="equip.armor.label" xy="1186,148" size="46,22" fontSize="11" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n77_equip_armor_name" name="equip.armor.name" xy="1238,148" size="174,22" fontSize="12" color="#e8eefc" align="right" vAlign="middle" singleLine="true" text=""/>
+    <text id="n78_equip_talisman_label" name="equip.talisman.label" xy="1186,178" size="46,22" fontSize="11" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n79_equip_talisman_name" name="equip.talisman.name" xy="1238,178" size="174,22" fontSize="12" color="#e8eefc" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n80_bag_bg" name="bag.bg" xy="1172,220" size="258,224" type="rect" lineSize="1" lineColor="#2a3446" fillColor="#0e141e"/>
+    <text id="n81_bag_title" name="bag.title" xy="1186,228" size="120,22" fontSize="12" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text="须弥袋"/>
+    <graph id="n82_bag_0_bg" name="bag.0.bg" xy="1182,252" size="58,58" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <text id="n83_bag_0_name" name="bag.0.name" xy="1185,266" size="52,28" fontSize="10" color="#e8eefc" align="center" vAlign="middle" text=""/>
+    <text id="n84_bag_0_count" name="bag.0.count" xy="1185,292" size="50,14" fontSize="10" color="#93a0b8" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n85_bag_1_bg" name="bag.1.bg" xy="1244,252" size="58,58" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <text id="n86_bag_1_name" name="bag.1.name" xy="1247,266" size="52,28" fontSize="10" color="#e8eefc" align="center" vAlign="middle" text=""/>
+    <text id="n87_bag_1_count" name="bag.1.count" xy="1247,292" size="50,14" fontSize="10" color="#93a0b8" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n88_bag_2_bg" name="bag.2.bg" xy="1306,252" size="58,58" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <text id="n89_bag_2_name" name="bag.2.name" xy="1309,266" size="52,28" fontSize="10" color="#e8eefc" align="center" vAlign="middle" text=""/>
+    <text id="n90_bag_2_count" name="bag.2.count" xy="1309,292" size="50,14" fontSize="10" color="#93a0b8" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n91_bag_3_bg" name="bag.3.bg" xy="1368,252" size="58,58" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <text id="n92_bag_3_name" name="bag.3.name" xy="1371,266" size="52,28" fontSize="10" color="#e8eefc" align="center" vAlign="middle" text=""/>
+    <text id="n93_bag_3_count" name="bag.3.count" xy="1371,292" size="50,14" fontSize="10" color="#93a0b8" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n94_bag_4_bg" name="bag.4.bg" xy="1182,314" size="58,58" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <text id="n95_bag_4_name" name="bag.4.name" xy="1185,328" size="52,28" fontSize="10" color="#e8eefc" align="center" vAlign="middle" text=""/>
+    <text id="n96_bag_4_count" name="bag.4.count" xy="1185,354" size="50,14" fontSize="10" color="#93a0b8" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n97_bag_5_bg" name="bag.5.bg" xy="1244,314" size="58,58" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <text id="n98_bag_5_name" name="bag.5.name" xy="1247,328" size="52,28" fontSize="10" color="#e8eefc" align="center" vAlign="middle" text=""/>
+    <text id="n99_bag_5_count" name="bag.5.count" xy="1247,354" size="50,14" fontSize="10" color="#93a0b8" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n100_bag_6_bg" name="bag.6.bg" xy="1306,314" size="58,58" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <text id="n101_bag_6_name" name="bag.6.name" xy="1309,328" size="52,28" fontSize="10" color="#e8eefc" align="center" vAlign="middle" text=""/>
+    <text id="n102_bag_6_count" name="bag.6.count" xy="1309,354" size="50,14" fontSize="10" color="#93a0b8" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n103_bag_7_bg" name="bag.7.bg" xy="1368,314" size="58,58" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <text id="n104_bag_7_name" name="bag.7.name" xy="1371,328" size="52,28" fontSize="10" color="#e8eefc" align="center" vAlign="middle" text=""/>
+    <text id="n105_bag_7_count" name="bag.7.count" xy="1371,354" size="50,14" fontSize="10" color="#93a0b8" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n106_bag_8_bg" name="bag.8.bg" xy="1182,376" size="58,58" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <text id="n107_bag_8_name" name="bag.8.name" xy="1185,390" size="52,28" fontSize="10" color="#e8eefc" align="center" vAlign="middle" text=""/>
+    <text id="n108_bag_8_count" name="bag.8.count" xy="1185,416" size="50,14" fontSize="10" color="#93a0b8" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n109_bag_9_bg" name="bag.9.bg" xy="1244,376" size="58,58" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <text id="n110_bag_9_name" name="bag.9.name" xy="1247,390" size="52,28" fontSize="10" color="#e8eefc" align="center" vAlign="middle" text=""/>
+    <text id="n111_bag_9_count" name="bag.9.count" xy="1247,416" size="50,14" fontSize="10" color="#93a0b8" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n112_bag_10_bg" name="bag.10.bg" xy="1306,376" size="58,58" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <text id="n113_bag_10_name" name="bag.10.name" xy="1309,390" size="52,28" fontSize="10" color="#e8eefc" align="center" vAlign="middle" text=""/>
+    <text id="n114_bag_10_count" name="bag.10.count" xy="1309,416" size="50,14" fontSize="10" color="#93a0b8" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n115_bag_11_bg" name="bag.11.bg" xy="1368,376" size="58,58" type="rect" lineSize="1" lineColor="#243044" fillColor="#141b26"/>
+    <text id="n116_bag_11_name" name="bag.11.name" xy="1371,390" size="52,28" fontSize="10" color="#e8eefc" align="center" vAlign="middle" text=""/>
+    <text id="n117_bag_11_count" name="bag.11.count" xy="1371,416" size="50,14" fontSize="10" color="#93a0b8" align="right" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n118_log_bg" name="log.bg" xy="1172,458" size="258,154" type="rect" lineSize="1" lineColor="#2a3446" fillColor="#0e141e"/>
+    <text id="n119_log_title" name="log.title" xy="1186,466" size="120,22" fontSize="12" color="#93a0b8" align="left" vAlign="middle" singleLine="true" text="见闻"/>
+    <text id="n120_log_0" name="log.0" xy="1184,492" size="234,18" fontSize="11" color="#6b7789" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n121_log_1" name="log.1" xy="1184,511" size="234,18" fontSize="11" color="#6b7789" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n122_log_2" name="log.2" xy="1184,530" size="234,18" fontSize="11" color="#6b7789" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n123_log_3" name="log.3" xy="1184,549" size="234,18" fontSize="11" color="#6b7789" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n124_log_4" name="log.4" xy="1184,568" size="234,18" fontSize="11" color="#6b7789" align="left" vAlign="middle" singleLine="true" text=""/>
+    <text id="n125_log_5" name="log.5" xy="1184,587" size="234,18" fontSize="11" color="#e8eefc" align="left" vAlign="middle" singleLine="true" text=""/>
+    <graph id="n126_bottom_bg" name="bottom.bg" xy="10,826" size="1420,64" type="rect" lineSize="1" lineColor="#2a3446" fillColor="#0e141e"/>
+    <text id="n127_bottom_hint" name="bottom.hint" xy="26,834" size="1100,48" fontSize="12" color="#6b7789" align="left" vAlign="middle" text=""/>
+    <graph id="n128_btn_meditate_bg" name="btn.meditate.bg" xy="1162,840" size="120,36" type="rect" lineSize="1" lineColor="#3a4a63" fillColor="#1b2434"/>
+    <text id="n129_btn_meditate_label" name="btn.meditate.label" xy="1162,840" size="120,36" fontSize="14" color="#e8eefc" align="center" vAlign="middle" singleLine="true" text="打 坐"/>
+    <graph id="n130_btn_break_bg" name="btn.break.bg" xy="1294,840" size="120,36" type="rect" lineSize="1" lineColor="#3a4a63" fillColor="#20283a"/>
+    <text id="n131_btn_break_label" name="btn.break.label" xy="1294,840" size="120,36" fontSize="14" color="#93a0b8" align="center" vAlign="middle" singleLine="true" text="突 破"/>
+    <graph id="n132_debug_bg" name="debug.bg" xy="1290,630" size="140,144" type="rect" lineSize="1" lineColor="#2a3446" fillColor="#0b111a"/>
+    <text id="n133_debug_title" name="debug.title" xy="1300,634" size="120,20" fontSize="11" color="#6b7789" align="left" vAlign="middle" singleLine="true" text="调试"/>
+    <graph id="n134_debug_cultivation_bg" name="debug.cultivation.bg" xy="1298,656" size="124,24" type="rect" lineSize="1" lineColor="#2a3446" fillColor="#1b2434"/>
+    <text id="n135_debug_cultivation_label" name="debug.cultivation.label" xy="1298,656" size="124,24" fontSize="11" color="#93a0b8" align="center" vAlign="middle" singleLine="true" text="修为 +200"/>
+    <graph id="n136_debug_herb_bg" name="debug.herb.bg" xy="1298,686" size="124,24" type="rect" lineSize="1" lineColor="#2a3446" fillColor="#1b2434"/>
+    <text id="n137_debug_herb_label" name="debug.herb.label" xy="1298,686" size="124,24" fontSize="11" color="#93a0b8" align="center" vAlign="middle" singleLine="true" text="灵草 ×5"/>
+    <graph id="n138_debug_sword_bg" name="debug.sword.bg" xy="1298,716" size="124,24" type="rect" lineSize="1" lineColor="#2a3446" fillColor="#1b2434"/>
+    <text id="n139_debug_sword_label" name="debug.sword.label" xy="1298,716" size="124,24" fontSize="11" color="#93a0b8" align="center" vAlign="middle" singleLine="true" text="寒霜剑 ×1"/>
+    <graph id="n140_debug_realm_bg" name="debug.realm.bg" xy="1298,746" size="124,24" type="rect" lineSize="1" lineColor="#2a3446" fillColor="#1b2434"/>
+    <text id="n141_debug_realm_label" name="debug.realm.label" xy="1298,746" size="124,24" fontSize="11" color="#93a0b8" align="center" vAlign="middle" singleLine="true" text="升一境"/>
+  </displayList>
+</component>

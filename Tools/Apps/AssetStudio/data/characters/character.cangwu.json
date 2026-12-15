@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "character.cangwu",
+  "type": "character",
+  "name": "苍梧",
+  "tags": ["侠客", "拳法"],
+  "model": "assets/character.cangwu/model.glb",
+  "preview": {
+    "camera": "studio",
+    "pose": "idle",
+    "displayTransform": {
+      "position": { "x": 0, "y": 0, "z": 0 },
+      "rotationDeg": { "x": 0, "y": 0, "z": 0 },
+      "scale": { "x": 1, "y": 1, "z": 1 }
+    }
+  }
+}

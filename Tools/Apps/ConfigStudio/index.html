@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>ConfigStudio · 持久世界配置</title>
+    </head>
+    <body>
+        <!--
+            静态骨架：三块坑位（左侧分类导航 / 地图预览 / 参数表单）。
+            动态内容由 src/render/hud.ts 填，表单还能再由 kernel 的字段表生成。
+        -->
+        <main class="studio">
+            <aside class="sidebar">
+                <div class="brand">
+                    <div class="brand-mark">W</div>
+                    <div class="brand-copy">
+                        <strong>ConfigStudio</strong>
+                        <span>持久世界配置</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="eyebrow">独立工具工程</span>
+                    <strong>持久世界</strong>
+                    <span class="project-path">ConfigStudio</span>
+                </div>
+
+                <nav class="section-nav" aria-label="配置分类">
+                    <span class="eyebrow nav-heading">配置分类</span>
+                    <a href="#world" data-section="world">世界与地图</a>
+                    <a href="#character" data-section="character">角色</a>
+                    <a href="#monster" data-section="monster">魔魂刷新点</a>
+                    <a href="#alchemy" data-section="alchemy">炼丹房</a>
+                </nav>
+
+                <div class="sidebar-bottom">
+                    <span class="data-location">data/world/world.config.json</span>
+                    <span class="sidebar-version">五层结构 · JSON v1</span>
+                </div>
+            </aside>
+
+            <section class="workspace">
+                <header class="topbar">
+                    <div class="breadcrumbs">
+                        <span>配置</span>
+                        <span class="breadcrumb-divider">/</span>
+                        <strong>持久世界</strong>
+                    </div>
+                    <div class="topbar-actions">
+                        <span class="save-state">
+                            <span class="save-dot" id="save-dot"></span>
+                            <span id="save-state">已同步</span>
+                        </span>
+                        <button class="button button-secondary" id="export" disabled>导出运行时配置</button>
+                        <button class="button button-primary" id="save" disabled>保存配置</button>
+                    </div>
+                </header>
+
+                <section class="config-page">
+                    <div class="page-heading">
+                        <div>
+                            <h1>持久世界配置</h1>
+                            <p>编辑首期 MMO 世界参数，并预览复活点与魔魂刷新位置</p>
+                        </div>
+                        <span class="config-id" id="config-id"></span>
+                    </div>
+
+                    <div class="empty-state" id="empty-state">正在读取配置…</div>
+
+                    <div class="editor-grid">
+                        <section class="preview-panel panel" id="preview-panel" hidden>
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">Three.js 预览</span>
+                                    <strong id="preview-name"></strong>
+                                </div>
+                                <span class="type-pill">世界地图</span>
+                            </div>
+                            <div class="map-viewport">
+                                <div id="map-canvas" class="map-canvas"></div>
+                                <div class="map-legend">
+                                    <span><i class="legend-respawn"></i>角色复活点</span>
+                                    <span><i class="legend-monster"></i>魔魂刷新点</span>
+                                </div>
+                                <div id="preview-error" hidden></div>
+                            </div>
+                            <div class="preview-footer">
+                                <span id="size-text"></span>
+                                <span>拖动旋转 · 滚轮缩放</span>
+                            </div>
+                        </section>
+
+                        <section class="settings-panel panel" id="settings-panel" hidden>
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">参数编辑</span>
+                                    <strong>世界规则</strong>
+                                </div>
+                                <span class="type-pill">JSON v1</span>
+                            </div>
+                            <div class="settings-scroll" id="settings-body"></div>
+                        </section>
+                    </div>
+
+                    <p class="runtime-note">
+                        配置独立保存于本工程；当前游戏服务端尚未读取此 JSON。
+                    </p>
+
+                    <div class="toast" id="status-line" role="status" hidden>
+                        <span></span>
+                        <button aria-label="关闭提示">×</button>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <script type="module" src="/src/client/main.ts"></script>
+    </body>
+</html>

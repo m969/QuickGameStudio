@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.local
+
+# 运行时存档
+data/save.json

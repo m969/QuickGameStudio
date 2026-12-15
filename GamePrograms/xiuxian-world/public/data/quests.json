@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "quests": [
+    {
+      "id": "q-clear-road",
+      "title": "清理山道",
+      "giverNpcId": "elder",
+      "prerequisite": null,
+      "summary": "青石谷东北的山道上有青毛妖狼出没，清虚长老请你出手清理。",
+      "acceptText": "山道上的青毛妖狼近日扰害行人，劳烦道友出手，斩杀三只。",
+      "progressText": "妖狼未除，山道难安。它们就在青石谷东北方向。",
+      "finishText": "道友身手不凡，青石谷记下这份情。",
+      "objectives": [{ "type": "kill", "monsterId": "green-wolf", "count": 3 }],
+      "rewards": { "exp": 45, "items": [] }
+    },
+    {
+      "id": "q-gather-cores",
+      "title": "采集妖丹",
+      "giverNpcId": "elder",
+      "prerequisite": "q-clear-road",
+      "summary": "山精与妖狼体内会凝结妖丹，长老需要三枚妖丹入药。",
+      "acceptText": "谷中丹房缺些妖丹入药，妖狼与山精体内皆有，取三枚回来即可。",
+      "progressText": "妖丹还差几枚，可继续在东北山道与西北林间寻找。",
+      "finishText": "三枚妖丹成色不错。这把青锋剑赠你防身，记得按 B 在背包中装备。",
+      "objectives": [{ "type": "collect", "itemId": "demon-core", "count": 3 }],
+      "rewards": { "exp": 70, "items": [{ "itemId": "qingfeng-sword", "count": 1 }] }
+    },
+    {
+      "id": "q-purge-grove",
+      "title": "肃清林间",
+      "giverNpcId": "elder",
+      "prerequisite": "q-gather-cores",
+      "summary": "西北林间的山精躁动不安，清理四只山精以安谷民。",
+      "acceptText": "西北林间的山精近日躁动，已伤了几名采药人。去肃清四只山精吧。",
+      "progressText": "山精仍在西北林间游荡，莫要大意。",
+      "finishText": "林间清静了。这件粗布道袍虽朴素，却缝了护身符纹，赠予道友。",
+      "objectives": [{ "type": "kill", "monsterId": "mountain-spirit", "count": 4 }],
+      "rewards": { "exp": 120, "items": [{ "itemId": "cloth-robe", "count": 1 }] }
+    },
+    {
+      "id": "q-slay-wolf-king",
+      "title": "讨伐妖狼王",
+      "giverNpcId": "elder",
+      "prerequisite": "q-purge-grove",
+      "summary": "东北深处盘踞着赤目妖狼王，它是群狼躁动的根源。",
+      "acceptText": "东北深处盘踞着赤目妖狼王，群狼皆听它号令。此獠凶悍，道友务必带足丹药。",
+      "progressText": "妖狼王仍在东北深处，先去装备好兵器与道袍再战。",
+      "finishText": "妖狼王伏诛，青石谷从此安宁。这柄狼牙刃与两枚回气丹，是道友应得的。",
+      "objectives": [{ "type": "kill", "monsterId": "wolf-king", "count": 1 }],
+      "rewards": {
+        "exp": 260,
+        "items": [
+          { "itemId": "wolf-fang-blade", "count": 1 },
+          { "itemId": "healing-pill", "count": 2 }
+        ]
+      }
+    }
+  ]
+}

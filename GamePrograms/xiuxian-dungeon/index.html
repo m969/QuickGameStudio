@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#15101f" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>仙途副本</title>
+  </head>
+
+  <body>
+    <!-- 舞台：固定 390×844，窗口更大时留边，保证所有设备上取景一致。 -->
+    <div id="stage">
+      <canvas id="game"></canvas>
+
+      <!-- 顶部：Boss 名字 / 动作标签 / 血条 / 剩余时间 -->
+      <div id="boss-bar">
+        <div class="boss-line">
+          <strong id="boss-name">赤焰魔胎</strong>
+          <span id="boss-action">游走</span>
+          <span id="boss-timer">3:00</span>
+        </div>
+        <div class="bar boss"><span id="boss-hp-fill"></span></div>
+        <div class="hp-text"><span id="boss-hp-text">8000 / 8000</span></div>
+      </div>
+
+      <!-- 联机时显示房号，单机隐藏 -->
+      <div id="room-code" hidden></div>
+
+      <!-- 队伍列表：联机时列出每位参战者的名字与血条 -->
+      <div id="party" hidden></div>
+
+      <!-- 左上：玩家境界与气血 -->
+      <div id="player-bar">
+        <span id="player-realm">练气</span>
+        <div class="bar player"><span id="player-hp-fill"></span></div>
+        <div class="hp-text"><span id="player-hp-text">300 / 300</span></div>
+      </div>
+
+      <!-- 中间：伤害飘字层 -->
+      <div id="float-layer"></div>
+
+      <!-- 右下：技能盘（由 render/hud.ts 生成三个圆钮） -->
+      <div id="skills"></div>
+
+      <!-- 虚拟摇杆：只在左半屏按下时出现，跟随手指。 -->
+      <div id="stick" data-on="0"></div>
+
+      <div id="toast"></div>
+
+      <div id="over" hidden>
+        <div id="over-title"></div>
+        <div id="over-detail"></div>
+        <button id="over-restart" type="button">再来一局</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

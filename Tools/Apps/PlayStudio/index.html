@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1220" />
+    <title>PlayStudio 试玩台</title>
+  </head>
+
+  <body>
+    <!-- 顶部工具栏：游戏地址 + 设备选择 + 刷新 -->
+    <header id="bar">
+      <div class="group">
+        <label for="project">工程</label>
+        <select id="project" title="自动发现的 GamePrograms 工程">
+          <option value="">（扫描中…）</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label for="url">或手填地址</label>
+        <input id="url" type="url" spellcheck="false" placeholder="http://localhost:4350" />
+        <button id="open" type="button">打开</button>
+        <button id="reload" type="button" title="重新加载 iframe">刷新</button>
+      </div>
+
+      <div class="group" id="devices"></div>
+
+      <div class="group">
+        <label>
+          宽 <input id="custom-w" type="number" min="200" max="2560" step="1" />
+        </label>
+        <label>
+          高 <input id="custom-h" type="number" min="200" max="2560" step="1" />
+        </label>
+        <label class="check"><input id="safe-area" type="checkbox" /> 安全区</label>
+      </div>
+    </header>
+
+    <!-- 舞台：设备框按预设逻辑分辨率渲染，整体等比缩放到窗口内 -->
+    <main id="area">
+      <div id="frame">
+        <iframe id="game" title="游戏画面" allow="autoplay; fullscreen"></iframe>
+        <div id="safe-top" hidden></div>
+        <div id="safe-bottom" hidden></div>
+      </div>
+    </main>
+
+    <!-- 底部信息条 -->
+    <footer id="info"></footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

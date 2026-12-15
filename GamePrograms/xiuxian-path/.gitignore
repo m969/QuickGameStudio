@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.local
+
+# 运行时存档（服务端写，属于本地状态）
+data/save.json

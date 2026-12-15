@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover：让 safe-area-inset-* 生效，刘海与手势条不挡 UI。 -->
+    <!-- 横屏 MMO 取向：故意偏离 TEMPLATE-SPEC §8.5 的竖屏分区，HUD 改为左上状态 / 右上任务 / 底部技能栏。 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1411" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>问道九州</title>
+  </head>
+
+  <body>
+    <!-- 3D 画布：铺满整个视口作为背景层，地形与实体的搭建在 src/render/scene.ts。 -->
+    <canvas id="game"></canvas>
+
+    <!-- HUD 根层：整体不拦截点击，只有面板/按钮局部可点。 -->
+    <div id="hud-root">
+      <!-- 左上：自身状态面板 -->
+      <section id="self-panel" class="panel">
+        <div class="panel-head">
+          <span id="self-name">修士</span>
+          <span id="self-realm">练气一层</span>
+        </div>
+        <div class="bar bar-hp"><span id="self-hp-fill"></span></div>
+        <div class="bar-sub">
+          <span id="self-hp-text">0 / 0</span>
+          <span id="self-atk">攻击 0</span>
+        </div>
+        <div class="bar bar-exp"><span id="self-exp-fill"></span></div>
+        <div class="bar-sub">
+          <span id="self-exp-text">修为 0 / 0</span>
+        </div>
+      </section>
+
+      <!-- 顶部中央：选中目标血条 -->
+      <section id="target-panel" class="panel" hidden>
+        <div id="target-name">—</div>
+        <div class="bar bar-target"><span id="target-hp-fill"></span></div>
+        <div id="target-hp-text" class="bar-sub">0 / 0</div>
+      </section>
+
+      <!-- 右上：任务追踪 -->
+      <section id="quest-panel" class="panel">
+        <div class="panel-title">任务</div>
+        <div id="quest-title">未接任务</div>
+        <div id="quest-summary"></div>
+        <ul id="quest-objectives"></ul>
+        <div id="quest-hint"></div>
+      </section>
+
+      <!-- 靠近 NPC 的交互提示 -->
+      <div id="npc-prompt" hidden></div>
+
+      <!-- NPC 对话面板 -->
+      <section id="dialogue-panel" class="panel" hidden>
+        <div id="dialogue-npc" class="panel-title">—</div>
+        <div id="dialogue-title"></div>
+        <p id="dialogue-text"></p>
+        <ul id="dialogue-objectives"></ul>
+        <div id="dialogue-rewards"></div>
+        <div class="dialogue-actions">
+          <button id="dialogue-accept" class="btn primary">接取任务</button>
+          <button id="dialogue-turnin" class="btn primary">交付任务</button>
+          <button id="dialogue-close" class="btn">关闭 (Esc)</button>
+        </div>
+      </section>
+
+      <!-- 背包与装备面板（按 B 开关） -->
+      <section id="inventory-panel" class="panel" hidden>
+        <div class="panel-head">
+          <span class="panel-title">行囊</span>
+          <button id="inv-close" class="btn small">关闭 (B)</button>
+        </div>
+        <div id="inv-stats"></div>
+        <div id="inv-equipment"></div>
+        <div id="inv-items"></div>
+      </section>
+
+      <!-- 底部中央：技能栏（由 hud.ts 按技能表动态生成按钮） -->
+      <div id="action-bar"></div>
+
+      <!-- 左下：事件日志 -->
+      <div id="log-panel"></div>
+
+      <!-- 右下：操作提示与联机状态 -->
+      <div id="control-hint">
+        WASD / 左键点地移动 · 左键点妖物选中追击 · 1 2 技能 · F 交谈 · B 背包 · Esc 关闭
+      </div>
+      <div id="status-line"></div>
+
+      <!-- 死亡遮罩 -->
+      <div id="death-overlay" hidden>
+        <strong>魂归营地</strong>
+        <span id="death-text"></span>
+      </div>
+
+      <!-- 世界坐标投影层（由 hud.ts 写 transform） -->
+      <div id="nameplate-layer"></div>
+      <div id="float-layer"></div>
+    </div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

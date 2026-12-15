@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickGameStudio · 启动器</title>
+  </head>
+
+  <body>
+    <header id="top">
+      <div class="brand">
+        <strong>QuickGameStudio</strong>
+        <span>启动器</span>
+      </div>
+      <nav id="tabs">
+        <button type="button" data-tab="home" class="active">启动器</button>
+        <button type="button" data-tab="store">模板商城</button>
+      </nav>
+      <input id="search" type="search" placeholder="搜索（名称、定位、分类）" spellcheck="false" />
+      <div class="actions">
+        <span id="summary"></span>
+        <button id="stop-all" type="button" title="停掉本启动器拉起的全部 dev server">全部停止</button>
+      </div>
+    </header>
+
+    <main id="view-home">
+      <div id="unregistered" class="notice" hidden></div>
+
+      <section class="group">
+        <div class="group-head">
+          <h2>本地游戏</h2>
+          <span id="games-count"></span>
+        </div>
+        <div id="games" class="grid"></div>
+      </section>
+
+      <section class="group">
+        <div class="group-head">
+          <h2>本地编辑器</h2>
+          <span id="editors-count"></span>
+        </div>
+        <div id="editors" class="grid"></div>
+      </section>
+    </main>
+
+    <main id="view-store" hidden>
+      <div class="store-head">
+        <div>
+          <h2>模板商城</h2>
+          <p id="store-source"></p>
+        </div>
+        <button id="store-refresh" type="button">刷新索引</button>
+      </div>
+      <div id="templates" class="grid"></div>
+    </main>
+
+    <div id="install-modal" class="modal" hidden>
+      <div class="modal-card">
+        <h3 id="install-title"></h3>
+        <p id="install-summary" class="modal-summary"></p>
+
+        <label class="field">
+          <span>工程名（小写 kebab-case，装到 GamePrograms/&lt;名&gt;/）</span>
+          <input id="install-name" spellcheck="false" />
+        </label>
+        <label class="field">
+          <span>端口（自动挑的空闲端口，可改）</span>
+          <input id="install-port" type="number" />
+        </label>
+
+        <p id="install-note" class="note"></p>
+        <div class="modal-actions">
+          <button id="install-cancel" type="button">取消</button>
+          <button id="install-confirm" class="primary" type="button">安装</button>
+        </div>
+
+        <div id="install-result" class="result" hidden></div>
+      </div>
+    </div>
+
+    <footer id="bottom"></footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

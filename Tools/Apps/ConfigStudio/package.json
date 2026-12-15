@@ -1,0 +1,23 @@
+{
+  "name": "config-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "api": "node src/server/index.js",
+    "web": "vite",
+    "dev": "concurrently --kill-others --success first --names api,web \"npm:api\" \"npm:web\"",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@types/three": "^0.187.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "concurrently": "^10.0.7",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16"
+  }
+}

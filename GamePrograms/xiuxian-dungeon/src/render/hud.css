@@ -1,0 +1,419 @@
+/*
+ * render · HUD 样式（暗夜修仙）
+ *
+ * 竖屏约定（TEMPLATE-SPEC §8.5）：舞台固定 390×844、safe-area、三行分区、
+ * 技能钮最小 56px 方便拇指点。整体压暗，只让血条与技能是可读的高亮色。
+ */
+:root {
+    color-scheme: dark;
+    --bg: #0b0810;
+    --stage: #15101f;
+    --panel: rgba(22, 18, 32, 0.86);
+    --line: rgba(180, 150, 220, 0.18);
+    --text: #efe7ff;
+    --muted: rgba(239, 231, 255, 0.55);
+    --gold: #d9a441;
+    --jade: #6fd8c8;
+    --blood: #c0392b;
+    --design-w: 390;
+    --design-h: 844;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, "Segoe UI", sans-serif;
+    overflow: hidden;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    height: 100dvh;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#stage {
+    position: relative;
+    width: min(100vw, calc(100dvh * var(--design-w) / var(--design-h)));
+    aspect-ratio: var(--design-w) / var(--design-h);
+    max-height: 100dvh;
+    overflow: hidden;
+    background: var(--stage);
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: border-box;
+}
+
+#game {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+/* ---- 顶部 Boss 条 ---- */
+#boss-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 10px 14px 12px;
+    background: linear-gradient(180deg, rgba(10, 7, 16, 0.92), rgba(10, 7, 16, 0));
+    pointer-events: none;
+}
+
+.boss-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#boss-name {
+    font-size: 15px;
+    color: var(--text);
+    letter-spacing: 1px;
+}
+
+#boss-action {
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: rgba(217, 164, 65, 0.16);
+    color: var(--gold);
+    font-size: 11px;
+}
+
+#boss-action.warn {
+    background: rgba(192, 57, 43, 0.22);
+    color: #ff8f7a;
+    font-weight: 700;
+}
+
+#boss-timer {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.bar {
+    height: 8px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 999px;
+    transition: width 0.12s linear;
+}
+
+.bar.boss span {
+    background: linear-gradient(90deg, #7d1f16, #d94a3d);
+}
+
+.bar.player span {
+    background: linear-gradient(90deg, #1f6f66, #6fd8c8);
+}
+
+.hp-text {
+    margin-top: 2px;
+    font-size: 10px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- 左上玩家条 ---- */
+#player-bar {
+    position: absolute;
+    left: 14px;
+    top: 78px;
+    width: 148px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#player-realm {
+    font-size: 11px;
+    color: var(--jade);
+    letter-spacing: 1px;
+}
+
+/* ---- 房号徽标 ---- */
+#room-code {
+    position: absolute;
+    right: 14px;
+    top: 76px;
+    z-index: 2;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    pointer-events: none;
+}
+
+#room-code[hidden] {
+    display: none;
+}
+
+/* ---- 队伍列表（联机） ---- */
+#party {
+    position: absolute;
+    left: 14px;
+    top: 132px;
+    width: 156px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    pointer-events: none;
+}
+
+#party[hidden] {
+    display: none;
+}
+
+.party-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.party-row.self {
+    color: var(--text);
+}
+
+.party-name {
+    width: 42px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.party-bar {
+    flex: 1;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.party-bar span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1f6f66, #6fd8c8);
+    transition: width 0.12s linear;
+}
+
+.party-row.down .party-bar span {
+    background: #4a4a52;
+}
+
+/* ---- 伤害飘字 ---- */
+#float-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.float {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    white-space: nowrap;
+    visibility: hidden;
+    will-change: transform, opacity;
+}
+
+.float.crit {
+    font-size: 20px;
+    color: #ffe08a;
+}
+
+.float.self {
+    color: #ff8f7a;
+}
+
+/* ---- 技能盘 ---- */
+#skills {
+    position: absolute;
+    right: 14px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    z-index: 2;
+    display: flex;
+    gap: 10px;
+}
+
+.skill {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--muted);
+    font: inherit;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.12s, transform 0.12s;
+}
+
+.skill:active {
+    transform: scale(0.94);
+}
+
+.skill.ready {
+    border-color: var(--gold);
+    color: var(--text);
+    box-shadow: 0 0 12px rgba(217, 164, 65, 0.35);
+}
+
+.skill-name {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.skill-cd {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.skill-cd-text {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    pointer-events: none;
+}
+
+/* ---- 虚拟摇杆 ---- */
+#stick {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 96px;
+    height: 96px;
+    margin: -48px 0 0 -48px;
+    border-radius: 50%;
+    border: 2px solid rgba(217, 164, 65, 0.35);
+    background: radial-gradient(circle, rgba(217, 164, 65, 0.14), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.12s;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#stick[data-on="1"] {
+    opacity: 1;
+}
+
+/* ---- 提示 ---- */
+#toast {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    z-index: 3;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(10, 7, 16, 0.9);
+    border: 1px solid var(--line);
+    font-size: 14px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(0.94);
+    transition: opacity 0.14s, transform 0.14s, visibility 0.14s;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+#toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+#toast:empty {
+    display: none;
+}
+
+/* ---- 结算 ---- */
+#over {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    background: rgba(8, 5, 12, 0.82);
+    text-align: center;
+}
+
+#over[hidden] {
+    display: none;
+}
+
+#over-title {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+#over-detail {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+#over-detail:empty {
+    display: none;
+}
+
+#over-restart {
+    margin-top: 8px;
+    min-height: 44px;
+    padding: 0 28px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    background: rgba(217, 164, 65, 0.14);
+    color: var(--gold);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
