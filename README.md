@@ -18,6 +18,14 @@
 
 《问道九州》：横屏固定 45° 俯视的修仙题材小服级 MMO 探索原型（示例游戏，五层结构 + SSE/POST 联机）。
 
+<img src="./docs/assets/studiolauncher.png" alt="StudioLauncher 启动器" width="820" />
+
+StudioLauncher：本地游戏与编辑器的卡片式入口，一键启停、打开与跳转试玩 / 编辑器。
+
+<img src="./docs/assets/playstudio.png" alt="PlayStudio 试玩台" width="820" />
+
+PlayStudio：按设备预设逻辑分辨率试玩游戏工程（示例为《岛屿工坊》）；设备框、安全区参考线、等比缩放。
+
 <img src="./docs/assets/quickstudiohub.png" alt="QuickStudioHub 仓库装配工作台" width="820" />
 
 QuickStudioHub：仓库装配工作台，查看三槽位装载、注册表漂移与索引表校验。
