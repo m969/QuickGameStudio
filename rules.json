@@ -114,7 +114,6 @@
   ],
   "developerOnly": [
     "rules.json",
-    "AGENTS.md",
-    "Tools/manifest.json"
+    "AGENTS.md"
   ]
 }
