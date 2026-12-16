@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover：让 safe-area-inset-* 生效，刘海与手势条不挡 UI。 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#9fd8ff" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>一剑独尊大乱斗</title>
+  </head>
+
+  <body>
+    <!-- 3D 画布：铺满整个视口作为背景层，卡通擂台与角色在 src/render/scene.ts 里搭。 -->
+    <canvas id="game"></canvas>
+
+    <!-- HUD 根层：整体不拦截指针，只有摇杆 / 攻击按钮 / 结算按钮局部可点。 -->
+    <div id="hud-root">
+      <!-- 顶部：倒计时、时间条、个人击败数 -->
+      <div id="top-bar">
+        <span id="hud-timer">90 秒</span>
+        <div id="hud-bar"><span id="hud-bar-fill"></span></div>
+        <span id="hud-kills">击败 0</span>
+      </div>
+
+      <!-- 左上：自身状态 -->
+      <section id="self-panel" class="panel">
+        <div class="panel-head">
+          <span id="self-name">你</span>
+          <span id="self-weapon">青竹剑</span>
+        </div>
+        <div class="bar bar-hp"><span id="self-hp-fill"></span></div>
+        <div class="bar-sub">
+          <span id="self-hp-text">100 / 100</span>
+          <span id="self-shield-text">护盾：</span>
+        </div>
+      </section>
+
+      <!-- 右上：擂台榜 -->
+      <section id="rank-panel" class="panel">
+        <div class="panel-title">擂台榜</div>
+        <ol id="rank-list"></ol>
+      </section>
+
+      <!-- 左下：战斗日志 -->
+      <div id="log-panel"></div>
+
+      <!-- 阵亡提示 -->
+      <div id="dead-hint" hidden>魂归擂台 · <span id="dead-time">3</span> 秒后重生</div>
+
+      <!-- 左下虚拟摇杆（input.ts 更新摇杆头位置） -->
+      <div id="joystick" aria-label="移动摇杆">
+        <div id="joystick-knob"></div>
+      </div>
+
+      <!-- 右下攻击按钮：长按蓄势，松开释放一剑斩 -->
+      <button id="attack-btn" type="button" aria-label="长按蓄势，松开释放一剑斩">
+        <span id="attack-label">一剑斩</span>
+      </button>
+
+      <p id="hint">
+        WASD / 左侧摇杆移动 · 长按鼠标左键或右下「一剑斩」蓄势（越久越远越大）· 松开释放 · 击碎宝箱拾取武器道具 · 护盾挡下一次斩击
+      </p>
+
+      <!-- 结算层 -->
+      <div id="over" hidden>
+        <strong id="over-title">胜者</strong>
+        <div id="over-rank"></div>
+        <button id="over-restart" type="button">再来一局 (R)</button>
+      </div>
+
+      <!-- 世界投影层：姓名牌与飘字 -->
+      <div id="nameplate-layer"></div>
+      <div id="float-layer"></div>
+    </div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+
+    // vite/client 给 import 资源与 import.meta.glob 的类型；node 给 src/server 用。
+    "types": ["vite/client", "node"],
+
+    // 相对 import 一律带 .ts：Vite 与 node 的类型擦除都能直读（TEMPLATE-SPEC §9）。
+    "allowImportingTsExtensions": true,
+    // 只允许可被擦除的语法：禁 enum / namespace / 参数属性 / 装饰器（node 直接跑 .ts 的限制）。
+    "erasableSyntaxOnly": true,
+
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src", "vite.config.ts"]
+}

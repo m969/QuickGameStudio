@@ -1,0 +1,491 @@
+/*
+ * render · HUD 样式（一剑独尊大乱斗 · 卡通清新风）
+ *
+ * - 画布铺满视口；HUD 整体不拦截指针，只让摇杆 / 攻击按钮 / 结算按钮可点
+ * - 左右底部固定操作区：左下虚拟摇杆、右下长按蓄势「一剑斩」按钮
+ * - 四周留 safe-area；touch-action: none 只作用于画布与操作控件
+ */
+:root {
+    color-scheme: light;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: #9fd8ff;
+    color: #21324a;
+    font-family: "Trebuchet MS", "Microsoft YaHei", system-ui, sans-serif;
+    overflow: hidden;
+}
+
+#game {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100vw;
+    height: 100dvh;
+    touch-action: none;
+}
+
+#hud-root {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- 顶部状态栏 ---------- */
+#top-bar {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(255, 246, 216, 0.92);
+    border: 3px solid #21324a;
+    box-shadow: 0 3px 0 #21324a;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+#hud-timer {
+    color: #235a8a;
+    min-width: 56px;
+    text-align: center;
+}
+
+#hud-kills {
+    color: #d97a12;
+    min-width: 64px;
+    text-align: center;
+}
+
+#hud-bar {
+    width: 180px;
+    height: 10px;
+    border-radius: 5px;
+    background: rgba(33, 50, 74, 0.18);
+    overflow: hidden;
+}
+
+#hud-bar-fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ffb703, #ff7a59);
+    transition: width 0.12s linear;
+}
+
+/* ---------- 面板通用 ---------- */
+.panel {
+    position: absolute;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 3px solid #21324a;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 4px 0 rgba(33, 50, 74, 0.55);
+    font-size: 13px;
+    line-height: 1.45;
+    color: #21324a;
+}
+
+.panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.panel-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #3a6ea5;
+    margin-bottom: 4px;
+}
+
+/* ---------- 左上：自身状态 ---------- */
+#self-panel {
+    top: 14px;
+    left: 14px;
+    width: 250px;
+}
+
+#self-name {
+    font-size: 16px;
+    font-weight: 900;
+    color: #1f6f8b;
+}
+
+#self-weapon {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #eaf6ff;
+    border: 2px solid #21324a;
+    font-size: 12px;
+    font-weight: 800;
+    color: #2a5d82;
+}
+
+.bar {
+    height: 12px;
+    margin-top: 8px;
+    border-radius: 6px;
+    background: rgba(33, 50, 74, 0.14);
+    overflow: hidden;
+    border: 2px solid #21324a;
+}
+
+.bar > span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    transition: width 0.12s linear;
+}
+
+.bar-hp > span {
+    background: linear-gradient(90deg, #7ee36b, #3fae4a);
+}
+
+.bar-sub {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #35546e;
+}
+
+#self-shield-text {
+    color: #167a8a;
+    white-space: pre;
+}
+
+/* ---------- 右上：擂台榜 ---------- */
+#rank-panel {
+    top: 14px;
+    right: 14px;
+    width: 186px;
+}
+
+#rank-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.rank-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.rank-row .rank-index {
+    width: 15px;
+    color: #6c7f91;
+}
+
+.rank-row .rank-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 2px solid #21324a;
+    flex-shrink: 0;
+}
+
+.rank-row .rank-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rank-row.is-human .rank-name {
+    color: #1f6f8b;
+    font-weight: 900;
+}
+
+/* ---------- 左下：战斗日志 ---------- */
+#log-panel:empty {
+    display: none;
+}
+
+#log-panel {
+    position: absolute;
+    left: 14px;
+    bottom: 170px;
+    width: 290px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 2px solid rgba(33, 50, 74, 0.45);
+    background: rgba(20, 32, 48, 0.72);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- 阵亡提示 ---------- */
+#dead-hint {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    transform: translate(-50%, -50%);
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 3px solid #21324a;
+    background: rgba(255, 246, 216, 0.94);
+    box-shadow: 0 4px 0 #21324a;
+    color: #c0392b;
+    font-size: 16px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* ---------- 虚拟摇杆 ---------- */
+#joystick {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    border: 3px solid rgba(33, 50, 74, 0.55);
+    box-shadow: 0 4px 0 rgba(33, 50, 74, 0.3);
+    pointer-events: auto;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#joystick.active {
+    background: rgba(255, 255, 255, 0.42);
+}
+
+#joystick-knob {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #fff6d8;
+    border: 3px solid #21324a;
+    box-shadow: 0 3px 0 rgba(33, 50, 74, 0.6);
+    transition: transform 0.04s linear;
+    pointer-events: none;
+}
+
+/* ---------- 右下：一剑斩蓄势按钮 ---------- */
+#attack-btn {
+    position: absolute;
+    right: 26px;
+    bottom: 26px;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    border: 4px solid #21324a;
+    background: rgba(255, 246, 216, 0.92);
+    box-shadow: 0 5px 0 #21324a;
+    color: #21324a;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    pointer-events: auto;
+    touch-action: none;
+    cursor: pointer;
+}
+
+#attack-btn.charging {
+    color: #8a4b00;
+}
+
+#attack-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #21324a;
+}
+
+/* ---------- 底部提示 ---------- */
+#hint {
+    position: absolute;
+    right: 14px;
+    bottom: 4px;
+    left: 170px;
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: right;
+    color: rgba(33, 50, 74, 0.72);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- 结算层 ---------- */
+#over {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: rgba(159, 216, 255, 0.82);
+    pointer-events: none;
+}
+
+#over strong {
+    padding: 10px 26px;
+    border-radius: 999px;
+    background: #fff6d8;
+    border: 4px solid #21324a;
+    box-shadow: 0 5px 0 #21324a;
+    font-size: 28px;
+    font-weight: 900;
+    color: #d97a12;
+}
+
+#over-rank {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 240px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 3px solid #21324a;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 0 #21324a;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+#over-restart {
+    pointer-events: auto;
+    padding: 10px 26px;
+    border-radius: 999px;
+    border: 4px solid #21324a;
+    background: #ffb703;
+    box-shadow: 0 5px 0 #21324a;
+    color: #21324a;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+/* ---------- 世界投影层：姓名牌与飘字 ---------- */
+#nameplate-layer,
+#float-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.nameplate {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 800;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 4px rgba(255, 255, 255, 0.6);
+    will-change: transform;
+}
+
+.np-name {
+    line-height: 1.15;
+}
+
+.np-bar {
+    width: 48px;
+    height: 6px;
+    border-radius: 3px;
+    border: 2px solid #21324a;
+    background: rgba(255, 255, 255, 0.75);
+    overflow: hidden;
+}
+
+.np-fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: #3fae4a;
+}
+
+.float {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 16px;
+    font-weight: 900;
+    white-space: nowrap;
+    text-shadow: 0 2px 0 rgba(33, 50, 74, 0.85);
+    will-change: transform, opacity;
+}
+
+@media (max-width: 760px) {
+    #hint {
+        display: none;
+    }
+
+    #rank-panel {
+        width: 150px;
+    }
+
+    #self-panel {
+        width: 200px;
+    }
+
+    #joystick {
+        width: 112px;
+        height: 112px;
+        left: 16px;
+        bottom: 16px;
+    }
+
+    #joystick-knob {
+        width: 46px;
+        height: 46px;
+    }
+
+    #attack-btn {
+        width: 92px;
+        height: 92px;
+        right: 18px;
+        bottom: 18px;
+    }
+
+    #log-panel {
+        bottom: 140px;
+        width: 220px;
+    }
+}

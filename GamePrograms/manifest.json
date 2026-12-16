@@ -91,6 +91,16 @@
       "port": 4510,
       "start": "npm run dev",
       "status": "prototype"
+    },
+    "yijian-brawl": {
+      "title": "一剑独尊大乱斗",
+      "path": "yijian-brawl",
+      "purpose": "卡通 Shader 3D 修仙大乱斗原型：WASD / 摇杆移动，长按鼠标或「一剑斩」按钮蓄势（越久越远越大），扇形指示器 + 松手斩击；可击碎宝箱拾取武器道具，护盾格挡，1 真人 + 4 AI 剑修 90 秒混战",
+      "engine": "3d",
+      "category": "动作",
+      "port": 4520,
+      "start": "npm run dev",
+      "status": "prototype"
     }
   }
 }
