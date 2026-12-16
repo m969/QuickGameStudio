@@ -35,6 +35,8 @@ npm run dev
 |------|------|------|------|------|----------|------|
 | [岛屿工坊](./island-tycoon/) | 竖屏 3D 沙盒经营：12×12 泥土小岛，点评级 → 游客 → 收入，含居民租金 / 星级解锁 / 里程碑 / 存档 | 3D | 经营 | 4350 | `cd GamePrograms/island-tycoon && npm run dev`（<http://localhost:4350>） | 原型 |
 | [火星开发模拟器](./mars-colony/) | 竖屏 3D 沙盒经营 · 同一套经营框架换到火星红沙，设施为居住舱 / 补给站 / 精炼厂 / 温室 | 3D | 经营 | 4450 | `cd GamePrograms/mars-colony && npm run dev`（<http://localhost:4450>） | 原型 |
+| [像素原野](./pixel-meadow/) | 像素偏向 2D 原型：低分辨率虚拟画布（短边 180）+ 最近邻整数倍放大 + ASCII 像素精灵，俯视收集金币 60 秒计分 | 2D | 休闲 | 4510 | `cd GamePrograms/pixel-meadow && npm run dev`（<http://localhost:4510>） | 原型 |
+| [棱镜裂隙](./prism-rift/) | Shader 偏向 3D 原型：45° 固定俯视棱镜收集玩法，场地 / 棱镜 / 碎片自定义 GLSL 材质 + 全屏后处理（色散 / 辉光 / 暗角 / 脉冲），60 秒计分 | 3D | 视觉 | 4500 | `cd GamePrograms/prism-rift && npm run dev`（<http://localhost:4500>） | 原型 |
 | [守卫防线](./tower-defense/) | 竖屏 3D · 波次防守塔防，敌人沿固定蛇形路径从传送门走向核心，花金币建箭塔/炮塔/冰塔拦截，八波清空即胜、命归零即败 | 3D | 塔防 | 4360 | `cd GamePrograms/tower-defense && npm run dev`（<http://localhost:4360>） | 原型 |
 | [仙途副本](./xiuxian-dungeon/) | 竖屏 3D 动作 · 45° 固定视角打 Boss，自动普攻 + 三个主动技能，走位躲冲撞（联机待接） | 3D | 动作 | 4460 | `cd GamePrograms/xiuxian-dungeon && npm run dev`（<http://localhost:4460>） | 原型 |
 | [修仙路](./xiuxian-path/) | 2D 俯视 · 打坐修炼 + 下山打怪双轨，串起背包 / 属性 / 任务 / 奖励四个系统，进度存服务端 data/save.json | 2D | 冒险 | 4470 | `cd GamePrograms/xiuxian-path && npm run dev`（<http://localhost:4470>） | 原型 |

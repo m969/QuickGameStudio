@@ -1,0 +1,139 @@
+/*
+ * render · HUD 样式（像素原野 · 复古像素风）
+ *
+ * 竖屏约定（TEMPLATE-SPEC §8.5）：
+ *   - 根容器 100dvh，不用 100vh（移动端地址栏会顶掉底部）
+ *   - 四周留 safe-area，刘海与手势条不挡内容
+ *   - 三行 grid：顶部 HUD / 场景 / 底部提示，不靠绝对定位叠放
+ *   - touch-action: none 只给画布，不掐死整页滚动
+ */
+:root {
+    color-scheme: dark;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    background: #101820;
+    color: #f4f1de;
+    font-family: "Courier New", ui-monospace, monospace;
+    overflow: hidden;
+}
+
+body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#game {
+    grid-row: 1 / -1;
+    grid-column: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #080d12;
+    image-rendering: pixelated;
+    touch-action: none;
+}
+
+#hud {
+    grid-row: 1;
+    grid-column: 1;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    pointer-events: none;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-shadow: 2px 2px 0 #080d12;
+}
+
+#hud-score {
+    padding: 4px 10px;
+    background: #3b2a1a;
+    border: 3px solid #e8b84b;
+    box-shadow: 3px 3px 0 #080d12;
+    color: #ffe066;
+}
+
+#hud-timer {
+    margin-left: auto;
+    padding: 4px 10px;
+    background: #22352a;
+    border: 3px solid #7ec850;
+    box-shadow: 3px 3px 0 #080d12;
+    color: #b8f28b;
+}
+
+#hud-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 1;
+    height: 6px;
+    background: #080d12;
+    border-bottom: 2px solid #3b2a1a;
+}
+
+#hud-bar-fill {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: repeating-linear-gradient(90deg, #7ec850 0 8px, #4f9e38 8px 16px);
+    transition: width 0.12s linear;
+}
+
+#hint {
+    grid-row: 3;
+    grid-column: 1;
+    z-index: 1;
+    margin: 0;
+    padding: 10px 16px 14px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: rgba(244, 241, 222, 0.55);
+    text-shadow: 1px 1px 0 #080d12;
+    pointer-events: none;
+}
+
+#over {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: rgba(8, 13, 18, 0.82);
+    color: #b8f28b;
+    font-size: 15px;
+}
+
+#over strong {
+    padding: 10px 18px;
+    background: #22352a;
+    border: 3px solid #e8b84b;
+    box-shadow: 4px 4px 0 #080d12;
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffe066;
+}
+
+#over[hidden] {
+    display: none;
+}

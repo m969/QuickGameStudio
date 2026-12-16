@@ -71,6 +71,26 @@
       "port": 4490,
       "start": "npm run dev",
       "status": "prototype"
+    },
+    "prism-rift": {
+      "title": "棱镜裂隙",
+      "path": "prism-rift",
+      "purpose": "Shader 偏向 3D 原型：45° 固定俯视棱镜收集玩法，场地 / 棱镜 / 碎片自定义 GLSL 材质 + 全屏后处理（色散 / 辉光 / 暗角 / 脉冲），60 秒计分",
+      "engine": "3d",
+      "category": "视觉",
+      "port": 4500,
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "pixel-meadow": {
+      "title": "像素原野",
+      "path": "pixel-meadow",
+      "purpose": "像素偏向 2D 原型：低分辨率虚拟画布（短边 180）+ 最近邻整数倍放大 + ASCII 像素精灵，俯视收集金币 60 秒计分",
+      "engine": "2d",
+      "category": "休闲",
+      "port": 4510,
+      "start": "npm run dev",
+      "status": "prototype"
     }
   }
 }
