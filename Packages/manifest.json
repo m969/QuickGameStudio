@@ -18,6 +18,18 @@
       "purpose": "代码 + 缓动组合的特效模板库（Unity 编参数 → JSON → Three.js 播放）",
       "use": "冲击环、地面波纹、弧形斩击等程序化特效",
       "form": "library"
+    },
+    "pixel-vfx-codex": {
+      "url": "https://github.com/888wing/pixel-vfx-codex",
+      "purpose": "138 个像素风特效定义 + 零依赖软件光栅化引擎（3D / 2.5D / 2D 三相机）",
+      "use": "做像素风技能特效时参考视觉、时间轴、色阶与命中反馈；借鉴 engine/pxfx.js 与 fx/*.js，并复制 Canvas / Three.js / Godot / Unity 的复刻 prompt",
+      "form": "app"
+    },
+    "Pixel-Art-Prototyping-CC0-Collection": {
+      "url": "https://github.com/PixelRubro/Pixel-Art-Prototyping-CC0-Collection",
+      "purpose": "CC0 像素角色与原型素材合集：Treasure Hunters 主角全套动作序列帧与 Aseprite 源文件、The Crusty Crew、船只 / 岛屿 / 宝藏 / 陷阱 / UI、图块与道具",
+      "use": "做 2D 像素游戏的角色动画、敌人、场景贴图与原型界面；直接取 PNG 序列帧或改造 .aseprite 源工程",
+      "form": "library"
     }
   }
 }
