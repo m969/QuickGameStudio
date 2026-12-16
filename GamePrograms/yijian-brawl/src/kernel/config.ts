@@ -17,14 +17,15 @@ export const MAX_FRAME_DT = 0.05;
 /** 每局时长（秒）。 */
 export const ROUND_SECONDS = 90;
 
-/** 圆形擂台半径（世界单位，原 10.5 放大 3 倍 → 31.5），所有玩家活动范围都在这个圈内。 */
-export const ARENA_RADIUS = 31.5;
+/** 圆形古剑台半径（世界单位，从 10.5 → 31.5 → 94.5，共放大 9 倍），所有玩家活动范围都在这个圈内。 */
+export const ARENA_RADIUS = 94.5;
 
-/** 宝箱沿半径 14.4 的圆分布（原 4.8 的 3 倍）。 */
-export const CHEST_RING_RADIUS = 14.4;
+/** 宝箱分三圈分布（半径 26 / 46 / 66，每圈 6 个，共 18 个）。 */
+export const CHEST_RING_RADII = [26, 46, 66];
 
-/** AI 剑修初始站位半径（原 7.2 的 3 倍）。 */
-export const BOT_SPAWN_RADIUS = 21.6;
+/** AI 剑修初始站位：四个斜向方阵，半径 34 / 50 交替，开局不至于离玩家太远。 */
+export const BOT_SPAWN_ANGLES = [45, 135, 225, 315];
+export const BOT_SPAWN_RADII = [34, 50, 34, 50];
 
 /** 玩家碰撞半径（世界单位）。 */
 export const PLAYER_RADIUS = 0.55;
@@ -58,8 +59,8 @@ export const ATTACK_COOLDOWN = 0.55;
 /** 阵亡后的复活等待时间（秒）。 */
 export const RESPAWN_DELAY = 3;
 
-/** 宝箱数量与击碎后的重生时间（秒）。 */
-export const CHEST_COUNT = 6;
+/** 宝箱数量（三圈 × 6）与击碎后的重生时间（秒）。 */
+export const CHEST_COUNT = 18;
 export const CHEST_RESPAWN = 16;
 
 /** 宝箱碰撞半径与掉落物自动拾取半径。 */
@@ -143,3 +144,110 @@ export function lootDisplay(kind: "weapon" | "item", itemId: string): { name: st
     const def = getItemDef(itemId);
     return { name: def.name, color: def.color };
 }
+
+/** 场景障碍物类型：建筑（碰撞用占位）、牌坊立柱、岩石、残柱、断剑堆、灵泉池。 */
+export type ObstacleKind = "building" | "gate-pillar" | "rock" | "pillar" | "sword-pile" | "pond";
+
+/** 圆形碰撞体（内核走位与渲染物件共用同一份坐标）。 */
+export interface ObstacleDef {
+    id: string;
+    kind: ObstacleKind;
+    x: number;
+    z: number;
+    radius: number;
+}
+
+/** 可渲染建筑：楼阁 / 镇剑塔 / 祭坛（丹炉）。 */
+export interface BuildingDef {
+    id: string;
+    kind: "pavilion" | "tower" | "altar";
+    x: number;
+    z: number;
+    rotation: number;
+    radius: number;
+}
+
+/** 山门牌坊：由两根立柱碰撞体组成，中间可穿行。 */
+export interface GateDef {
+    id: string;
+    x: number;
+    z: number;
+    rotation: number;
+}
+
+function polar(angleDeg: number, radius: number): { x: number; z: number } {
+    const rad = (angleDeg * Math.PI) / 180;
+    return { x: Math.cos(rad) * radius, z: Math.sin(rad) * radius };
+}
+
+/** 八座大型建筑：四角亭式楼阁、镇剑塔与祭坛交替分布在 8 个扇区，避开主路与 AI 出生线。 */
+export const BUILDINGS: BuildingDef[] = [];
+export const GATES: GateDef[] = [];
+export const OBSTACLES: ObstacleDef[] = [];
+
+const BUILDING_SPECS: Array<{ kind: "pavilion" | "tower" | "altar"; angle: number; radius: number; collider: number }> = [
+    { kind: "pavilion", angle: 22.5, radius: 60, collider: 6.2 },
+    { kind: "altar", angle: 67.5, radius: 50, collider: 3.4 },
+    { kind: "tower", angle: 112.5, radius: 58, collider: 4.2 },
+    { kind: "altar", angle: 157.5, radius: 50, collider: 3.4 },
+    { kind: "pavilion", angle: 202.5, radius: 60, collider: 6.2 },
+    { kind: "altar", angle: 247.5, radius: 50, collider: 3.4 },
+    { kind: "tower", angle: 292.5, radius: 58, collider: 4.2 },
+    { kind: "altar", angle: 337.5, radius: 50, collider: 3.4 },
+];
+
+BUILDING_SPECS.forEach((spec, index) => {
+    const point = polar(spec.angle, spec.radius);
+    const id = `building-${index}`;
+    BUILDINGS.push({ id, kind: spec.kind, x: point.x, z: point.z, rotation: (spec.angle * Math.PI) / 180, radius: spec.collider });
+    OBSTACLES.push({ id, kind: "building", x: point.x, z: point.z, radius: spec.collider });
+});
+
+// 四座山门牌坊在正东西南北四条主路上（半径 88），只给两根立柱做碰撞，中间可穿行
+[0, 90, 180, 270].forEach((angleDeg, index) => {
+    const center = polar(angleDeg, 88);
+    const rad = (angleDeg * Math.PI) / 180;
+    const perpX = -Math.sin(rad);
+    const perpZ = Math.cos(rad);
+    const id = `gate-${index}`;
+    GATES.push({ id, x: center.x, z: center.z, rotation: -rad });
+    for (const side of [-1, 1]) {
+        OBSTACLES.push({
+            id: `${id}-pillar-${side}`,
+            kind: "gate-pillar",
+            x: center.x + perpX * 3.4 * side,
+            z: center.z + perpZ * 3.4 * side,
+            radius: 1.0,
+        });
+    }
+});
+
+/** 在已有障碍物之外找一个不重叠的极坐标落点（失败后顺时针偏移角度重试）。 */
+function addProp(kind: ObstacleKind, id: string, angleDeg: number, radius: number, colliderRadius: number): void {
+    let angle = angleDeg;
+    for (let attempt = 0; attempt < 48; attempt += 1) {
+        const rad = (angle * Math.PI) / 180;
+        const x = Math.cos(rad) * radius;
+        const z = Math.sin(rad) * radius;
+        let clear = true;
+        for (const obstacle of OBSTACLES) {
+            if (Math.hypot(obstacle.x - x, obstacle.z - z) < obstacle.radius + colliderRadius + 1.4) {
+                clear = false;
+                break;
+            }
+        }
+        if (clear) {
+            OBSTACLES.push({ id, kind, x, z, radius: colliderRadius });
+            return;
+        }
+        angle += 11.3;
+    }
+    const fallback = polar(angleDeg, radius);
+    OBSTACLES.push({ id, kind, x: fallback.x, z: fallback.z, radius: colliderRadius });
+}
+
+// 障碍物：16 块岩石、8 根残柱、12 处断剑堆、4 口灵泉池
+for (let i = 0; i < 16; i += 1) addProp("rock", `rock-${i}`, i * 137.5 + 11, 18 + (i % 5) * 13, 1.2 + (i % 3) * 0.4);
+for (let i = 0; i < 8; i += 1) addProp("pillar", `pillar-${i}`, i * 45 + 30, 26 + (i % 4) * 16, 1.1);
+for (let i = 0; i < 12; i += 1) addProp("sword-pile", `sword-${i}`, i * 30 + 7, 20 + (i % 5) * 14, 1.1);
+for (let i = 0; i < 4; i += 1) addProp("pond", `pond-${i}`, i * 90 + 22, 28 + (i % 2) * 26, 4.2);

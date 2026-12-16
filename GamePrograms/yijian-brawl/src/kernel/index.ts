@@ -6,7 +6,8 @@
  *
  * 契约（TEMPLATE-SPEC §4）：本文件必须导出下面六个函数。
  */
-export { createWorld, resetWorld, clampToArena } from "./world.ts";
+export { createWorld, resetWorld } from "./world.ts";
+export { clampToArena, resolveArenaPosition } from "./collision.ts";
 export { applyIntent, step, drainEvents, snapshot, hashState, attackRangeFor, attackHalfAngleFor } from "./rules.ts";
 
 export type { World, GameEvent, Phase, PlayerState, ChestState, DropState, Vec2, InputState } from "./world.ts";

@@ -19,11 +19,35 @@ export const PALETTE = {
     arenaLine: 0x55736d,
     arenaRune: 0xffe6a8,
     arenaRuneAlt: 0x9beff0,
+    /** 古剑台十字主路（浅金沙石）与路沿。 */
+    arenaPath: 0xd9c9a4,
+    arenaPathEdge: 0xb9aa88,
+    /** 灵泉池：深 / 浅 / 浪花。 */
+    pondDeep: 0x3f8fb0,
+    pondShallow: 0x8fe3e0,
+    pondFoam: 0xffffff,
+    /** 建筑：石墙 / 紫瓦屋顶 / 木柱 / 灯芯。 */
+    wallBase: 0xc7d6e6,
+    wallShadow: 0x8ea0be,
+    roofBase: 0x5c4a9c,
+    roofShadow: 0x3b2f6e,
+    woodBase: 0x8a5a3c,
+    woodShadow: 0x5c3a26,
+    lanternBase: 0xffe6a8,
+    lanternShadow: 0xd9a52f,
     /** 台地边缘苔石与浮空岩壁。 */
     mossBase: 0x5f9a7a,
     mossShadow: 0x3a6a55,
     cliffBase: 0x8a7ab8,
     cliffShadow: 0x5d4f86,
+    /** 场地内草斑与树冠。 */
+    grassBase: 0x7ed957,
+    grassShadow: 0x4c9e4a,
+    grassLight: 0xa8e66e,
+    grassDark: 0x62bf5a,
+    leafBase: 0x4fb85a,
+    leafShadow: 0x2f7d46,
+    leafLight: 0x8fe07a,
     /** 巨剑 / 断剑材质：寒铁、青铜、青玉。 */
     steelBase: 0xd3dcef,
     steelShadow: 0x8e9bbd,

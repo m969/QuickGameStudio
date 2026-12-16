@@ -5,19 +5,23 @@
  *       World 的全部字段都能 JSON 往返（TEMPLATE-SPEC §4），不含函数、不含循环引用。
  *
  * 局内结构：players[0] 是本地/网络控制的真人玩家，其余是 AI 剑修（也按玩家规则行动、可被攻击）。
+ * 古剑台半径 94.5，宝箱分三圈（半径 26 / 46 / 66，每圈 6 个）；障碍物布局来自 config.ts 的 OBSTACLES。
  */
 import {
-    ARENA_RADIUS,
     BOT_COUNT,
     BOT_NAMES,
-    BOT_SPAWN_RADIUS,
-    CHEST_COUNT,
-    CHEST_RING_RADIUS,
+    BOT_SPAWN_ANGLES,
+    BOT_SPAWN_RADII,
+    CHEST_RADIUS,
+    CHEST_RING_RADII,
     DEFAULT_WEAPON_ID,
+    OBSTACLES,
     PLAYER_MAX_HP,
+    PLAYER_RADIUS,
     ROUND_SECONDS,
     START_SHIELD,
 } from "./config.ts";
+import { resolveArenaPosition } from "./collision.ts";
 import { makeRng, type Rng } from "./rng.ts";
 
 /** 地面平面上的二维点（x 向右、z 向下）。 */
@@ -154,37 +158,73 @@ function createPlayerState(opts: { id: string; name: string; isBot: boolean; x: 
     };
 }
 
-/** 初始化宝箱布局：沿半径 14.4（原 4.8 的 3 倍）的圆均匀分布。 */
+/**
+ * 初始化宝箱布局：三圈（半径 26 / 46 / 66）× 6 个，每圈按 60° 均布并错开角度。
+ * 落在障碍物上时沿圆周偏移重试，保证宝箱不会嵌进建筑 / 岩石 / 灵泉池里。
+ */
 function createChests(startId: number): { chests: ChestState[]; nextId: number } {
     const chests: ChestState[] = [];
+    const placed: Vec2[] = [];
     let id = startId;
-    for (let i = 0; i < CHEST_COUNT; i += 1) {
-        const angle = (i / CHEST_COUNT) * Math.PI * 2 + Math.PI / CHEST_COUNT;
-        const radius = CHEST_RING_RADIUS;
-        chests.push({
-            id: id++,
-            x: Math.cos(angle) * radius,
-            z: Math.sin(angle) * radius,
-            alive: true,
-            respawnIn: 0,
-        });
-    }
+
+    CHEST_RING_RADII.forEach((ringRadius, ringIndex) => {
+        const count = 6;
+        const baseAngle = (ringIndex * 23 + ringIndex * 41) * (Math.PI / 180);
+        for (let i = 0; i < count; i += 1) {
+            let angle = (i / count) * Math.PI * 2 + baseAngle;
+            let point: Vec2 | null = null;
+
+            for (let attempt = 0; attempt < 72; attempt += 1) {
+                const x = Math.cos(angle) * ringRadius;
+                const z = Math.sin(angle) * ringRadius;
+                let clear = true;
+                for (const obstacle of OBSTACLES) {
+                    if (Math.hypot(obstacle.x - x, obstacle.z - z) < obstacle.radius + CHEST_RADIUS + 1.2) {
+                        clear = false;
+                        break;
+                    }
+                }
+                if (clear) {
+                    for (const previous of placed) {
+                        if (Math.hypot(previous.x - x, previous.z - z) < 5.0) {
+                            clear = false;
+                            break;
+                        }
+                    }
+                }
+                if (clear) {
+                    point = { x, z };
+                    break;
+                }
+                angle += (Math.PI * 2) / 72;
+            }
+
+            if (!point) {
+                const fallbackAngle = (i / count) * Math.PI * 2 + baseAngle;
+                point = { x: Math.cos(fallbackAngle) * ringRadius, z: Math.sin(fallbackAngle) * ringRadius };
+            }
+            placed.push(point);
+            chests.push({ id: id++, x: point.x, z: point.z, alive: true, respawnIn: 0 });
+        }
+    });
+
     return { chests, nextId: id };
 }
 
-/** 初始化局内玩家：真人在中心，AI 剑修围成一圈。 */
+/** 初始化局内玩家：真人在古剑台中心，AI 剑修分布在四个斜向方位（半径 34 / 50 交替）。 */
 function createPlayers(): PlayerState[] {
     const players: PlayerState[] = [createPlayerState({ id: "you", name: "你", isBot: false, x: 0, z: 0, heading: 0 })];
     for (let i = 0; i < BOT_COUNT; i += 1) {
-        const angle = (i / BOT_COUNT) * Math.PI * 2 + Math.PI / BOT_COUNT;
-        const radius = BOT_SPAWN_RADIUS;
+        const angle = (BOT_SPAWN_ANGLES[i % BOT_SPAWN_ANGLES.length] * Math.PI) / 180;
+        const radius = BOT_SPAWN_RADII[i % BOT_SPAWN_RADII.length];
+        const spawn = resolveArenaPosition(Math.cos(angle) * radius, Math.sin(angle) * radius, PLAYER_RADIUS);
         const bot = createPlayerState({
             id: `bot-${i + 1}`,
             name: BOT_NAMES[i % BOT_NAMES.length],
             isBot: true,
-            x: Math.cos(angle) * radius,
-            z: Math.sin(angle) * radius,
-            heading: angle + Math.PI,
+            x: spawn.x,
+            z: spawn.z,
+            heading: Math.atan2(-spawn.x, -spawn.z),
         });
         // 开局给 AI 一点起步延迟，避免玩家刚进场就被围殴
         bot.botTimer = 1.1 + i * 0.35;
@@ -195,7 +235,7 @@ function createPlayers(): PlayerState[] {
 }
 
 /**
- * 创建一个新世界：真人 + BOT_COUNT 名 AI 剑修 + CHEST_COUNT 个宝箱。
+ * 创建一个新世界：真人 + BOT_COUNT 名 AI 剑修 + 18 个宝箱。
  * 初始布局固定；后续随机（掉落、AI 决策、重生点）全部来自 world.rng。
  */
 export function createWorld(opts: { seed: number }): World {
@@ -230,13 +270,4 @@ export function resetWorld(world: World): void {
     world.input = { steerX: 0, steerZ: 0, aim: null };
     world.ticks = 0;
     world.nextEntityId = chestInit.nextId;
-}
-
-/** 把位置夹进圆形擂台（扣掉实体半径）。 */
-export function clampToArena(x: number, z: number, radius: number): Vec2 {
-    const limit = ARENA_RADIUS - radius;
-    const distance = Math.hypot(x, z);
-    if (distance <= limit) return { x, z };
-    const scale = limit / distance;
-    return { x: x * scale, z: z * scale };
 }

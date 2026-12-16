@@ -42,7 +42,7 @@ npm run dev
 | [修仙路](./xiuxian-path/) | 2D 俯视 · 打坐修炼 + 下山打怪双轨，串起背包 / 属性 / 任务 / 奖励四个系统，进度存服务端 data/save.json | 2D | 冒险 | 4470 | `cd GamePrograms/xiuxian-path && npm run dev`（<http://localhost:4470>） | 原型 |
 | [问心](./xiuxian-story/) | 2D 剧情短篇 · 道心/修为/灵石三条数值驱动的分支剧情，3 结局；剧本是数据（public/data/story.json），由 StoryStudio 编辑 | 2D | 剧情 | 4480 | `cd GamePrograms/xiuxian-story && npm run dev`（<http://localhost:4480>） | 原型 |
 | [问道九州](./xiuxian-world/) | 横屏 3D 固定 45° 俯视 · 修仙题材小服级 MMO 探索原型：JSON 数据驱动任务链 / 背包装备 / 技能与妖物 AI / SSE+POST 联机 / 玩家存档 | 3D | MMO | 4490 | `cd GamePrograms/xiuxian-world && npm run dev`（<http://localhost:4490>） | 原型 |
-| [一剑独尊大乱斗](./yijian-brawl/) | 卡通 Shader 3D 修仙大乱斗原型（浮空剑冢秘境）：半径 31.5 古剑台、云海 / 断剑 / 剑碑 / 中央巨剑印；WASD / 摇杆移动，长按鼠标或「一剑斩」按钮蓄势（越久越远越大），扇形指示器 + 松手斩击；可击碎宝匣拾取武器道具，护盾格挡，1 真人 + 4 AI 剑修 90 秒混战 | 3D | 动作 | 4520 | `cd GamePrograms/yijian-brawl && npm run dev`（<http://localhost:4520>） | 原型 |
+| [一剑独尊大乱斗](./yijian-brawl/) | 卡通 Shader 3D 修仙大乱斗原型（巨型浮空剑冢秘境）：半径 94.5 古剑台，含楼阁 / 镇剑塔 / 祭坛 / 山门牌坊、十字主路 / 草斑 / 灵泉池地形与岩石 / 残柱 / 断剑堆障碍；WASD / 摇杆移动，长按蓄势一剑斩（蓄势越久越远越大），击碎 18 个古剑匣拾取武器道具，护盾格挡，1 真人 + 4 AI 剑修 90 秒混战 | 3D | 动作 | 4520 | `cd GamePrograms/yijian-brawl && npm run dev`（<http://localhost:4520>） | 原型 |
 
 <!-- gf:index:end -->
 

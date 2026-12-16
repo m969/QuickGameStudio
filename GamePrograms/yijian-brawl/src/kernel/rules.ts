@@ -43,7 +43,8 @@ import {
     lootDisplay,
 } from "./config.ts";
 import { rngRange } from "./rng.ts";
-import { clampToArena, resetWorld, type ChestState, type DropState, type GameEvent, type PlayerState, type Vec2, type World } from "./world.ts";
+import { clampToArena, resolveArenaPosition } from "./collision.ts";
+import { resetWorld, type ChestState, type DropState, type GameEvent, type PlayerState, type Vec2, type World } from "./world.ts";
 import type { Rng } from "./rng.ts";
 
 /** 外部意图。必须是可 JSON 序列化的普通对象，且带 type 字段。 */
@@ -264,27 +265,47 @@ export function step(world: World, dt: number): void {
     }
 }
 
-/** 按位移移动并处理宝箱 / 擂台边界碰撞。 */
-function movePlayer(world: World, player: PlayerState, dx: number, dz: number): void {
-    let x = player.x + dx;
-    let z = player.z + dz;
+/** 解析位置：古剑台边界 + 静态障碍物 + 存活宝箱碰撞。 */
+function resolveWithChests(world: World, x: number, z: number): Vec2 {
+    let point = resolveArenaPosition(x, z, PLAYER_RADIUS);
 
     for (const chest of world.chests) {
         if (!chest.alive) continue;
-        const cdx = x - chest.x;
-        const cdz = z - chest.z;
+        const cdx = point.x - chest.x;
+        const cdz = point.z - chest.z;
         const distance = Math.hypot(cdx, cdz);
         const minimum = CHEST_RADIUS + PLAYER_RADIUS;
         if (distance >= minimum) continue;
         const nx = distance > 1e-6 ? cdx / distance : 1;
         const nz = distance > 1e-6 ? cdz / distance : 0;
-        x = chest.x + nx * minimum;
-        z = chest.z + nz * minimum;
+        point = { x: chest.x + nx * minimum, z: chest.z + nz * minimum };
     }
 
-    const clamped = clampToArena(x, z, PLAYER_RADIUS);
-    player.x = clamped.x;
-    player.z = clamped.z;
+    return clampToArena(point.x, point.z, PLAYER_RADIUS);
+}
+
+/** 按位移移动：直行被障碍挡住时尝试沿切线滑动一步，避免顶在建筑 / 岩石上不动。 */
+function movePlayer(world: World, player: PlayerState, dx: number, dz: number): void {
+    const length = Math.hypot(dx, dz);
+    if (length <= 1e-9) return;
+
+    const startX = player.x;
+    const startZ = player.z;
+    let target = resolveWithChests(world, startX + dx, startZ + dz);
+    const moved = Math.hypot(target.x - startX, target.z - startZ);
+
+    if (moved < length * 0.35) {
+        const tx = -dz / length;
+        const tz = dx / length;
+        const left = resolveWithChests(world, startX + tx * length, startZ + tz * length);
+        const right = resolveWithChests(world, startX - tx * length, startZ - tz * length);
+        const leftDist = Math.hypot(left.x - startX, left.z - startZ);
+        const rightDist = Math.hypot(right.x - startX, right.z - startZ);
+        target = leftDist >= rightDist ? left : right;
+    }
+
+    player.x = target.x;
+    player.z = target.z;
 }
 
 /** 玩家之间的轻量分离：重叠时各推开一半，避免多个人站成同一点。 */
@@ -307,10 +328,10 @@ function separatePlayers(world: World): void {
             a.z -= nz * push;
             b.x += nx * push;
             b.z += nz * push;
-            const pa = clampToArena(a.x, a.z, PLAYER_RADIUS);
+            const pa = resolveArenaPosition(a.x, a.z, PLAYER_RADIUS);
             a.x = pa.x;
             a.z = pa.z;
-            const pb = clampToArena(b.x, b.z, PLAYER_RADIUS);
+            const pb = resolveArenaPosition(b.x, b.z, PLAYER_RADIUS);
             b.x = pb.x;
             b.z = pb.z;
         }
@@ -428,8 +449,8 @@ function killPlayer(world: World, killer: PlayerState, victim: PlayerState): voi
 /** 玩家重生：随机落点、满血、护盾回到初始层数、武器重置为青竹剑。 */
 function respawnPlayer(world: World, player: PlayerState): void {
     const angle = rngRange(world.rng, 0, Math.PI * 2);
-    const radius = rngRange(world.rng, 2.5, ARENA_RADIUS - 1.8);
-    const position = clampToArena(Math.cos(angle) * radius, Math.sin(angle) * radius, PLAYER_RADIUS);
+    const radius = rngRange(world.rng, 6, ARENA_RADIUS - 3);
+    const position = resolveArenaPosition(Math.cos(angle) * radius, Math.sin(angle) * radius, PLAYER_RADIUS);
 
     player.x = position.x;
     player.z = position.z;
