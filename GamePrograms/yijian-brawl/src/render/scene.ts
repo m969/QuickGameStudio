@@ -12,7 +12,7 @@
  * 副作用：持有 WebGL 上下文与 GPU 资源；dispose() 释放。
  */
 import * as THREE from "three";
-import { ARENA_RADIUS, BUILDINGS, GATES, OBSTACLES } from "../kernel/index.ts";
+import { ARENA_RADIUS, BUILDINGS, GATES, OBSTACLES, WALLS } from "../kernel/index.ts";
 import type { ObstacleDef } from "../kernel/index.ts";
 import type { ViewModel } from "../present/presenter.ts";
 import { MAX_PIXEL_RATIO, PALETTE, RIM_COLOR } from "./palette.ts";
@@ -665,6 +665,44 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
         group.add(part(boxUnitGeometry, roofMaterial, { x: 0, y: 5.15, z: 0, sx: 0.9, sy: 0.55, sz: 9.6 }));
         group.add(part(boxUnitGeometry, roofMaterial, { x: 0, y: 5.55, z: 0, sx: 1.45, sy: 0.32, sz: 10.6 }));
         group.add(part(boxUnitGeometry, goldTrimMaterial, { x: 0, y: 4.65, z: 0, sx: 0.75, sy: 0.95, sz: 2.2 }));
+        scene.add(group);
+    }
+
+    // ---------- 迷宫回廊墙（两圈弧墙 + 径向障壁，与 kernel WALLS 碰撞一一对应）----------
+    const wallMainMat = createToonMaterial(PALETTE.steleBase, PALETTE.steleShadow, { rimStrength: 0.16 });
+    const wallCapMat = createToonMaterial(PALETTE.pillarBase, PALETTE.pillarShadow, { rimStrength: 0.18 });
+    const wallBoxGeometry = new THREE.BoxGeometry(1, 1, 1);
+    for (let i = 0; i < WALLS.length; i += 1) {
+        const wall = WALLS[i];
+        const dx = wall.x2 - wall.x1;
+        const dz = wall.z2 - wall.z1;
+        const length = Math.hypot(dx, dz);
+        if (length < 0.01) continue;
+
+        const group = new THREE.Group();
+        group.position.set((wall.x1 + wall.x2) / 2, 0, (wall.z1 + wall.z2) / 2);
+        group.rotation.y = Math.atan2(-dz, dx);
+
+        const body = new THREE.Mesh(wallBoxGeometry, wallMainMat);
+        body.scale.set(length + wall.thickness * 0.35, wall.height, wall.thickness);
+        body.position.y = wall.height / 2;
+        addOutline(body);
+        group.add(body);
+
+        const cap = new THREE.Mesh(wallBoxGeometry, wallCapMat);
+        cap.scale.set(length + wall.thickness * 0.7, 0.34, wall.thickness + 0.42);
+        cap.position.y = wall.height + 0.12;
+        addOutline(cap);
+        group.add(cap);
+
+        // 每三段嵌一条淡金符文条，让回廊墙有古剑冢纹饰
+        if (i % 3 === 0) {
+            const strip = new THREE.Mesh(wallBoxGeometry, goldTrimMaterial);
+            strip.scale.set(length * 0.46, 0.2, wall.thickness + 0.08);
+            strip.position.y = wall.height * 0.56;
+            group.add(strip);
+        }
+
         scene.add(group);
     }
 

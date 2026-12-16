@@ -17,6 +17,8 @@ import {
     DEFAULT_WEAPON_ID,
     OBSTACLES,
     PLAYER_MAX_HP,
+    WALLS,
+    distancePointToSegment,
     PLAYER_RADIUS,
     ROUND_SECONDS,
     START_SHIELD,
@@ -182,6 +184,15 @@ function createChests(startId: number): { chests: ChestState[]; nextId: number }
                     if (Math.hypot(obstacle.x - x, obstacle.z - z) < obstacle.radius + CHEST_RADIUS + 1.2) {
                         clear = false;
                         break;
+                    }
+                }
+                if (clear) {
+                    for (const wall of WALLS) {
+                        const distance = distancePointToSegment(x, z, wall.x1, wall.z1, wall.x2, wall.z2);
+                        if (distance < wall.thickness / 2 + CHEST_RADIUS + 1.2) {
+                            clear = false;
+                            break;
+                        }
                     }
                 }
                 if (clear) {

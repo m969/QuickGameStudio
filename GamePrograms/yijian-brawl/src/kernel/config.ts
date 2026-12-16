@@ -20,8 +20,8 @@ export const ROUND_SECONDS = 90;
 /** 圆形古剑台半径（世界单位，从 10.5 → 31.5 → 94.5，共放大 9 倍），所有玩家活动范围都在这个圈内。 */
 export const ARENA_RADIUS = 94.5;
 
-/** 宝箱分三圈分布（半径 26 / 46 / 66，每圈 6 个，共 18 个）。 */
-export const CHEST_RING_RADII = [26, 46, 66];
+/** 宝箱分三圈分布（半径 26 / 46 / 60，每圈 6 个，共 18 个；避开半径 32 与 68 的回廊墙）。 */
+export const CHEST_RING_RADII = [26, 46, 60];
 
 /** AI 剑修初始站位：四个斜向方阵，半径 34 / 50 交替，开局不至于离玩家太远。 */
 export const BOT_SPAWN_ANGLES = [45, 135, 225, 315];
@@ -175,6 +175,27 @@ export interface GateDef {
     rotation: number;
 }
 
+/** 迷宫回廊墙段（有限线段 + 厚度碰撞）；由两圈残缺弧墙 + 8 道径向障壁组成。 */
+export interface WallDef {
+    id: string;
+    x1: number;
+    z1: number;
+    x2: number;
+    z2: number;
+    thickness: number;
+    height: number;
+}
+
+/** 点（x,z）到线段（x1,z1）-（x2,z2）的距离（纯几何，供布置与碰撞共用）。 */
+export function distancePointToSegment(x: number, z: number, x1: number, z1: number, x2: number, z2: number): number {
+    const abx = x2 - x1;
+    const abz = z2 - z1;
+    const len2 = abx * abx + abz * abz;
+    let t = len2 > 1e-9 ? ((x - x1) * abx + (z - z1) * abz) / len2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(x - (x1 + abx * t), z - (z1 + abz * t));
+}
+
 function polar(angleDeg: number, radius: number): { x: number; z: number } {
     const rad = (angleDeg * Math.PI) / 180;
     return { x: Math.cos(rad) * radius, z: Math.sin(rad) * radius };
@@ -222,7 +243,40 @@ BUILDING_SPECS.forEach((spec, index) => {
     }
 });
 
-/** 在已有障碍物之外找一个不重叠的极坐标落点（失败后顺时针偏移角度重试）。 */
+/** 迷宫回廊：两圈弧墙（半径 32 / 68，在四个正方向与四个斜方向留通道口）+ 8 道径向障壁。 */
+export const WALLS: WallDef[] = [];
+
+function addArcWalls(prefix: string, radius: number, fromDeg: number, toDeg: number, segments: number, thickness: number, height: number): void {
+    const step = (toDeg - fromDeg) / segments;
+    for (let i = 0; i < segments; i += 1) {
+        const a1 = fromDeg + i * step;
+        const a2 = a1 + step;
+        const p1 = polar(a1, radius);
+        const p2 = polar(a2, radius);
+        WALLS.push({ id: `${prefix}-${i}`, x1: p1.x, z1: p1.z, x2: p2.x, z2: p2.z, thickness, height });
+    }
+}
+
+function addRadialWall(id: string, angleDeg: number, r1: number, r2: number, thickness: number, height: number): void {
+    const p1 = polar(angleDeg, r1);
+    const p2 = polar(angleDeg, r2);
+    WALLS.push({ id, x1: p1.x, z1: p1.z, x2: p2.x, z2: p2.z, thickness, height });
+}
+
+// 内圈弧墙（半径 32）：每个 90° 扇区在正方向 ±9° 与斜方向 ±8° 留缺口，中间两段弧墙
+for (let quad = 0; quad < 4; quad += 1) {
+    const base = quad * 90;
+    addArcWalls(`wall-a-${quad}-1`, 32, base + 9, base + 37, 2, 1.6, 2.6);
+    addArcWalls(`wall-a-${quad}-2`, 32, base + 53, base + 81, 2, 1.6, 2.6);
+    // 外圈弧墙（半径 68）：同样的缺口，墙更高更厚
+    addArcWalls(`wall-b-${quad}-1`, 68, base + 10, base + 36, 2, 2.0, 3.4);
+    addArcWalls(`wall-b-${quad}-2`, 68, base + 54, base + 80, 2, 2.0, 3.4);
+}
+// 径向障壁：交替从内圈向外伸 33→43、从外圈向内伸 57→68，形成回廊式绕行
+for (const angle of [22.5, 112.5, 202.5, 292.5]) addRadialWall(`wall-radial-in-${angle}`, angle, 33, 43, 1.4, 2.8);
+for (const angle of [67.5, 157.5, 247.5, 337.5]) addRadialWall(`wall-radial-out-${angle}`, angle, 57, 68, 1.6, 3.4);
+
+/** 在已有障碍物与回廊墙之外找一个不重叠的极坐标落点（失败后顺时针偏移角度重试）。 */
 function addProp(kind: ObstacleKind, id: string, angleDeg: number, radius: number, colliderRadius: number): void {
     let angle = angleDeg;
     for (let attempt = 0; attempt < 48; attempt += 1) {
@@ -234,6 +288,15 @@ function addProp(kind: ObstacleKind, id: string, angleDeg: number, radius: numbe
             if (Math.hypot(obstacle.x - x, obstacle.z - z) < obstacle.radius + colliderRadius + 1.4) {
                 clear = false;
                 break;
+            }
+        }
+        if (clear) {
+            for (const wall of WALLS) {
+                const distance = distancePointToSegment(x, z, wall.x1, wall.z1, wall.x2, wall.z2);
+                if (distance < wall.thickness / 2 + colliderRadius + 1.4) {
+                    clear = false;
+                    break;
+                }
             }
         }
         if (clear) {
