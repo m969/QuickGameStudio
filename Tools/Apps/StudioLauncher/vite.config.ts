@@ -258,9 +258,9 @@ function scanEditors(repoRoot: string): Array<Omit<EditorEntry, "running" | "sta
 /** 索引来源：可用 LAUNCHER_TEMPLATES_URL 覆盖（http(s) 地址或本地文件路径）。 */
 const TEMPLATES_URL =
     process.env.LAUNCHER_TEMPLATES_URL ??
-    "https://raw.githubusercontent.com/m969/GameStudioCatalog/main/templates.json";
+    "https://raw.githubusercontent.com/m969/GameProgramTemplates/main/templates.json";
 /** 本地兄弟仓库兜底：远程索引拉不到（没推/没网）时读它。 */
-const LOCAL_TEMPLATES_FILE = ["GameStudioCatalog", "templates.json"];
+const LOCAL_TEMPLATES_FILE = ["GameProgramTemplates", "templates.json"];
 /** 单包限制：下载 ≤ 50MB，解压后总量 ≤ 200MB，条目 ≤ 5000。 */
 const MAX_ZIP_BYTES = 50 * 1024 * 1024;
 const MAX_UNZIP_BYTES = 200 * 1024 * 1024;

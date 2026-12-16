@@ -58,8 +58,8 @@ npm run dev      # http://localhost:4338（或双击 start-dev.cmd）
 
 **索引**（只拉静态 JSON，没有服务器）：
 
-- 默认远程：`https://raw.githubusercontent.com/m969/GameStudioCatalog/main/templates.json`（可用 `LAUNCHER_TEMPLATES_URL` 覆盖）
-- 远程拉不到时兜底读兄弟仓库 `../GameStudioCatalog/templates.json`，再兜底读 `.state/templates-cache.json`
+- 默认远程：`https://raw.githubusercontent.com/m969/GameProgramTemplates/main/templates.json`（可用 `LAUNCHER_TEMPLATES_URL` 覆盖）
+- 远程拉不到时兜底读兄弟仓库 `../GameProgramTemplates/templates.json`，再兜底读 `.state/templates-cache.json`
 - 索引里的 `source.url` / `preview` 写**相对本文件的路径**：远程时解析成 raw URL，本地时解析成文件路径，同一份索引两处通用
 
 **索引条目字段**：`id / name / version / engine / category / tags / summary / description / author / license / preview / source{type:"zip", url, sha256, size}`。
@@ -78,7 +78,7 @@ npm run dev      # http://localhost:4338（或双击 start-dev.cmd）
 - **安全红线**：不执行模板里的任何脚本（也不自动 `npm install`，`--ignore-scripts` 留给你自己跑）；只允许 `zip` 包
 - 装完的工程会出现在「启动器」页签顶部的「未登记」提示里——把那段 manifest 条目贴进 `GamePrograms/manifest.json` 再跑 `node Tools/gf.mjs programs`，才进「本地游戏」列表
 
-**上架一个模板**：把成品工程打成 zip（不含 `node_modules` / `dist` / `package-lock.json`），放到 `GameStudioCatalog/templates/`，在 `GameStudioCatalog/templates.json` 加一条（填 `sha256` 与 `size`），提 PR。
+**上架一个模板**：把成品工程打成 zip（不含 `node_modules` / `dist` / `package-lock.json`），放到 `GameProgramTemplates/templates/`，在 `GameProgramTemplates/templates.json` 加一条（填 `sha256` 与 `size`），提 PR。
 
 ## 后续
 

@@ -3,7 +3,7 @@
  *
  * 定位：本地入口页——两个页签：
  *   · 启动器：本地游戏（GamePrograms/manifest.json）与本地编辑器（Tools/Apps）卡片，点一下启动/打开。
- *   · 模板商城：拉远程索引（GameStudioCatalog/templates.json），把成品工程整包 zip 装成
+ *   · 模板商城：拉远程索引（GameProgramTemplates/templates.json），把成品工程整包 zip 装成
  *     `GamePrograms/<新名字>/`（改写 package.json 的 name 与 vite.config.ts 的 port），
  *     不执行模板脚本、不自动 npm install，最后给一段可粘贴的 manifest 条目。
  *
