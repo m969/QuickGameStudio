@@ -135,6 +135,14 @@ QuickGameStudio/
 - 工具不放进 `GamePrograms/`；游戏工程不反向依赖具体工具。
 - 贡献流程与提交前自检见 [`CONTRIBUTING.md`](./CONTRIBUTING.md)。
 
+## 交流群
+
+QuickGameStudio 交流 QQ 群：**1078560731**
+
+<img src="./docs/assets/qq-group.jpg" alt="QuickGameStudio QQ 群二维码：1078560731" width="280" />
+
+扫码加入群聊，反馈问题、交流玩法与工具。
+
 ## 许可
 
 本项目以 [MIT License](./LICENSE) 开源。
