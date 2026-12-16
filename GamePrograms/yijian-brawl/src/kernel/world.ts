@@ -10,7 +10,9 @@ import {
     ARENA_RADIUS,
     BOT_COUNT,
     BOT_NAMES,
+    BOT_SPAWN_RADIUS,
     CHEST_COUNT,
+    CHEST_RING_RADIUS,
     DEFAULT_WEAPON_ID,
     PLAYER_MAX_HP,
     ROUND_SECONDS,
@@ -152,13 +154,13 @@ function createPlayerState(opts: { id: string; name: string; isBot: boolean; x: 
     };
 }
 
-/** 初始化宝箱布局：沿半径 4.8 的圆均匀分布。 */
+/** 初始化宝箱布局：沿半径 14.4（原 4.8 的 3 倍）的圆均匀分布。 */
 function createChests(startId: number): { chests: ChestState[]; nextId: number } {
     const chests: ChestState[] = [];
     let id = startId;
     for (let i = 0; i < CHEST_COUNT; i += 1) {
         const angle = (i / CHEST_COUNT) * Math.PI * 2 + Math.PI / CHEST_COUNT;
-        const radius = 4.8;
+        const radius = CHEST_RING_RADIUS;
         chests.push({
             id: id++,
             x: Math.cos(angle) * radius,
@@ -175,7 +177,7 @@ function createPlayers(): PlayerState[] {
     const players: PlayerState[] = [createPlayerState({ id: "you", name: "你", isBot: false, x: 0, z: 0, heading: 0 })];
     for (let i = 0; i < BOT_COUNT; i += 1) {
         const angle = (i / BOT_COUNT) * Math.PI * 2 + Math.PI / BOT_COUNT;
-        const radius = 7.2;
+        const radius = BOT_SPAWN_RADIUS;
         const bot = createPlayerState({
             id: `bot-${i + 1}`,
             name: BOT_NAMES[i % BOT_NAMES.length],

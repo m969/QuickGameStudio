@@ -1,12 +1,13 @@
 /**
- * render · 3D 场景（卡通 Shader 美术 + 蓄势指示器 / 剑气 Shader）
+ * render · 3D 场景（浮空剑冢秘境 · 卡通 Shader 美术 + 扇形蓄势指示器 / 剑气）
  *
  * 定位：五层架构里唯一 import three、唯一写 GLSL 的地方（TEMPLATE-SPEC §3）。
- *       本作参考《卡通沙盘》的卡通美术：赛璐璐三阶明暗 + 反壳描边 + 卡通天空 / 海水，
- *       并把「蓄势攻击指示器」和「一剑斩剑气」做成同一个扇形 Shader 的两种用法。
+ *       参考《卡通沙盘》的卡通渲染，把擂台改造成「浮空剑冢秘境」：
+ *       紫青洞天穹顶 + 云海 + 浮空古剑台（半径放大 3 倍到 31.5）+ 断剑 / 剑碑 / 残柱 / 浮空碎石 / 灵晶；
+ *       蓄势攻击指示器与一剑斩剑气共用地面扇形 Shader。
  *
  * 输入：
- *   createScene(canvas)               创建渲染器、沙盘场景、角色 / 宝箱 / 掉落物 / 特效池
+ *   createScene(canvas)               创建渲染器、秘境场景、角色 / 剑匣 / 掉落物 / 特效池
  *   scene.render(vm, dt)              每帧应用视图数据
  *   scene.pickGround(clientX, clientY) 屏幕坐标 → 地面世界点（client 蓄势瞄准用）
  *   scene.project(x, y, z)            世界坐标 → 屏幕像素（HUD 姓名牌 / 飘字用）
@@ -103,9 +104,10 @@ void main() {
 }
 `;
 
-/** 天空穹顶片元：俯视相机看下半球，按 vDir.y 做蓝 → 暖色渐变。 */
+/** 紫青洞天穹顶片元：三段渐变 + 缓慢漂移的灵气极光带。 */
 const SKY_FRAGMENT = /* glsl */ `
 precision highp float;
+uniform float uTime;
 uniform vec3 uTop;
 uniform vec3 uMid;
 uniform vec3 uBottom;
@@ -114,13 +116,20 @@ void main() {
     float t = clamp((vDir.y + 0.95) / 0.60, 0.0, 1.0);
     vec3 color = mix(uBottom, uMid, smoothstep(0.05, 0.55, t));
     color = mix(color, uTop, smoothstep(0.55, 0.95, t));
+
+    // 灵气极光带：两条缓慢摆动的竖向光带
+    float band1 = exp(-pow((vDir.x * 3.0 + sin(vDir.z * 2.0 + uTime * 0.18) * 0.8), 2.0) * 8.0);
+    float band2 = exp(-pow((vDir.z * 4.0 + sin(vDir.x * 2.5 - uTime * 0.14) * 0.7), 2.0) * 10.0);
+    color += vec3(0.35, 0.95, 0.85) * band1 * 0.20 * (1.0 - smoothstep(0.42, 0.82, t));
+    color += vec3(0.65, 0.45, 1.0) * band2 * 0.16 * (1.0 - smoothstep(0.42, 0.82, t));
+
     color = pow(max(color, vec3(0.0)), vec3(1.0 / 2.2));
     gl_FragColor = vec4(color, 1.0);
 }
 `;
 
-/** 卡通海水顶点。 */
-const OCEAN_VERTEX = /* glsl */ `
+/** 地面通用顶点：传世界坐标（云海与古剑台共用）。 */
+const WORLD_VERTEX = /* glsl */ `
 varying vec3 vWorld;
 void main() {
     vec4 world = modelMatrix * vec4(position, 1.0);
@@ -129,8 +138,8 @@ void main() {
 }
 `;
 
-/** 卡通海水片元：深浅硬色块 + 同心波纹带 + 岛边浪花环。 */
-const OCEAN_FRAGMENT = /* glsl */ `
+/** 云海片元：紫蓝云影与亮白云面的大尺度流动层次 + 浮空台边缘云浪。 */
+const CLOUD_FRAGMENT = /* glsl */ `
 precision highp float;
 uniform float uTime;
 uniform vec3 uDeep;
@@ -142,27 +151,89 @@ void main() {
     float r = length(p);
     float angle = atan(p.y, p.x);
 
-    float shallow = smoothstep(16.5, 12.2, r);
-    float band = smoothstep(0.48, 0.52, shallow);
-    vec3 color = mix(uDeep, uShallow, band);
+    float w1 = sin(r * 0.22 - uTime * 0.55 + sin(angle * 3.0 + uTime * 0.25) * 1.4);
+    float w2 = sin(r * 0.48 - uTime * 0.85 + sin(angle * 5.0 - uTime * 0.20) * 0.9);
+    float band = smoothstep(-0.15, 0.30, w1) * 0.55 + smoothstep(0.15, 0.60, w2) * 0.45;
+    vec3 color = mix(uDeep, uShallow, clamp(band, 0.0, 1.0));
 
-    float wave = sin(r * 1.35 - uTime * 1.3 + sin(angle * 4.0 + uTime * 0.35) * 0.8);
-    float crest = smoothstep(0.62, 0.70, wave) * smoothstep(15.8, 12.6, r);
-    color = mix(color, uShallow * 1.08 + vec3(0.08), crest * 0.55);
+    float crest = smoothstep(0.62, 0.86, w2) * 0.38;
+    color = mix(color, uFoam, crest);
 
-    float waveFront = 12.35 + sin(angle * 18.0 + uTime * 1.6) * 0.12;
-    float foam = smoothstep(0.55, 0.0, abs(r - waveFront));
-    color = mix(color, uFoam, foam * 0.85);
+    // 浮空剑冢边缘的云浪环
+    float waveFront = 37.5 + sin(angle * 10.0 + uTime * 0.8) * 1.2;
+    float foam = smoothstep(2.2, 0.0, abs(r - waveFront));
+    color = mix(color, uFoam, foam * 0.55);
 
     color = pow(max(color, vec3(0.0)), vec3(1.0 / 2.2));
     gl_FragColor = vec4(color, 1.0);
 }
 `;
 
+/** 古剑台地面片元：大块石板 + 石缝 + 古剑阵环 + 中央巨剑印。 */
+const ARENA_FLOOR_FRAGMENT = /* glsl */ `
+precision highp float;
+uniform float uRadius;
+uniform float uTime;
+uniform vec3 uStoneA;
+uniform vec3 uStoneB;
+uniform vec3 uLine;
+uniform vec3 uRune;
+uniform vec3 uRuneAlt;
+varying vec3 vWorld;
+
+float hash21(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+void main() {
+    vec2 p = vWorld.xz;
+    float r = length(p) / uRadius;
+    float ang = atan(p.y, p.x);
+    float phi = (ang + 3.14159265) / 6.2831853;
+
+    // 大块石板：环向 8 圈 × 16 分扇，微弱色差
+    float ringIdx = floor(r * 8.0);
+    float segIdx = floor(phi * 16.0 + ringIdx * 0.5);
+    float slabHash = hash21(vec2(ringIdx, segIdx));
+    vec3 col = mix(uStoneA, uStoneB, slabHash * 0.6);
+
+    // 石板缝：环向 + 径向
+    float ringGroove = smoothstep(0.018, 0.0, abs(fract(r * 8.0 + 0.5) - 0.5));
+    float radialCoord = fract(phi * 16.0 + ringIdx * 0.5);
+    float radialGroove = smoothstep(0.035, 0.0, min(radialCoord, 1.0 - radialCoord));
+    col = mix(col, uLine, clamp(ringGroove * 0.5 + radialGroove * 0.32, 0.0, 0.65));
+
+    // 外围古剑阵环（虚线随时间缓慢流转）
+    float ringA = smoothstep(0.010, 0.0, abs(r - 0.36));
+    float ringB = smoothstep(0.008, 0.0, abs(r - 0.68));
+    float ringC = smoothstep(0.008, 0.0, abs(r - 0.93));
+    float dash = step(0.35, fract(phi * 36.0 + uTime * 0.02));
+    float rune = ringA * (0.4 + dash * 0.6) + ringB * 0.7 + ringC * (0.4 + (1.0 - dash) * 0.6);
+    col = mix(col, uRune, clamp(rune * 0.38, 0.0, 0.5));
+
+    // 中央古剑印：沿 +Z 指向前方的巨大剑纹（剑身 / 护手 / 剑柄 / 剑首）
+    vec2 q = p / uRadius;
+    float bladeWidth = 0.055 * clamp((0.56 - q.y) / 0.9, 0.0, 1.0);
+    float inBlade = step(abs(q.x), bladeWidth) * step(-0.36, q.y) * step(q.y, 0.56);
+    float bladeEdge = smoothstep(0.012, 0.0, abs(abs(q.x) - bladeWidth)) * step(-0.36, q.y) * step(q.y, 0.56);
+    float inGuard = step(abs(q.x), 0.27) * step(abs(q.y + 0.40), 0.045);
+    float inHilt = step(abs(q.x), 0.032) * step(-0.60, q.y) * step(q.y, -0.40);
+    float pommel = step(length(q - vec2(0.0, -0.63)), 0.055);
+    float sealFill = max(max(inBlade * 0.35, inGuard), max(inHilt, pommel));
+    float sealEdge = max(bladeEdge, max(inGuard, max(inHilt, pommel)));
+    col = mix(col, uRuneAlt, clamp(sealFill * 0.12, 0.0, 0.3));
+    col = mix(col, uRune, clamp(sealEdge * 0.28, 0.0, 0.4));
+
+    // 台面边缘压暗
+    col *= mix(1.0, 0.78, smoothstep(0.88, 1.0, r));
+    col = pow(max(col, vec3(0.0)), vec3(1.0 / 2.2));
+    gl_FragColor = vec4(col, 1.0);
+}
+`;
+
 /**
  * 扇形地面 Shader（蓄势指示器 + 一剑斩剑气共用）：
- * 平面 UV 映射到 [-1,1] 的局部坐标，正前方为 +Y 方向；r > 1 或 |角度| > uHalfAngle 的片元丢弃。
- * 外缘 / 扇形边缘亮线 + 同心环纹 + 蓄势越高越亮。
+ * 平面 UV 映射到 [-1,1] 局部坐标，正前方为 +Y；超出半径或半角的片元丢弃。
  */
 const FAN_VERTEX = /* glsl */ `
 varying vec2 vUv;
@@ -238,7 +309,7 @@ function darken(color: THREE.Color, factor = 0.68): THREE.Color {
     return color.clone().multiplyScalar(factor);
 }
 
-/** 扇形/剑气 Shader 材质。 */
+/** 扇形 / 剑气 Shader 材质。 */
 function createFanMaterial(): THREE.ShaderMaterial {
     return new THREE.ShaderMaterial({
         vertexShader: FAN_VERTEX,
@@ -256,7 +327,7 @@ function createFanMaterial(): THREE.ShaderMaterial {
     });
 }
 
-/** 玩家可视化：人形剑修组 + 独立材质（用于换色 / 武器色 / 护盾环）。 */
+/** 玩家可视化：人形剑修组 + 独立材质。 */
 interface PlayerVisual {
     group: THREE.Group;
     robeMaterial: THREE.ShaderMaterial;
@@ -265,7 +336,7 @@ interface PlayerVisual {
     shieldMaterial: THREE.MeshBasicMaterial;
 }
 
-/** 创建渲染器与卡通擂台场景。 */
+/** 创建渲染器与浮空剑冢秘境场景。 */
 export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
@@ -274,7 +345,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(PALETTE.skyMid);
 
-    const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 260);
+    const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 320);
     const outlineMaterial = createOutlineMaterial(0.045);
 
     /** 给网格挂反壳描边子节点（共用几何，不新建几何）。 */
@@ -285,96 +356,106 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
         mesh.add(outline);
     }
 
-    // ---------- 天空 / 海水 / 沙盘底座 ----------
-    const sky = new THREE.Mesh(
-        new THREE.SphereGeometry(95, 32, 16),
-        new THREE.ShaderMaterial({
-            vertexShader: SKY_VERTEX,
-            fragmentShader: SKY_FRAGMENT,
-            uniforms: {
-                uTop: { value: new THREE.Color(PALETTE.skyTop) },
-                uMid: { value: new THREE.Color(PALETTE.skyMid) },
-                uBottom: { value: new THREE.Color(PALETTE.skyBottom) },
-            },
-            side: THREE.BackSide,
-            depthWrite: false,
-        })
-    );
-    scene.add(sky);
-
-    const oceanMaterial = new THREE.ShaderMaterial({
-        vertexShader: OCEAN_VERTEX,
-        fragmentShader: OCEAN_FRAGMENT,
+    // ---------- 洞天穹顶 ----------
+    const skyMaterial = new THREE.ShaderMaterial({
+        vertexShader: SKY_VERTEX,
+        fragmentShader: SKY_FRAGMENT,
         uniforms: {
             uTime: { value: 0 },
-            uDeep: { value: new THREE.Color(PALETTE.oceanDeep) },
-            uShallow: { value: new THREE.Color(PALETTE.oceanShallow) },
-            uFoam: { value: new THREE.Color(PALETTE.oceanFoam) },
+            uTop: { value: new THREE.Color(PALETTE.skyTop) },
+            uMid: { value: new THREE.Color(PALETTE.skyMid) },
+            uBottom: { value: new THREE.Color(PALETTE.skyBottom) },
+        },
+        side: THREE.BackSide,
+        depthWrite: false,
+    });
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(160, 32, 16), skyMaterial);
+    scene.add(sky);
+
+    // ---------- 云海 ----------
+    const cloudMaterial = new THREE.ShaderMaterial({
+        vertexShader: WORLD_VERTEX,
+        fragmentShader: CLOUD_FRAGMENT,
+        uniforms: {
+            uTime: { value: 0 },
+            uDeep: { value: new THREE.Color(PALETTE.cloudDeep) },
+            uShallow: { value: new THREE.Color(PALETTE.cloudShallow) },
+            uFoam: { value: new THREE.Color(PALETTE.cloudFoam) },
         },
     });
-    const ocean = new THREE.Mesh(new THREE.CircleGeometry(15.5, 72), oceanMaterial);
-    ocean.rotation.x = -Math.PI / 2;
-    ocean.position.y = -0.58;
-    scene.add(ocean);
+    const cloudSea = new THREE.Mesh(new THREE.CircleGeometry(75, 96), cloudMaterial);
+    cloudSea.rotation.x = -Math.PI / 2;
+    cloudSea.position.y = -4.8;
+    scene.add(cloudSea);
 
-    const baseGeometry = new THREE.CylinderGeometry(15.5, 15.8, 0.6, 64);
-    const base = new THREE.Mesh(baseGeometry, createToonMaterial(0xe8f7ff, 0xb9d9ec, { rimStrength: 0.1 }));
-    base.position.y = -1.0;
-    scene.add(base);
-    const baseOutline = new THREE.Mesh(baseGeometry, outlineMaterial);
-    baseOutline.position.y = -1.0;
-    scene.add(baseOutline);
-
-    // ---------- 岛屿 + 中央擂台 ----------
-    const grassMaterial = createToonMaterial(PALETTE.grassBase, PALETTE.grassShadow, { rimStrength: 0.08 });
-    const cliffMaterial = createToonMaterial(PALETTE.cliffBase, PALETTE.cliffShadow, { rimStrength: 0.1 });
-    const islandGeometry = new THREE.CylinderGeometry(12.4, 13.1, 1.2, 40, 1, false);
-    const island = new THREE.Mesh(islandGeometry, [cliffMaterial, grassMaterial, cliffMaterial]);
-    island.position.y = -0.6;
+    // ---------- 浮空剑冢台地 + 浮空岩底 ----------
+    const mossMaterial = createToonMaterial(PALETTE.mossBase, PALETTE.mossShadow, { rimStrength: 0.08 });
+    const cliffMaterial = createToonMaterial(PALETTE.cliffBase, PALETTE.cliffShadow, { rimStrength: 0.12 });
+    const islandGeometry = new THREE.CylinderGeometry(34.8, 36.5, 1.8, 64, 1, false);
+    const island = new THREE.Mesh(islandGeometry, [cliffMaterial, mossMaterial, cliffMaterial]);
+    island.position.y = -0.9;
     scene.add(island);
     const islandOutline = new THREE.Mesh(islandGeometry, outlineMaterial);
-    islandOutline.position.y = -0.6;
+    islandOutline.position.y = -0.9;
     scene.add(islandOutline);
 
-    // 可活动擂台地面：浅玉色圆台 + 环形石边
-    const arenaMaterial = createToonMaterial(PALETTE.arenaBase, PALETTE.arenaShadow, { rimStrength: 0.06 });
-    const arenaFloor = new THREE.Mesh(new THREE.CircleGeometry(ARENA_RADIUS, 64), arenaMaterial);
+    const underRockGeometry = new THREE.CylinderGeometry(36.1, 9, 11, 32);
+    const underRock = new THREE.Mesh(underRockGeometry, cliffMaterial);
+    underRock.position.y = -7.4;
+    scene.add(underRock);
+    const underRockOutline = new THREE.Mesh(underRockGeometry, outlineMaterial);
+    underRockOutline.position.y = -7.4;
+    scene.add(underRockOutline);
+
+    // ---------- 古剑台地面（半径 31.5，程序化石板 / 阵环 / 巨剑印）----------
+    const arenaFloorMaterial = new THREE.ShaderMaterial({
+        vertexShader: WORLD_VERTEX,
+        fragmentShader: ARENA_FLOOR_FRAGMENT,
+        uniforms: {
+            uRadius: { value: ARENA_RADIUS },
+            uTime: { value: 0 },
+            uStoneA: { value: new THREE.Color(PALETTE.arenaStoneA) },
+            uStoneB: { value: new THREE.Color(PALETTE.arenaStoneB) },
+            uLine: { value: new THREE.Color(PALETTE.arenaLine) },
+            uRune: { value: new THREE.Color(PALETTE.arenaRune) },
+            uRuneAlt: { value: new THREE.Color(PALETTE.arenaRuneAlt) },
+        },
+    });
+    const arenaFloor = new THREE.Mesh(new THREE.CircleGeometry(ARENA_RADIUS, 96), arenaFloorMaterial);
     arenaFloor.rotation.x = -Math.PI / 2;
     arenaFloor.position.y = 0.012;
     scene.add(arenaFloor);
 
-    const arenaRimMaterial = createToonMaterial(PALETTE.arenaRimBase, PALETTE.arenaRimShadow, { rimStrength: 0.08 });
+    // 台沿金边：强调可玩边界
+    const arenaRimMaterial = createToonMaterial(0xfff1d6, PALETTE.bronzeBase, { rimStrength: 0.1 });
     const arenaRim = new THREE.Mesh(
-        new THREE.RingGeometry(ARENA_RADIUS - 0.16, ARENA_RADIUS + 0.26, 72),
+        new THREE.RingGeometry(ARENA_RADIUS - 0.12, ARENA_RADIUS + 0.55, 96),
         arenaRimMaterial
     );
     arenaRim.rotation.x = -Math.PI / 2;
     arenaRim.position.y = 0.02;
     scene.add(arenaRim);
 
-    // 草地色斑
-    const patchLightMaterial = createToonMaterial(PALETTE.grassLight, PALETTE.grassBase, { rimStrength: 0.04 });
-    const patchDarkMaterial = createToonMaterial(PALETTE.grassDark, PALETTE.grassShadow, { rimStrength: 0.04 });
+    // 台外苔石色斑
+    const mossLightMaterial = createToonMaterial(0x74b391, PALETTE.mossBase, { rimStrength: 0.04 });
+    const mossDarkMaterial = createToonMaterial(0x4c7f66, PALETTE.mossShadow, { rimStrength: 0.04 });
     const patchGeometry = new THREE.CircleGeometry(1, 24);
     const patches: Array<{ x: number; z: number; r: number; light: boolean }> = [
-        { x: -9.5, z: -8.2, r: 2.0, light: true },
-        { x: 9.8, z: -5.5, r: 1.5, light: false },
-        { x: -8.4, z: 8.6, r: 1.6, light: false },
-        { x: 8.8, z: 8.2, r: 1.8, light: true },
+        { x: -27.5, z: -19.6, r: 2.6, light: true },
+        { x: 28.5, z: -18.5, r: 2.2, light: false },
+        { x: -26.0, z: 20.5, r: 2.4, light: false },
+        { x: 26.5, z: 21.0, r: 2.8, light: true },
+        { x: 1.0, z: 32.4, r: 2.0, light: false },
     ];
     for (const patch of patches) {
-        const mesh = new THREE.Mesh(patchGeometry, patch.light ? patchLightMaterial : patchDarkMaterial);
+        const mesh = new THREE.Mesh(patchGeometry, patch.light ? mossLightMaterial : mossDarkMaterial);
         mesh.rotation.x = -Math.PI / 2;
-        mesh.scale.set(patch.r, patch.r * 0.75, 1);
+        mesh.scale.set(patch.r, patch.r * 0.7, 1);
         mesh.position.set(patch.x, 0.014, patch.z);
         scene.add(mesh);
     }
 
-    // ---------- 静态装饰：树 / 石 / 草丛 / 花 ----------
-    const trunkMaterial = createToonMaterial(PALETTE.trunkBase, PALETTE.trunkShadow, { rimStrength: 0.12 });
-    const leafMaterial = createToonMaterial(PALETTE.leafBase, PALETTE.leafShadow, { rimStrength: 0.2 });
-    const leafLightMaterial = createToonMaterial(PALETTE.leafLight, PALETTE.leafBase, { rimStrength: 0.22 });
-    const rockMaterial = createToonMaterial(PALETTE.rockBase, PALETTE.rockShadow, { rimStrength: 0.15 });
+    // ---------- 断剑 / 剑碑 / 残柱 / 浮空碎石 / 灵晶 ----------
     const blobShadowMaterial = new THREE.MeshBasicMaterial({
         color: PALETTE.blobShadow,
         transparent: true,
@@ -382,114 +463,186 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
         depthWrite: false,
     });
 
-    const trunkGeometry = new THREE.CylinderGeometry(0.2, 0.3, 1.15, 8);
-    const leafGeometry = new THREE.SphereGeometry(0.85, 12, 10);
-    const leafSmallGeometry = new THREE.SphereGeometry(0.58, 10, 8);
-    const treePositions: [number, number][] = [
-        [-11.2, -3.6],
-        [11.2, -3.4],
-        [-7.6, 8.6],
-        [8.0, 8.6],
-        [-2.8, 11.8],
-        [5.0, 11.2],
-    ];
-    for (const [x, z] of treePositions) {
-        const tree = new THREE.Group();
-        tree.position.set(x, 0, z);
-        tree.rotation.y = Math.atan2(-x, -z);
+    // 巨剑残骸材质与几何（共享）
+    const steelMaterial = createToonMaterial(PALETTE.steelBase, PALETTE.steelShadow, {
+        specular: 0.45,
+        rimStrength: 0.26,
+    });
+    const bronzeBladeMaterial = createToonMaterial(PALETTE.bronzeBase, PALETTE.bronzeShadow, {
+        specular: 0.4,
+        rimStrength: 0.24,
+    });
+    const jadeBladeMaterial = createToonMaterial(PALETTE.bladeJadeBase, PALETTE.bladeJadeShadow, {
+        specular: 0.35,
+        rimStrength: 0.28,
+    });
+    const goldTrimMaterial = createToonMaterial(PALETTE.chestGoldBase, PALETTE.chestGoldShadow, {
+        specular: 0.5,
+        rimStrength: 0.22,
+    });
+    const swordBladeGeometry = new THREE.BoxGeometry(0.52, 3.4, 0.16);
+    const swordFullerGeometry = new THREE.BoxGeometry(0.12, 2.5, 0.18);
+    const swordGuardGeometry = new THREE.BoxGeometry(1.35, 0.24, 0.3);
+    const swordHiltGeometry = new THREE.CylinderGeometry(0.11, 0.13, 0.85, 6);
+    const swordPommelGeometry = new THREE.SphereGeometry(0.2, 8, 6);
+    const swordMaterials = [steelMaterial, bronzeBladeMaterial, jadeBladeMaterial];
+    /** 剑身血槽 / 剑柄共用的深色金属材质。 */
+    const steleDarkMaterial = createToonMaterial(PALETTE.steleBase, PALETTE.steleShadow, { rimStrength: 0.15 });
+    const swordAngles = [12, 58, 104, 150, 196, 242, 288, 334];
+    for (let i = 0; i < swordAngles.length; i += 1) {
+        const angle = (swordAngles[i] * Math.PI) / 180;
+        const radius = 34.0 + (i % 2) * 0.5;
+        const material = swordMaterials[i % swordMaterials.length];
+        const group = new THREE.Group();
+        group.position.set(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+        group.rotation.y = -angle + (i % 3) * 0.3;
+        group.rotation.z = (i % 2 === 0 ? 1 : -1) * (0.12 + (i % 3) * 0.05);
+        const scale = 0.78 + (i % 4) * 0.11;
+        group.scale.setScalar(scale);
 
-        const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
-        trunk.position.y = 0.58;
-        addOutline(trunk);
-        tree.add(trunk);
+        const blade = new THREE.Mesh(swordBladeGeometry, material);
+        blade.position.y = 1.85;
+        addOutline(blade);
+        group.add(blade);
 
-        const topLeaf = new THREE.Mesh(leafGeometry, leafMaterial);
-        topLeaf.position.y = 1.8;
-        addOutline(topLeaf);
-        tree.add(topLeaf);
+        const fuller = new THREE.Mesh(swordFullerGeometry, steleDarkMaterial);
+        fuller.position.y = 2.1;
+        group.add(fuller);
 
-        const leftLeaf = new THREE.Mesh(leafSmallGeometry, leafMaterial);
-        leftLeaf.position.set(-0.5, 1.5, 0.08);
-        addOutline(leftLeaf);
-        tree.add(leftLeaf);
+        const guard = new THREE.Mesh(swordGuardGeometry, goldTrimMaterial);
+        guard.position.y = 3.62;
+        addOutline(guard);
+        group.add(guard);
 
-        const rightLeaf = new THREE.Mesh(leafSmallGeometry, leafLightMaterial);
-        rightLeaf.position.set(0.48, 1.55, -0.08);
-        addOutline(rightLeaf);
-        tree.add(rightLeaf);
+        const hilt = new THREE.Mesh(swordHiltGeometry, steleDarkMaterial);
+        hilt.position.y = 4.16;
+        addOutline(hilt);
+        group.add(hilt);
 
-        const crown = new THREE.Mesh(leafSmallGeometry, leafLightMaterial);
-        crown.position.set(0, 2.28, 0);
-        crown.scale.setScalar(0.8);
-        addOutline(crown);
-        tree.add(crown);
+        const pommel = new THREE.Mesh(swordPommelGeometry, goldTrimMaterial);
+        pommel.position.y = 4.62;
+        addOutline(pommel);
+        group.add(pommel);
 
-        const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.95, 16), blobShadowMaterial);
+        const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.3, 16), blobShadowMaterial);
         shadow.rotation.x = -Math.PI / 2;
         shadow.position.y = 0.02;
-        tree.add(shadow);
-        scene.add(tree);
+        group.add(shadow);
+        scene.add(group);
     }
 
-    const rockGeometry = new THREE.DodecahedronGeometry(0.5, 0);
-    const rockPositions: [number, number, number][] = [
-        [-10.8, 3.2, 0.5],
-        [10.6, 2.8, 0.42],
-        [-4.8, 11.2, 0.46],
-        [2.4, -11.6, 0.4],
-        [-1.0, 11.8, 0.38],
-    ];
-    for (const [x, z, scale] of rockPositions) {
-        const rock = new THREE.Mesh(rockGeometry, rockMaterial);
-        rock.position.set(x, scale * 0.42, z);
-        rock.scale.setScalar(scale * 1.6);
-        rock.rotation.set(x * 0.3, z * 0.5, 0.1);
-        addOutline(rock);
-        scene.add(rock);
+    // 剑碑：6 座石碑 + 正面发光符文条，朝向台心
+    const steleSlabGeometry = new THREE.BoxGeometry(1.3, 2.8, 0.36);
+    const steleCapGeometry = new THREE.BoxGeometry(1.55, 0.24, 0.5);
+    const runeStripGeometry = new THREE.BoxGeometry(0.24, 1.8, 0.06);
+    const steleMat = createToonMaterial(PALETTE.steleBase, PALETTE.steleShadow, { rimStrength: 0.14 });
+    const steleRuneMat = createToonMaterial(PALETTE.crystalCyanBase, PALETTE.crystalCyanShadow, {
+        rimStrength: 0.35,
+        specular: 0.3,
+    });
+    for (let i = 0; i < 6; i += 1) {
+        const angle = (i * 60 + 35) * (Math.PI / 180);
+        const radius = 34.6;
+        const x = Math.cos(angle) * radius;
+        const z = Math.sin(angle) * radius;
+        const group = new THREE.Group();
+        group.position.set(x, 0, z);
+        group.rotation.y = Math.atan2(-x, -z);
+        group.rotation.z = (i % 2 === 0 ? 1 : -1) * 0.03;
 
-        const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.55 * scale * 1.6, 14), blobShadowMaterial);
-        shadow.rotation.x = -Math.PI / 2;
-        shadow.position.set(x, 0.02, z);
-        scene.add(shadow);
+        const slab = new THREE.Mesh(steleSlabGeometry, steleMat);
+        slab.position.y = 1.45;
+        addOutline(slab);
+        group.add(slab);
+
+        const cap = new THREE.Mesh(steleCapGeometry, steleMat);
+        cap.position.y = 2.95;
+        addOutline(cap);
+        group.add(cap);
+
+        const rune = new THREE.Mesh(runeStripGeometry, i % 2 === 0 ? steleRuneMat : goldTrimMaterial);
+        rune.position.set(0, 1.5, 0.2);
+        group.add(rune);
+
+        scene.add(group);
     }
 
-    // 草丛（16 个，<32 不实例化）+ 花（6 朵）
-    const tuftGeometry = new THREE.ConeGeometry(0.1, 0.32, 5);
-    const tuftMaterial = createToonMaterial(PALETTE.leafLight, PALETTE.leafShadow, { rimStrength: 0.05 });
-    const tuftPositions: [number, number][] = [
-        [-8.6, -6.4], [-6.8, 6.2], [-1.8, 9.8], [2.0, 7.6], [6.4, 5.8], [8.2, -1.6],
-        [6.8, -8.2], [1.2, -8.8], [-3.8, -8.2], [-8.2, 4.8], [-7.6, -1.4], [9.6, 2.2],
-        [0.2, 10.8], [-4.2, 10.4], [9.2, 7.8], [-10.2, 0.8],
-    ];
-    for (const [x, z] of tuftPositions) {
-        const tuft = new THREE.Mesh(tuftGeometry, tuftMaterial);
-        tuft.position.set(x, 0.16, z);
-        tuft.rotation.y = x * 0.7 + z * 0.3;
-        scene.add(tuft);
+    // 残柱：5 根高低不一的断柱
+    const pillarGeometry = new THREE.CylinderGeometry(0.55, 0.7, 1, 8);
+    const pillarCapGeometry = new THREE.BoxGeometry(1.4, 0.28, 1.4);
+    const pillarMat = createToonMaterial(PALETTE.pillarBase, PALETTE.pillarShadow, { rimStrength: 0.14 });
+    const pillarHeights = [2.9, 1.9, 3.4, 1.5, 2.5];
+    for (let i = 0; i < 5; i += 1) {
+        const angle = (i * 72 + 55) * (Math.PI / 180);
+        const radius = 33.6;
+        const x = Math.cos(angle) * radius;
+        const z = Math.sin(angle) * radius;
+        const height = pillarHeights[i];
+        const group = new THREE.Group();
+        group.position.set(x, 0, z);
+        group.rotation.y = Math.atan2(-x, -z);
+        group.rotation.z = (i % 2 === 0 ? 1 : -1) * 0.06;
+
+        const column = new THREE.Mesh(pillarGeometry, pillarMat);
+        column.scale.set(1, height, 1);
+        column.position.y = height / 2;
+        addOutline(column);
+        group.add(column);
+
+        if (i % 2 === 0) {
+            const cap = new THREE.Mesh(pillarCapGeometry, pillarMat);
+            cap.position.y = height + 0.08;
+            addOutline(cap);
+            group.add(cap);
+        }
+
+        scene.add(group);
     }
 
-    const stemGeometry = new THREE.CylinderGeometry(0.025, 0.03, 0.26, 5);
-    const stemMaterial = createToonMaterial(PALETTE.grassDark, PALETTE.grassShadow, { rimStrength: 0.05 });
-    const petalGeometry = new THREE.SphereGeometry(0.095, 8, 6);
-    const flowerMaterials = [
-        createToonMaterial(0xff8fb1, 0xd9648a, { rimStrength: 0.1 }),
-        createToonMaterial(0xfff3b0, 0xe0c36a, { rimStrength: 0.1 }),
-        createToonMaterial(0xb9a7ff, 0x8a78d6, { rimStrength: 0.1 }),
-    ];
-    const flowerPositions: [number, number, number][] = [
-        [-9.8, -2.2, 0], [-6.2, 8.4, 1], [0.8, 8.8, 2], [6.8, -6.6, 0],
-        [9.8, 4.6, 1], [-4.6, -10.2, 2],
-    ];
-    for (const [x, z, colorIndex] of flowerPositions) {
-        const stem = new THREE.Mesh(stemGeometry, stemMaterial);
-        stem.position.set(x, 0.13, z);
-        scene.add(stem);
-        const petal = new THREE.Mesh(petalGeometry, flowerMaterials[colorIndex]);
-        petal.position.set(x, 0.29, z);
-        scene.add(petal);
+    // 悬浮碎石：轻微上下漂浮
+    interface FloatingDebris {
+        mesh: THREE.Mesh;
+        baseY: number;
+        phase: number;
+    }
+    const floatingDebris: FloatingDebris[] = [];
+    const debrisGeometry = new THREE.IcosahedronGeometry(0.55, 0);
+    const debrisMaterial = createToonMaterial(PALETTE.cliffBase, PALETTE.cliffShadow, { rimStrength: 0.16 });
+    for (let i = 0; i < 10; i += 1) {
+        const angle = (i * 36 + 20) * (Math.PI / 180);
+        const radius = 32.6 + (i % 3) * 1.1;
+        const baseY = 1.8 + (i % 4) * 0.65;
+        const mesh = new THREE.Mesh(debrisGeometry, debrisMaterial);
+        mesh.position.set(Math.cos(angle) * radius, baseY, Math.sin(angle) * radius);
+        mesh.scale.setScalar(0.65 + (i % 3) * 0.3);
+        mesh.rotation.set(i * 0.7, i * 1.1, i * 0.3);
+        addOutline(mesh);
+        scene.add(mesh);
+        floatingDebris.push({ mesh, baseY, phase: i * 0.9 });
     }
 
-    // ---------- 宝箱池 ----------
+    // 灵晶：12 枚青色 / 紫色发光晶石点缀台沿
+    const crystalGeometry = new THREE.OctahedronGeometry(0.45, 0);
+    const crystalCyanMat = createToonMaterial(PALETTE.crystalCyanBase, PALETTE.crystalCyanShadow, {
+        specular: 0.4,
+        rimStrength: 0.4,
+    });
+    const crystalVioletMat = createToonMaterial(PALETTE.crystalVioletBase, PALETTE.crystalVioletShadow, {
+        specular: 0.35,
+        rimStrength: 0.38,
+    });
+    for (let i = 0; i < 12; i += 1) {
+        const angle = (i * 30 + 15) * (Math.PI / 180);
+        const radius = 33.1 + (i % 3) * 0.45;
+        const mesh = new THREE.Mesh(crystalGeometry, i % 2 === 0 ? crystalCyanMat : crystalVioletMat);
+        mesh.position.set(Math.cos(angle) * radius, 0.5, Math.sin(angle) * radius);
+        mesh.scale.setScalar(0.7 + (i % 2) * 0.32);
+        mesh.rotation.y = angle + i;
+        addOutline(mesh);
+        scene.add(mesh);
+    }
+
+    // ---------- 古剑匣（原宝箱）----------
     const chestPool: THREE.Group[] = [];
     const chestVisuals = new Map<number, THREE.Group>();
     const chestWoodMaterial = createToonMaterial(PALETTE.chestWoodBase, PALETTE.chestWoodShadow, { rimStrength: 0.16 });
@@ -603,9 +756,12 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
                 } else {
                     visual = createDropVisual(drop.kind, color);
                 }
-                // 重建材质主色（按掉落物定义的颜色）
                 visual.group.traverse((child) => {
-                    if (child instanceof THREE.Mesh && child.material instanceof THREE.ShaderMaterial && child.material.uniforms.uBase) {
+                    if (
+                        child instanceof THREE.Mesh &&
+                        child.material instanceof THREE.ShaderMaterial &&
+                        child.material.uniforms.uBase
+                    ) {
                         child.material.uniforms.uBase.value.set(color);
                         child.material.uniforms.uShadow.value.copy(darken(color, 0.6));
                     }
@@ -719,7 +875,6 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
             if (!visual) {
                 visual = playerPool.pop() ?? createPlayerVisual(player.baseColor, player.shadowColor);
                 if (!playerVisuals.has(player.id)) {
-                    // 池复用时要按新玩家配色刷新材质
                     visual.robeMaterial.uniforms.uBase.value.set(player.baseColor);
                     visual.robeMaterial.uniforms.uShadow.value.set(player.shadowColor);
                 }
@@ -730,7 +885,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
             if (!player.alive) continue;
             visual.group.position.set(player.x, 0, player.z);
             visual.group.rotation.y = player.heading;
-            // 剑刃随当前武器变色
+
             const weaponColor = new THREE.Color(player.weaponColor);
             visual.swordMaterial.uniforms.uBase.value.copy(weaponColor);
             visual.swordMaterial.uniforms.uShadow.value.copy(darken(weaponColor, 0.62));
@@ -868,7 +1023,14 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
 
     function render(vm: ViewModel, dt: number): void {
         applyCamera(camera, vm);
-        oceanMaterial.uniforms.uTime.value = vm.time;
+        skyMaterial.uniforms.uTime.value = vm.time;
+        cloudMaterial.uniforms.uTime.value = vm.time;
+        arenaFloorMaterial.uniforms.uTime.value = vm.time;
+
+        for (const debris of floatingDebris) {
+            debris.mesh.position.y = debris.baseY + Math.sin(vm.time * 1.2 + debris.phase) * 0.25;
+            debris.mesh.rotation.y = vm.time * 0.15 + debris.phase;
+        }
 
         syncPlayers(vm, dt);
         syncChests(vm);
@@ -904,7 +1066,7 @@ export function createScene(canvas: HTMLCanvasElement): SceneHandle {
 
     function dispose(): void {
         islandGeometry.dispose();
-        baseGeometry.dispose();
+        underRockGeometry.dispose();
         arenaFloor.geometry.dispose();
         arenaRim.geometry.dispose();
         fanGeometry.dispose();

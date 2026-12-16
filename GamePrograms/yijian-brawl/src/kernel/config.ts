@@ -17,8 +17,14 @@ export const MAX_FRAME_DT = 0.05;
 /** 每局时长（秒）。 */
 export const ROUND_SECONDS = 90;
 
-/** 圆形擂台半径（世界单位），所有玩家活动范围都在这个圈内。 */
-export const ARENA_RADIUS = 10.5;
+/** 圆形擂台半径（世界单位，原 10.5 放大 3 倍 → 31.5），所有玩家活动范围都在这个圈内。 */
+export const ARENA_RADIUS = 31.5;
+
+/** 宝箱沿半径 14.4 的圆分布（原 4.8 的 3 倍）。 */
+export const CHEST_RING_RADIUS = 14.4;
+
+/** AI 剑修初始站位半径（原 7.2 的 3 倍）。 */
+export const BOT_SPAWN_RADIUS = 21.6;
 
 /** 玩家碰撞半径（世界单位）。 */
 export const PLAYER_RADIUS = 0.55;
