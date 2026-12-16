@@ -3,7 +3,7 @@
  *
  * 定位：把内核快照加工成渲染层能直接用的视图数据（ViewModel）——
  *       插值、漂浮/自转这类纯表现动画、相机姿态、HUD 数值、火花位置，
- *       以及驱动自定义 Shader 的表现时钟与脉冲强度（time / pulse）。
+ *       以及驱动卡通 Shader 的表现时钟与拾取脉冲（time / pulse）。
  *
  * 禁令（TEMPLATE-SPEC §3）：不引 three、不碰 DOM、不使用真正意义上的随机源。
  *       火花方向用"事件坐标 + 序号"算出来，确定且无需 rng。
@@ -18,8 +18,8 @@ export const MAX_SPARKS = 64;
 /** 火花存活时间（秒）。渲染层用它把剩余寿命换算成缩放。 */
 export const SPARK_LIFE = 0.45;
 
-/** 一次拾取后脉冲衰减速度（每秒）。脉冲驱动 Shader 亮度与后处理色散。 */
-const PULSE_DECAY = 2.6;
+/** 一次拾取后脉冲衰减速度（每秒）。脉冲驱动星星弹跳与水面波纹强调。 */
+const PULSE_DECAY = 3.2;
 
 /** 一颗火花。由 pickup 事件生成，只影响表现。 */
 export interface Spark {
@@ -50,9 +50,9 @@ export interface ViewModel {
     camera: CameraPose;
     hud: HudData;
     sparks: Spark[];
-    /** 表现时钟（秒）：驱动自定义 Shader 的 uTime，与对局时间无关。 */
+    /** 表现时钟（秒）：驱动卡通水面与角色呼吸动画。 */
     time: number;
-    /** 拾取脉冲 0..1：拾取时置 1 并衰减，驱动 Shader 亮度与后处理色散。 */
+    /** 拾取脉冲 0..1：拾取时置 1 并衰减，驱动星星弹跳 / 水面浪花。 */
     pulse: number;
 }
 
@@ -121,7 +121,7 @@ export class Presenter {
         const pickup = {
             x: lerp(prev.pickup.x, cur.pickup.x, alpha),
             // 漂浮与自转是纯表现，不进内核（内核只有一个平面坐标）。
-            y: 0.95 + Math.sin(this.clock * 3) * 0.18,
+            y: 0.95 + Math.sin(this.clock * 3) * 0.16,
             z: lerp(prev.pickup.z, cur.pickup.z, alpha),
             spin: this.clock * 1.6,
         };
@@ -171,5 +171,5 @@ export class Presenter {
 /** 火花半径，供渲染层建几何体用（表现参数，写在这里而不是 render）。 */
 export const SPARK_SIZE = 0.12;
 
-/** 目标球在视图里的半径（世界单位）。 */
+/** 目标星在视图里的半径（世界单位）。 */
 export const PICKUP_VISUAL_RADIUS = PICKUP.radius;

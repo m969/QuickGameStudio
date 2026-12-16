@@ -1,7 +1,7 @@
 # 架构说明
 
-本工程是 **《棱镜裂隙》**——Shader 偏向的 3D 小游戏原型，由 `Tools/Cli/GameGen` 的 `game-3d` 模板生成，
-遵循 `TEMPLATE-SPEC.md` 的五层结构，并在渲染层使用全自定义 GLSL 材质与全屏后处理。
+本工程是 **《卡通沙盘》**——卡通 Shader 美术展示 3D 小游戏原型，由 `Tools/Cli/GameGen` 的 `game-3d` 模板生成，
+遵循 `TEMPLATE-SPEC.md` 的五层结构，并在渲染层用卡通渲染（Toon / Cel Shading）展示美术风格。
 
 ## 1. 数据流
 
@@ -17,15 +17,16 @@ intent ─▶│ applyIntent(world, intent)                                │
         │ Presenter.consume(events)   事件 → 火花 + 拾取脉冲          │
         │ Presenter.update(dt)        表现时钟、脉冲衰减、火花寿命     │
         │ Presenter.frame(cur, prev, alpha, {aspect}) → vm           │
-        │   插值 + 45° 相机 + HUD + time / pulse（驱动 Shader）       │
+        │   插值 + 45° 相机 + HUD + time / pulse（驱动卡通动画）      │
         └───────────────────────────┬───────────────────────────────┘
                                     │ vm
                                     ▼
         ┌──────────────── ③ render（three.js + GLSL + DOM）─────────┐
         │ scene.render(vm, dt)                                       │
-        │   ① 场景 → WebGLRenderTarget                               │
-        │      场地 Shader / 棱镜 Shader / 碎片 Shader / 火花 Instanced │
-        │   ② 全屏 quad → 后处理 Shader（色散 / 辉光 / 暗角 / 扫描线）  │
+        │   天空穹顶 Shader（三段渐变 + 太阳圆盘）                    │
+        │   卡通海水 Shader（深浅硬色块 + 同心波纹 + 浪花环）         │
+        │   赛璐璐材质（三阶明暗 + 硬边高光 + 边缘光）+ 反壳描边      │
+        │   岛屿 / 树 / 石 / 草丛 / 花 / 小狐狸 / 五角星 / 火花池     │
         │ scene.pickGround() 屏幕坐标 → 地面世界点                    │
         │ hud.update(vm)     顶栏、进度条、结算层                     │
         └───────────────────────────────────────────────────────────┘
@@ -63,7 +64,7 @@ cameraHeightFor(aspect) / cameraPose(target, height) / cameraDigest(pose)
 
 相机是**严格 45° 等距**：`position = target + (h/√2, h, h/√2)`，
 因此 `hypot(dx, dz) === position.y - target.y`。竖屏与横屏的差异只体现在 `cameraHeightFor(aspect)`。
-`time` 是表现时钟，`pulse` 是拾取脉冲（1 → 0 线性衰减），二者不进入内核。
+`time` 是表现时钟，`pulse` 是拾取脉冲（1 → 0 衰减），二者不进入内核。
 
 ### render（`src/render/`）
 
@@ -72,9 +73,9 @@ createScene(canvas) → { resize, render, pickGround, dispose }
 createHud(doc?)     → { update(vm) }
 ```
 
-只有这一层允许 `import three` 与写 GLSL / DOM。所有 Shader 内联在 `scene.ts`：
-场地（程序化极坐标花纹）、主角棱镜（顶点位移 + 菲涅尔虹彩）、目标碎片、火花实例化 Shader、
-以及渲染目标到屏幕的全屏后处理。火花池固定 64，运行期不新建 Mesh。
+只有这一层允许 `import three` 与写 GLSL / DOM。卡通 Shader 全部内联在 `scene.ts`：
+Toon 材质（三阶色带 + 硬边高光 + 边缘光）、反壳描边、天空穹顶、卡通海水；
+场景模型全部程序化拼装，火花池固定 64，运行期不新建 Mesh。不使用全屏后处理。
 
 ## 3. 运行模式
 
@@ -89,18 +90,22 @@ createHud(doc?)     → { update(vm) }
 
 | 取舍 | 原因 |
 | --- | --- |
-| 自定义 Shader 全部内联在 `render/scene.ts` | 单文件可读，便于对照数值与 GLSL；拆成 `.glsl` 需要额外的 Vite 配置 |
-| 后处理只用单 pass（色散 + 邻域采样辉光） | 不引 `EffectComposer` / `UnrealBloomPass`，保持零新增依赖；脉冲强调比物理 Bloom 更贴合街机手感 |
+| 不做全屏后处理 | 这是卡通美术风格展示，不是特效展示；色彩与明暗全靠材质分色、描边和场景配色 |
+| 卡通明暗按固定世界主光算，不接实时阴影贴图 | 三阶色带已足够确立赛璐璐风格；落地感用 blob 投影贴片 |
+| 反壳描边用视空间外扩 | 粗细不随模型缩放和距离剧烈变化，所有物体共用一档描边材质 |
+| 模型全部程序化几何拼装 | 零外部美术资产、可读可改；复杂模型后续可换 GLB |
 | 客户端不做预测（`?net=server` 时） | 15 Hz 快照 + alpha 插值已够顺滑；预测需要回滚，小游戏不值 |
 | 目标在玩家周围环带生成 | 竖屏视野窄，全场地随机会让目标跑到画面外，玩法退化成盲走 |
-| 朝向不插值 | 跨 ±π 环绕要额外处理，棱镜旋转的视觉收益很小 |
+| 朝向不插值 | 跨 ±π 环绕要额外处理，小狐狸转身的视觉收益很小 |
 | 火花池固定 64 | 事件量有上限（每次收集 8 个），64 足够且不用担心 GC |
 | 没有单测/无头模拟/压测脚本 | 仓库规则禁止测试代码与测试流程；内核仍是纯函数，需要时可脱离浏览器验证 |
 
-## 5. 改玩法从哪下手
+## 5. 改美术与玩法从哪下手
 
 1. 数值：`src/kernel/config.ts`（速度、半径、时长、环带）。
 2. 规则：`src/kernel/rules.ts` 的 `step()`；新状态加到 `world.ts` 的 `World` 并保证可序列化。
 3. 表现：`src/present/presenter.ts` 的 `frame()`；相机只在 `camera.ts` 改。
-4. Shader：`src/render/scene.ts` 顶部的 GLSL 常量与 `render()` 里的 uniform 写入；配色在 `palette.ts`。
-5. UI：`src/render/hud.ts` + `hud.css` + `index.html` 的元素。
+4. 配色：`src/render/palette.ts`（亮面 / 暗面 / 天空 / 海 / 描边 / 主光方向）。
+5. 卡通 Shader：`src/render/scene.ts` 顶部的 GLSL 与 `createToonMaterial` / `createOutlineMaterial`。
+6. 模型与场景：`src/render/scene.ts` 里的小狐狸、树、石、草丛、花、岛屿与五角星拼装。
+7. UI：`src/render/hud.ts` + `hud.css` + `index.html` 的元素。

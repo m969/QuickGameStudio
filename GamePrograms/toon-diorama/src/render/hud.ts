@@ -30,8 +30,8 @@ export function createHud(doc: Document = document): HudHandle {
     function update(vm: ViewModel): void {
         if (shownScore !== vm.hud.score) {
             shownScore = vm.hud.score;
-            score.textContent = `棱镜碎片 ${vm.hud.score}`;
-            overScore.textContent = `本局碎片 ${vm.hud.score}`;
+            score.textContent = `星星 ${vm.hud.score}`;
+            overScore.textContent = `本局星星 ${vm.hud.score}`;
         }
 
         if (shownSeconds !== vm.hud.seconds) {

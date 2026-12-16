@@ -72,10 +72,10 @@
       "start": "npm run dev",
       "status": "prototype"
     },
-    "prism-rift": {
-      "title": "棱镜裂隙",
-      "path": "prism-rift",
-      "purpose": "Shader 偏向 3D 原型：45° 固定俯视棱镜收集玩法，场地 / 棱镜 / 碎片自定义 GLSL 材质 + 全屏后处理（色散 / 辉光 / 暗角 / 脉冲），60 秒计分",
+    "toon-diorama": {
+      "title": "卡通沙盘",
+      "path": "toon-diorama",
+      "purpose": "卡通 Shader 美术展示 3D 原型：45° 固定俯视小岛收集五角星，赛璐璐三阶明暗 / 反壳描边 / 硬边高光 / 边缘光 / 卡通天空与分层海水，60 秒计分",
       "engine": "3d",
       "category": "视觉",
       "port": 4500,

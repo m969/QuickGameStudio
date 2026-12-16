@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 
 /**
- * 棱镜裂隙 的 Vite 配置。
+ * 卡通沙盘 的 Vite 配置。
  *
  * - 端口固定 4500 且 strictPort：被占用时直接报错，避免静默换端口后与 README 对不上。
  * - /api 代理到服务端 4501：开发期单独跑 npm run serve 时，

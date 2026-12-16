@@ -23,15 +23,18 @@ export interface CameraPose {
 /** 相机垂直视野（度）。改它就要重新看一遍竖屏取景。 */
 export const CAMERA_FOV = 50;
 
-/** 相机高度的上下限：下限保住"跟随感"，上限防止竖屏时退到看不见细节。 */
-const MIN_HEIGHT = 14;
-const MAX_HEIGHT = 21;
+/**
+ * 相机高度的上下限：本作是卡通沙盘展示，横屏取 22 高度让整座小岛与海面底座完整入镜；
+ * 竖屏兜底再抬高到 29。
+ */
+const MIN_HEIGHT = 22;
+const MAX_HEIGHT = 29;
 
 /**
  * 由画布宽高比算相机高度。
  *
  * 竖屏（aspect < 1）水平视野窄，同样的高度会裁掉两侧，所以要抬高相机；
- * 横屏维持 14 的近距离跟随。差异只允许出现在这个函数里。
+ * 横屏维持 22 的沙盘全景视角。差异只允许出现在这个函数里。
  */
 export function cameraHeightFor(aspect: number): number {
     const safe = Math.min(Math.max(aspect, 0.45), 2.2);

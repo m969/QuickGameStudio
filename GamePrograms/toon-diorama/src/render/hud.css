@@ -1,5 +1,5 @@
 /*
- * render · HUD 样式（棱镜裂隙 · 霓虹 Shader 风）
+ * render · HUD 样式（卡通沙盘 · 清新卡通风）
  *
  * 竖屏约定（TEMPLATE-SPEC §8.5）：
  *   - 根容器 100dvh，不用 100vh（移动端地址栏会顶掉底部）
@@ -8,16 +8,16 @@
  *   - touch-action: none 只给画布，不掐死整页滚动
  */
 :root {
-    color-scheme: dark;
+    color-scheme: light;
 }
 
 html,
 body {
     margin: 0;
     height: 100%;
-    background: #05060f;
-    color: #e8f6ff;
-    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #9fd8ff;
+    color: #21324a;
+    font-family: "Trebuchet MS", "Microsoft YaHei", system-ui, sans-serif;
     overflow: hidden;
 }
 
@@ -50,22 +50,30 @@ body {
     z-index: 1;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     padding: 14px 18px;
     pointer-events: none;
     font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-shadow: 0 0 12px rgba(110, 231, 255, 0.75);
+    font-weight: 800;
 }
 
 #hud-score {
-    color: #9bf6ff;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #fff6d8;
+    border: 3px solid #21324a;
+    box-shadow: 0 3px 0 #21324a;
+    color: #d97a12;
 }
 
 #hud-timer {
     margin-left: auto;
-    color: #ffe066;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #dff6ff;
+    border: 3px solid #21324a;
+    box-shadow: 0 3px 0 #21324a;
+    color: #235a8a;
 }
 
 #hud-bar {
@@ -74,16 +82,15 @@ body {
     right: 0;
     top: 0;
     z-index: 1;
-    height: 3px;
-    background: rgba(110, 231, 255, 0.12);
+    height: 6px;
+    background: rgba(33, 50, 74, 0.18);
 }
 
 #hud-bar-fill {
     display: block;
     height: 100%;
     width: 100%;
-    background: linear-gradient(90deg, #6ee7ff, #a78bfa);
-    box-shadow: 0 0 12px rgba(110, 231, 255, 0.8);
+    background: #ffb703;
     transition: width 0.12s linear;
 }
 
@@ -95,7 +102,8 @@ body {
     padding: 10px 18px 14px;
     font-size: 13px;
     line-height: 1.5;
-    color: rgba(155, 246, 255, 0.5);
+    color: rgba(33, 50, 74, 0.72);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
     pointer-events: none;
 }
 
@@ -108,16 +116,21 @@ body {
     align-items: center;
     justify-content: center;
     gap: 12px;
-    background: rgba(5, 6, 15, 0.78);
-    color: rgba(155, 246, 255, 0.7);
+    background: rgba(159, 216, 255, 0.78);
+    color: #21324a;
     font-size: 15px;
+    font-weight: 700;
 }
 
 #over strong {
-    font-size: 32px;
-    font-weight: 800;
-    color: #9bf6ff;
-    text-shadow: 0 0 18px rgba(110, 231, 255, 0.8);
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: #fff6d8;
+    border: 4px solid #21324a;
+    box-shadow: 0 5px 0 #21324a;
+    font-size: 30px;
+    font-weight: 900;
+    color: #d97a12;
 }
 
 #over[hidden] {

@@ -25,7 +25,7 @@ const app = createAppServer({ root, serveStatic });
 const { url } = await app.listen(port, host);
 
 console.log("");
-console.log("  棱镜裂隙  server (authoritative kernel)");
+console.log("  卡通沙盘  server (authoritative kernel)");
 console.log(`  ${url}`);
 console.log(`  ${url}/api/stream   SSE 快照   ${url}/api/input   POST 意图`);
 console.log(`  static client: ${serveStatic ? "由本进程托管 dist/" : "关闭（SERVE_CLIENT=0）"}`);
