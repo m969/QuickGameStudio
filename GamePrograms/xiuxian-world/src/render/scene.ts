@@ -19,7 +19,19 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { Content, Vec2 } from "../kernel/index.ts";
 import type { ViewEffect, ViewModel } from "../present/presenter.ts";
-import { MAX_PIXEL_RATIO, PALETTE, SHADOW } from "./palette.ts";
+import {
+    MODEL_NAMES,
+    MODEL_SCALE,
+    disposeModel,
+    instantiateModel,
+    isModelName,
+    loadModel,
+    type LoadedModel,
+    type ModelInstance,
+    type ModelName,
+} from "./models.ts";
+import { createCampTextures, createGroundTextures, type GroundTextures } from "./groundTexture.ts";
+import { GROUND, MAX_PIXEL_RATIO, PALETTE, SHADOW } from "./palette.ts";
 
 /** 场景句柄：client 只依赖这五个成员。 */
 export interface SceneHandle {
@@ -36,6 +48,38 @@ export interface SceneHandle {
 interface HumanoidVisual {
     group: THREE.Group;
     bodyMaterial: THREE.MeshStandardMaterial;
+}
+
+/**
+ * 动态实体（玩家 / 妖物）持用的可视化：
+ * GLB 模型已就绪时走 model 分支；缺失或尚未载入时走 fallback 程序化人形。
+ * lastX / lastZ 记录上一帧位置，用来判断是否播放行走动画。
+ */
+type EntityVisual =
+    | { kind: "fallback"; humanoid: HumanoidVisual; lastX: number; lastZ: number; heading: number }
+    | { kind: "model"; model: ModelName; instance: ModelInstance; lastX: number; lastZ: number; heading: number };
+
+/** 静态 NPC 占位：GLB 载入后用模型替换程序化人形。 */
+interface StaticNpc {
+    model: ModelName | null;
+    group: THREE.Group;
+    upgraded: boolean;
+}
+
+/** 障碍物占位：GLB 载入后用 spirit-pine / spirit-rock 替换程序化树石。 */
+interface ObstacleSlot {
+    group: THREE.Group;
+    kind: "tree" | "rock";
+    radius: number;
+    x: number;
+    z: number;
+    upgraded: boolean;
+}
+
+/** 地形构建结果：障碍占位 + 地面/石台贴图（dispose 时统一释放）。 */
+interface TerrainBuild {
+    slots: ObstacleSlot[];
+    textures: readonly GroundTextures[];
 }
 
 /** 特效网格与独立材质（需要逐实例改颜色与透明度）。 */
@@ -75,7 +119,16 @@ export function createScene(canvas: HTMLCanvasElement, content: Content): SceneH
     const centerZ = (zone.bounds.minZ + zone.bounds.maxZ) / 2;
 
     addLights(scene);
-    addTerrain(scene, content, width, depth, centerX, centerZ);
+    const terrain = addTerrain(
+        scene,
+        content,
+        width,
+        depth,
+        centerX,
+        centerZ,
+        renderer.capabilities.getMaxAnisotropy()
+    );
+    const obstacleSlots = terrain.slots;
 
     const shared: SharedGeometries = {
         body: new RoundedBoxGeometry(0.55, 0.95, 0.4, 2, 0.09),
@@ -144,8 +197,102 @@ export function createScene(canvas: HTMLCanvasElement, content: Content): SceneH
     // ---------- 玩家 / 妖物 / 掉落物池 ----------
     const playerPool: HumanoidVisual[] = [];
     const monsterPool: HumanoidVisual[] = [];
-    const playerVisuals = new Map<string, HumanoidVisual>();
-    const monsterVisuals = new Map<number, HumanoidVisual>();
+    const playerVisuals = new Map<string, EntityVisual>();
+    const monsterVisuals = new Map<number, EntityVisual>();
+
+    // ---------- GLB 模型模板与实例池 ----------
+    const loadedModels = new Map<ModelName, LoadedModel>();
+    const modelPools = new Map<ModelName, ModelInstance[]>();
+    let disposed = false;
+
+    /** 取一个 GLB 实例（已用从池里恢复，否则从模板克隆）；模型未载入返回 null。 */
+    function acquireModelInstance(model: ModelName): ModelInstance | null {
+        const loaded = loadedModels.get(model);
+        if (!loaded) return null;
+        let pool = modelPools.get(model);
+        if (!pool) {
+            pool = [];
+            modelPools.set(model, pool);
+        }
+        const pooled = pool.pop();
+        if (pooled) {
+            pooled.setMoving(false);
+            pooled.root.visible = true;
+            pooled.root.scale.setScalar(MODEL_SCALE[model]);
+            scene.add(pooled.root);
+            return pooled;
+        }
+        const instance = instantiateModel(loaded);
+        instance.root.scale.setScalar(MODEL_SCALE[model]);
+        scene.add(instance.root);
+        return instance;
+    }
+
+    /** 回收 GLB 实例到池（隐藏并移出场景，不销毁共享资源）。 */
+    function releaseModelInstance(instance: ModelInstance): void {
+        instance.root.visible = false;
+        scene.remove(instance.root);
+        modelPools.get(instance.model)?.push(instance);
+    }
+
+    /** 取实体视觉：优先已载入的 GLB 模型，否则程序化人形回退。 */
+    function acquireEntityVisual(
+        fallbackPool: HumanoidVisual[],
+        preferred: ModelName | null,
+        initialColor: number,
+        x: number,
+        z: number
+    ): EntityVisual {
+        if (preferred) {
+            const instance = acquireModelInstance(preferred);
+            if (instance) {
+                instance.root.position.set(x, 0, z);
+                return { kind: "model", model: preferred, instance, lastX: x, lastZ: z, heading: 0 };
+            }
+        }
+        return { kind: "fallback", humanoid: acquireHumanoid(fallbackPool, initialColor), lastX: x, lastZ: z, heading: 0 };
+    }
+
+    /** 归还实体视觉到对应池。 */
+    function releaseEntityVisual(fallbackPool: HumanoidVisual[], visual: EntityVisual): void {
+        if (visual.kind === "fallback") releaseHumanoid(fallbackPool, visual.humanoid);
+        else releaseModelInstance(visual.instance);
+    }
+
+    /** 判断已有视觉是否需要换成刚载入的 GLB 模型。 */
+    function needsModelSwap(visual: EntityVisual, preferred: ModelName | null): boolean {
+        if (!preferred || !loadedModels.has(preferred)) return false;
+        return visual.kind !== "model" || visual.model !== preferred;
+    }
+
+    /** GLB 模型就绪后替换某个静态 NPC 的程序化占位。 */
+    function upgradeNpc(entry: StaticNpc): void {
+        if (entry.upgraded || !entry.model) return;
+        const loaded = loadedModels.get(entry.model);
+        if (!loaded) return;
+        entry.group.clear();
+        entry.group.scale.setScalar(1);
+        const instance = instantiateModel(loaded);
+        instance.root.scale.setScalar(MODEL_SCALE[entry.model]);
+        entry.group.add(instance.root);
+        entry.upgraded = true;
+    }
+
+    /** GLB 模型就绪后替换某个障碍物的程序化树/石。 */
+    function upgradeObstacle(slot: ObstacleSlot): void {
+        if (slot.upgraded) return;
+        const model: ModelName = slot.kind === "tree" ? "spirit-pine" : "spirit-rock";
+        const loaded = loadedModels.get(model);
+        if (!loaded) return;
+        slot.group.clear();
+        slot.upgraded = true;
+        const instance = instantiateModel(loaded);
+        const scale = slot.kind === "tree" ? slot.radius * 2.8 : slot.radius * 2.0;
+        instance.root.scale.setScalar(scale);
+        // 由坐标推出稳定朝向，让同款岩石/树丛朝向略有变化。
+        instance.root.rotation.y = (Math.abs(slot.x * 13.37 + slot.z * 7.91) % Math.PI) * 0.5;
+        slot.group.add(instance.root);
+    }
 
     const dropGeometry = new THREE.OctahedronGeometry(0.28, 0);
     const dropPool: { mesh: THREE.Mesh; material: THREE.MeshStandardMaterial }[] = [];
@@ -173,12 +320,14 @@ export function createScene(canvas: HTMLCanvasElement, content: Content): SceneH
         return { mesh, material };
     }
 
-    // ---------- 静态 NPC ----------
+    // ---------- 静态 NPC（先摆程序化人形，GLB 就绪后自动升级） ----------
+    const staticNpcs: StaticNpc[] = [];
     for (const npc of zone.npcs) {
         const visual = createHumanoid(new THREE.Color(npc.color).getHex());
         visual.group.position.set(npc.x, 0, npc.z);
         visual.group.scale.setScalar(1.05);
         scene.add(visual.group);
+        staticNpcs.push({ model: isModelName(npc.id) ? npc.id : null, group: visual.group, upgraded: false });
     }
 
     // ---------- 选中目标环 ----------
@@ -284,8 +433,8 @@ export function createScene(canvas: HTMLCanvasElement, content: Content): SceneH
         visualClock += dt;
         applyCamera(camera, vm);
         syncTargetRing(vm);
-        syncPlayers(vm);
-        syncMonsters(vm);
+        syncPlayers(vm, dt);
+        syncMonsters(vm, dt);
         syncDrops(vm);
         syncEffects(vm.effects);
         renderer.render(scene, camera);
@@ -307,50 +456,89 @@ export function createScene(canvas: HTMLCanvasElement, content: Content): SceneH
         targetRing.rotation.z = visualClock * 0.8;
     }
 
-    function syncPlayers(vm: ViewModel): void {
+    function syncPlayers(vm: ViewModel, dt: number): void {
         const seen = new Set<string>();
         const others = PALETTE.otherPlayers;
         for (const player of vm.players) {
             if (!player.alive) continue;
             seen.add(player.id);
+            const color = player.isSelf ? PALETTE.self : others[hashIndex(player.id, others.length)];
             let visual = playerVisuals.get(player.id);
+            if (visual && needsModelSwap(visual, "cultivator")) {
+                releaseEntityVisual(playerPool, visual);
+                playerVisuals.delete(player.id);
+                visual = undefined;
+            }
             if (!visual) {
-                visual = acquireHumanoid(playerPool, PALETTE.self);
+                visual = acquireEntityVisual(playerPool, "cultivator", color, player.x, player.z);
                 playerVisuals.set(player.id, visual);
             }
-            visual.group.visible = true;
-            visual.group.position.set(player.x, 0, player.z);
-            visual.group.rotation.y = player.heading;
-            const color = player.isSelf ? PALETTE.self : others[hashIndex(player.id, others.length)];
-            visual.bodyMaterial.color.setHex(color);
+            const moved = Math.hypot(player.x - visual.lastX, player.z - visual.lastZ) > 0.002;
+            visual.lastX = player.x;
+            visual.lastZ = player.z;
+            visual.heading = player.heading;
+            if (visual.kind === "model") {
+                const root = visual.instance.root;
+                root.visible = true;
+                root.position.set(player.x, 0, player.z);
+                root.rotation.y = player.heading;
+                visual.instance.setMoving(moved);
+                visual.instance.update(dt);
+            } else {
+                const group = visual.humanoid.group;
+                group.visible = true;
+                group.position.set(player.x, 0, player.z);
+                group.rotation.y = player.heading;
+                visual.humanoid.bodyMaterial.color.setHex(color);
+            }
         }
         for (const [id, visual] of playerVisuals) {
             if (seen.has(id)) continue;
-            releaseHumanoid(playerPool, visual);
+            releaseEntityVisual(playerPool, visual);
             playerVisuals.delete(id);
         }
     }
 
-    function syncMonsters(vm: ViewModel): void {
+    function syncMonsters(vm: ViewModel, dt: number): void {
         const seen = new Set<number>();
         for (const monster of vm.monsters) {
             if (!monster.alive) continue;
             seen.add(monster.id);
+            const preferred: ModelName | null = isModelName(monster.typeId) ? monster.typeId : null;
             let visual = monsterVisuals.get(monster.id);
+            if (visual && needsModelSwap(visual, preferred)) {
+                releaseEntityVisual(monsterPool, visual);
+                monsterVisuals.delete(monster.id);
+                visual = undefined;
+            }
             if (!visual) {
-                visual = acquireHumanoid(monsterPool, new THREE.Color(monster.color).getHex());
+                visual = acquireEntityVisual(monsterPool, preferred, new THREE.Color(monster.color).getHex(), monster.x, monster.z);
                 monsterVisuals.set(monster.id, visual);
             }
-            visual.group.visible = true;
-            visual.group.position.set(monster.x, 0, monster.z);
-            visual.group.rotation.y = 0;
-            const scale = 0.9 + (monster.radius - 0.55) * 1.1;
-            visual.group.scale.setScalar(Math.min(Math.max(scale, 0.75), 1.9));
-            visual.bodyMaterial.color.set(monster.color);
+            const moved = Math.hypot(monster.x - visual.lastX, monster.z - visual.lastZ) > 0.002;
+            if (moved) visual.heading = Math.atan2(monster.x - visual.lastX, monster.z - visual.lastZ);
+            visual.lastX = monster.x;
+            visual.lastZ = monster.z;
+            if (visual.kind === "model") {
+                const root = visual.instance.root;
+                root.visible = true;
+                root.position.set(monster.x, 0, monster.z);
+                root.rotation.y = visual.heading;
+                visual.instance.setMoving(moved);
+                visual.instance.update(dt);
+            } else {
+                const group = visual.humanoid.group;
+                group.visible = true;
+                group.position.set(monster.x, 0, monster.z);
+                group.rotation.y = 0;
+                const scale = 0.9 + (monster.radius - 0.55) * 1.1;
+                group.scale.setScalar(Math.min(Math.max(scale, 0.75), 1.9));
+                visual.humanoid.bodyMaterial.color.set(monster.color);
+            }
         }
         for (const [id, visual] of monsterVisuals) {
             if (seen.has(id)) continue;
-            releaseHumanoid(monsterPool, visual);
+            releaseEntityVisual(monsterPool, visual);
             monsterVisuals.delete(id);
         }
     }
@@ -430,7 +618,28 @@ export function createScene(canvas: HTMLCanvasElement, content: Content): SceneH
         return { x: screenX, y: screenY, visible };
     }
 
+    /** 并行载入全部 GLB：成功一个就升级静态占位；动态实体在下一次 sync 时切换。 */
+    async function bootstrapModels(): Promise<void> {
+        await Promise.all(
+            MODEL_NAMES.map(async (name) => {
+                const loaded = await loadModel(name);
+                if (!loaded) return;
+                if (disposed) {
+                    disposeModel(loaded);
+                    return;
+                }
+                loadedModels.set(name, loaded);
+                for (const entry of staticNpcs) {
+                    if (entry.model === name) upgradeNpc(entry);
+                }
+                for (const slot of obstacleSlots) upgradeObstacle(slot);
+            })
+        );
+    }
+    void bootstrapModels();
+
     function dispose(): void {
+        disposed = true;
         shared.body.dispose();
         shared.head.dispose();
         shared.hair.dispose();
@@ -440,6 +649,10 @@ export function createScene(canvas: HTMLCanvasElement, content: Content): SceneH
             for (const item of pool) item.mesh.geometry.dispose();
         }
         targetRing.geometry.dispose();
+        for (const texture of terrain.textures) texture.dispose();
+        for (const loaded of loadedModels.values()) disposeModel(loaded);
+        loadedModels.clear();
+        modelPools.clear();
         renderer.dispose();
     }
 
@@ -469,20 +682,30 @@ function addLights(scene: THREE.Scene): void {
     scene.add(sun);
 }
 
-/** 地形：地面、网格、营地石台、边界墙与静态障碍。只在初始化时创建一次。 */
+/** 地形：地面、网格、营地石台、边界墙与静态障碍（先摆程序化树石，返回占位供 GLB 升级）。 */
 function addTerrain(
     scene: THREE.Scene,
     content: Content,
     width: number,
     depth: number,
     centerX: number,
-    centerZ: number
-): void {
+    centerZ: number,
+    anisotropy: number
+): TerrainBuild {
     const zone = content.zone;
 
+    // 地面用程序化无缝贴图：明暗草地 + 苔藓/泥土斑块 + 草叶/碎石/裂纹，避免整片纯色。
+    const textures = createGroundTextures(width / GROUND.tileSize, depth / GROUND.tileSize, anisotropy);
     const ground = new THREE.Mesh(
         new THREE.PlaneGeometry(width, depth),
-        new THREE.MeshStandardMaterial({ color: PALETTE.ground, roughness: 0.98, metalness: 0 })
+        new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            map: textures.map,
+            bumpMap: textures.bumpMap,
+            bumpScale: GROUND.bumpScale,
+            roughness: 0.97,
+            metalness: 0,
+        })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.position.set(centerX, 0, centerZ);
@@ -492,11 +715,24 @@ function addTerrain(
     const gridSize = Math.max(width, depth);
     const grid = new THREE.GridHelper(gridSize, 16, PALETTE.gridMajor, PALETTE.gridMinor);
     grid.position.set(centerX, 0.02, centerZ);
+    const gridMaterial = grid.material as THREE.LineBasicMaterial;
+    gridMaterial.transparent = true;
+    gridMaterial.opacity = GROUND.gridOpacity;
+    gridMaterial.depthWrite = false;
     scene.add(grid);
 
+    // 营地石台用低对比石板贴图，避免大圆盘在草地上显得像纯色占位。
+    const campTextures = createCampTextures(anisotropy);
     const camp = new THREE.Mesh(
         new THREE.CircleGeometry(6, 36),
-        new THREE.MeshStandardMaterial({ color: PALETTE.camp, roughness: 0.95, metalness: 0 })
+        new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            map: campTextures.map,
+            bumpMap: campTextures.bumpMap,
+            bumpScale: 0.03,
+            roughness: 0.94,
+            metalness: 0,
+        })
     );
     camp.rotation.x = -Math.PI / 2;
     camp.position.set(zone.spawn.x, 0.03, zone.spawn.z);
@@ -529,6 +765,7 @@ function addTerrain(
     const rockGeometry = new THREE.DodecahedronGeometry(1, 0);
     const rockMaterial = new THREE.MeshStandardMaterial({ color: PALETTE.rock, roughness: 0.92, metalness: 0.05 });
 
+    const slots: ObstacleSlot[] = [];
     for (const obstacle of zone.obstacles) {
         const group = new THREE.Group();
         group.position.set(obstacle.x, 0, obstacle.z);
@@ -563,7 +800,16 @@ function addTerrain(
         }
 
         scene.add(group);
+        slots.push({
+            group,
+            kind: obstacle.kind,
+            radius: obstacle.r,
+            x: obstacle.x,
+            z: obstacle.z,
+            upgraded: false,
+        });
     }
+    return { slots, textures: [textures, campTextures] };
 }
 
 /** 把 present 算好的相机姿态搬到 three 的相机上（这里不重算角度）。 */

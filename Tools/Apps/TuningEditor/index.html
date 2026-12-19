@@ -3,20 +3,76 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d15" />
     <title>TuningEditor 数值工作台</title>
+      <script>
+      /*
+       * 主题初始化与切换：在样式解析前把 data-theme 写到根元素，避免首屏闪烁。
+       * 选择存 localStorage（键 qgs.theme），没存过时跟随系统 prefers-color-scheme。
+       * 任意带 data-theme-toggle 属性的元素点击即可切换，图标由 CSS 根据根属性显示。
+       */
+      (function () {
+        var KEY = "qgs.theme";
+        var root = document.documentElement;
+        var saved = null;
+        try {
+          saved = localStorage.getItem(KEY);
+        } catch (error) {
+          saved = null;
+        }
+        var initial =
+          saved === "light" || saved === "dark"
+            ? saved
+            : window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        root.dataset.theme = initial;
+        root.style.colorScheme = initial;
+        document.addEventListener("click", function (event) {
+          var target = event.target;
+          while (target && target !== document) {
+            if (target.hasAttribute && target.hasAttribute("data-theme-toggle")) {
+              var next = root.dataset.theme === "dark" ? "light" : "dark";
+              root.dataset.theme = next;
+              root.style.colorScheme = next;
+              try {
+                localStorage.setItem(KEY, next);
+              } catch (error) {
+                /* 无可用存储时仍允许本次切换 */
+              }
+              return;
+            }
+            target = target.parentNode;
+          }
+        });
+      })();
+    </script>
   </head>
 
   <body>
     <!-- 顶部读数：当前选中的字段 -->
     <header id="hud">
-      <div class="hud-main">
-        <span id="hud-name">（未选中）</span>
-        <strong id="hud-value">—</strong>
+      <div class="hud-brand">
+        <span class="brand-mark">⚙</span>
+        <div class="brand-copy">
+          <strong>TuningEditor</strong>
+          <span>数值工作台</span>
+        </div>
       </div>
-      <div class="hud-sub">
-        <span id="hud-range">点一行选中，按住左右或上下拖动调值</span>
-        <span id="hud-dirty">已同步</span>
+      <div class="hud-readout">
+        <div class="hud-main">
+          <span id="hud-name">（未选中）</span>
+          <strong id="hud-value">—</strong>
+        </div>
+        <div class="hud-sub">
+          <span id="hud-range">点一行选中，按住左右或上下拖动调值</span>
+          <span id="hud-dirty">已同步</span>
+        </div>
       </div>
+      <button class="theme-toggle" type="button" data-theme-toggle title="切换暗色 / 亮色主题" aria-label="切换暗色 / 亮色主题">
+        <span class="theme-icon sun-icon" aria-hidden="true">☀</span>
+        <span class="theme-icon moon-icon" aria-hidden="true">☾</span>
+      </button>
     </header>
 
     <!-- 中间：分组 + 字段行（由 render/hud.ts 生成） -->

@@ -1,0 +1,689 @@
+{
+  "name": "wolf-king",
+  "rig": "Biped",
+  "defaults": {
+    "color": "#3a3d42",
+    "smooth": 34
+  },
+  "parts": [
+    {
+      "name": "torso",
+      "color": "#3a3d42",
+      "cutFace": "Quad",
+      "nodes": [
+        [
+          0,
+          0.38,
+          0,
+          0.13,
+          1.15,
+          0.85
+        ],
+        [
+          0,
+          0.48,
+          0.005,
+          0.155,
+          1.25,
+          0.85
+        ],
+        [
+          0,
+          0.59,
+          0.01,
+          0.18,
+          1.35,
+          0.85
+        ],
+        [
+          0,
+          0.69,
+          0.005,
+          0.175,
+          1.4,
+          0.85
+        ],
+        [
+          0,
+          0.755,
+          0,
+          0.095
+        ]
+      ],
+      "bones": [
+        "Hips",
+        "Spine",
+        "Chest",
+        "Chest"
+      ]
+    },
+    {
+      "name": "mane_chest",
+      "color": "#9c252d",
+      "cutFace": "Quad",
+      "combine": "Uncombined",
+      "nodes": [
+        [
+          0,
+          0.755,
+          0.1,
+          0.115,
+          1.45,
+          0.55
+        ],
+        [
+          0,
+          0.66,
+          0.15,
+          0.155,
+          1.45,
+          0.55
+        ],
+        [
+          0,
+          0.55,
+          0.165,
+          0.13,
+          1.25,
+          0.5
+        ],
+        [
+          0,
+          0.45,
+          0.155,
+          0.075,
+          1.05,
+          0.45
+        ],
+        [
+          0,
+          0.36,
+          0.145,
+          0.02
+        ]
+      ],
+      "bones": [
+        "Chest",
+        "Chest",
+        "Spine",
+        "Spine"
+      ]
+    },
+    {
+      "name": "mane_cape",
+      "color": "#8a1f27",
+      "cutFace": "Quad",
+      "combine": "Uncombined",
+      "nodes": [
+        [
+          0,
+          0.76,
+          -0.055,
+          0.12,
+          1.5,
+          0.55
+        ],
+        [
+          0,
+          0.67,
+          -0.115,
+          0.17,
+          1.75,
+          0.6
+        ],
+        [
+          0,
+          0.55,
+          -0.135,
+          0.175,
+          1.6,
+          0.58
+        ],
+        [
+          0,
+          0.43,
+          -0.13,
+          0.135,
+          1.35,
+          0.52
+        ],
+        [
+          0,
+          0.33,
+          -0.14,
+          0.085,
+          1.1,
+          0.48
+        ],
+        [
+          0,
+          0.25,
+          -0.145,
+          0.028
+        ]
+      ],
+      "bones": [
+        "Chest",
+        "Chest",
+        "Chest",
+        "Spine",
+        "Spine"
+      ]
+    },
+    {
+      "name": "mane_shoulder",
+      "color": "#a3262e",
+      "cutFace": "Quad",
+      "combine": "Uncombined",
+      "mirror": true,
+      "nodes": [
+        [
+          0.11,
+          0.775,
+          0.005,
+          0.075
+        ],
+        [
+          0.215,
+          0.765,
+          0.01,
+          0.112
+        ],
+        [
+          0.32,
+          0.705,
+          0.015,
+          0.095
+        ]
+      ],
+      "bones": "LeftShoulder"
+    },
+    {
+      "name": "tuft_back_mid",
+      "color": "#b33034",
+      "cutFace": "Triangle",
+      "combine": "Uncombined",
+      "mirror": true,
+      "nodes": [
+        [
+          0.075,
+          0.66,
+          -0.14,
+          0.055
+        ],
+        [
+          0.175,
+          0.58,
+          -0.17,
+          0.05
+        ],
+        [
+          0.24,
+          0.46,
+          -0.18,
+          0.005
+        ]
+      ],
+      "bones": "Chest"
+    },
+    {
+      "name": "tail_fur",
+      "color": "#8a1f27",
+      "cutFace": "Quad",
+      "combine": "Uncombined",
+      "nodes": [
+        [
+          0,
+          0.39,
+          -0.16,
+          0.055
+        ],
+        [
+          0,
+          0.31,
+          -0.215,
+          0.072
+        ],
+        [
+          0,
+          0.21,
+          -0.245,
+          0.055
+        ]
+      ],
+      "bones": [
+        "TailBase",
+        "TailMid"
+      ]
+    },
+    {
+      "name": "loincloth",
+      "color": "#8a1f27",
+      "cutFace": "Triangle",
+      "combine": "Uncombined",
+      "nodes": [
+        [
+          0,
+          0.4,
+          0.105,
+          0.06,
+          1.1,
+          0.5
+        ],
+        [
+          0,
+          0.3,
+          0.13,
+          0.055,
+          1.1,
+          0.5
+        ],
+        [
+          0,
+          0.17,
+          0.135,
+          0.005
+        ]
+      ],
+      "bones": "Hips"
+    },
+    {
+      "name": "head",
+      "color": "#44474d",
+      "cutFace": "Quad",
+      "combine": "Uncombined",
+      "nodes": [
+        [
+          0,
+          0.79,
+          0.04,
+          0.085
+        ],
+        [
+          0,
+          0.85,
+          0.055,
+          0.105,
+          1.05,
+          0.95
+        ],
+        [
+          0,
+          0.9,
+          0.06,
+          0.1,
+          1.05,
+          0.95
+        ],
+        [
+          0,
+          0.94,
+          0.045,
+          0.075
+        ]
+      ],
+      "bones": "Head"
+    },
+    {
+      "name": "muzzle",
+      "color": "#3c3f44",
+      "cutFace": "Quad",
+      "combine": "Uncombined",
+      "nodes": [
+        [
+          0,
+          0.865,
+          0.125,
+          0.068
+        ],
+        [
+          0,
+          0.85,
+          0.185,
+          0.054
+        ],
+        [
+          0,
+          0.838,
+          0.245,
+          0.038
+        ]
+      ],
+      "bones": "Head"
+    },
+    {
+      "name": "jaw",
+      "color": "#34373c",
+      "cutFace": "Quad",
+      "combine": "Uncombined",
+      "nodes": [
+        [
+          0,
+          0.81,
+          0.125,
+          0.048
+        ],
+        [
+          0,
+          0.803,
+          0.185,
+          0.032
+        ],
+        [
+          0,
+          0.806,
+          0.225,
+          0.018
+        ]
+      ],
+      "bones": "Head"
+    },
+    {
+      "name": "fang",
+      "color": "#f0ead8",
+      "cutFace": "Triangle",
+      "combine": "Uncombined",
+      "mirror": true,
+      "nodes": [
+        [
+          0.028,
+          0.82,
+          0.238,
+          0.014
+        ],
+        [
+          0.031,
+          0.775,
+          0.243,
+          0.004
+        ]
+      ],
+      "bones": "Head"
+    },
+    {
+      "name": "eye",
+      "color": "#ff3b30",
+      "emissive": 1.8,
+      "cutFace": "Triangle",
+      "combine": "Uncombined",
+      "mirror": true,
+      "nodes": [
+        [
+          0.05,
+          0.905,
+          0.138,
+          0.02
+        ],
+        [
+          0.056,
+          0.91,
+          0.146,
+          0.013
+        ]
+      ],
+      "bones": "Head"
+    },
+    {
+      "name": "ear",
+      "color": "#32353a",
+      "cutFace": "Triangle",
+      "combine": "Uncombined",
+      "mirror": true,
+      "nodes": [
+        [
+          0.07,
+          0.95,
+          0.02,
+          0.042
+        ],
+        [
+          0.105,
+          1.02,
+          0.005,
+          0.03
+        ],
+        [
+          0.13,
+          1.075,
+          -0.01,
+          0.004
+        ]
+      ],
+      "bones": "Head"
+    },
+    {
+      "name": "horn",
+      "color": "#8f7350",
+      "cutFace": "Triangle",
+      "combine": "Uncombined",
+      "mirror": true,
+      "nodes": [
+        [
+          0.075,
+          0.965,
+          0.03,
+          0.04
+        ],
+        [
+          0.15,
+          1.07,
+          0.03,
+          0.03
+        ],
+        [
+          0.112,
+          1.21,
+          0.095,
+          0.003
+        ]
+      ],
+      "bones": "Head"
+    },
+    {
+      "name": "arm",
+      "color": "#3a3d42",
+      "cutFace": "Quad",
+      "combine": "Uncombined",
+      "mirror": true,
+      "nodes": [
+        [
+          0.16,
+          0.7,
+          0,
+          0.085
+        ],
+        [
+          0.25,
+          0.67,
+          0.005,
+          0.098
+        ],
+        [
+          0.315,
+          0.56,
+          0.015,
+          0.088
+        ],
+        [
+          0.34,
+          0.44,
+          0.03,
+          0.08
+        ],
+        [
+          0.35,
+          0.35,
+          0.045,
+          0.086
+        ],
+        [
+          0.352,
+          0.27,
+          0.055,
+          0.07
+        ]
+      ],
+      "bones": [
+        "LeftShoulder",
+        "LeftUpperArm",
+        "LeftUpperArm",
+        "LeftLowerArm",
+        "LeftHand"
+      ]
+    },
+    {
+      "name": "arm_fur",
+      "color": "#a3262e",
+      "cutFace": "Quad",
+      "combine": "Uncombined",
+      "mirror": true,
+      "nodes": [
+        [
+          0.31,
+          0.45,
+          0.03,
+          0.088,
+          1.1,
+          0.95
+        ],
+        [
+          0.335,
+          0.37,
+          0.045,
+          0.1,
+          1.1,
+          0.95
+        ],
+        [
+          0.342,
+          0.3,
+          0.055,
+          0.072,
+          1,
+          0.9
+        ]
+      ],
+      "bones": "LeftLowerArm"
+    },
+    {
+      "name": "hand",
+      "color": "#34373b",
+      "cutFace": "Quad",
+      "combine": "Uncombined",
+      "mirror": true,
+      "nodes": [
+        [
+          0.352,
+          0.235,
+          0.065,
+          0.062
+        ],
+        [
+          0.352,
+          0.185,
+          0.08,
+          0.052
+        ],
+        [
+          0.35,
+          0.155,
+          0.09,
+          0.038
+        ]
+      ],
+      "bones": "LeftHand"
+    },
+    {
+      "name": "claw_hand",
+      "color": "#d8c9a0",
+      "cutFace": "Triangle",
+      "combine": "Uncombined",
+      "mirror": true,
+      "nodes": [
+        [
+          0.35,
+          0.155,
+          0.11,
+          0.024
+        ],
+        [
+          0.35,
+          0.095,
+          0.155,
+          0.004
+        ]
+      ],
+      "bones": "LeftHand"
+    },
+    {
+      "name": "leg",
+      "color": "#3a3d42",
+      "cutFace": "Quad",
+      "combine": "Uncombined",
+      "mirror": true,
+      "nodes": [
+        [
+          0.105,
+          0.42,
+          0,
+          0.092
+        ],
+        [
+          0.12,
+          0.33,
+          0.01,
+          0.096
+        ],
+        [
+          0.125,
+          0.22,
+          0.005,
+          0.072
+        ],
+        [
+          0.125,
+          0.07,
+          0,
+          0.056
+        ]
+      ],
+      "bones": [
+        "LeftUpperLeg",
+        "LeftUpperLeg",
+        "LeftFoot"
+      ]
+    },
+    {
+      "name": "foot",
+      "color": "#34373b",
+      "cutFace": "Quad",
+      "combine": "Uncombined",
+      "mirror": true,
+      "nodes": [
+        [
+          0.125,
+          0.06,
+          0.02,
+          0.065
+        ],
+        [
+          0.125,
+          0.042,
+          0.085,
+          0.07
+        ],
+        [
+          0.125,
+          0.03,
+          0.145,
+          0.05
+        ]
+      ],
+      "bones": "LeftFoot"
+    }
+  ],
+  "animations": [
+    "BipedIdle",
+    "BipedWalk"
+  ]
+}

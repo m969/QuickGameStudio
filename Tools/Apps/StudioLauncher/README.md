@@ -22,7 +22,7 @@ npm run dev      # http://localhost:4338（或双击 start-dev.cmd）
 
 - **启动 / 停止**：走 `POST /api/launcher/start|stop`
 - **打开**：新标签打开该工程（`http://localhost:<port>`）
-- 游戏的 **在 PlayStudio 试玩**：跳到 `PlayStudio?project=<工程名>`（PlayStudio 没在跑会先把它拉起来）
+- 游戏的 **在 PlayStudio 试玩**：跳到 `http://localhost:4326/__playstudio/?project=<工程名>`（PlayStudio 没在跑会先把它拉起来）
 - 编辑器的 **在 EditorStudio 打开**：跳到 `EditorStudio?editor=<编辑器名>`（同上）
 
 ## 进程独立存活

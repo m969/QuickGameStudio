@@ -1,0 +1,11 @@
+{
+  "name": "dust3d-tool",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "QuickGameStudio 的 Dust3D 低模建模桌面版批量导出包装器与 Web MCP 说明入口",
+  "scripts": {
+    "typecheck": "node --check gen_dust3d_asset.mjs && node --check glb_check.mjs",
+    "build": "node --check gen_dust3d_asset.mjs && node --check glb_check.mjs"
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover：让 safe-area-inset-* 生效，刘海与手势条不挡 UI。 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2b4fd8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>超能弹战</title>
+  </head>
+
+  <body>
+    <!-- 3D 画布：铺满视口作为背景层，场景内容全在 src/render/scene.ts 里搭。 -->
+    <canvas id="game"></canvas>
+
+    <!-- 对局倒计时进度条：宽度由 render/hud.ts 按比例写入。 -->
+    <div id="hud-bar"><span id="hud-bar-fill"></span></div>
+
+    <!-- 顶部 HUD：数字全部来自 present 的 ViewModel，这里只显示。 -->
+    <div id="hud">
+      <div class="hud-group">
+        <span class="hud-chip hp">生命 <b id="hud-hp">100</b></span>
+        <span class="hud-chip">击败 <b id="hud-kills">0</b></span>
+        <span class="hud-chip hide-narrow">阵亡 <b id="hud-deaths">0</b></span>
+      </div>
+      <div class="hud-group center">
+        <span id="hud-timer" class="hud-timer">2:30</span>
+        <span id="hud-room" class="hud-room">本地演练</span>
+      </div>
+      <div class="hud-group right">
+        <span class="hud-chip hide-narrow">目标 <b id="hud-limit">10</b></span>
+        <span class="hud-chip">排名 <b id="hud-rank">#1/4</b></span>
+      </div>
+    </div>
+
+    <!-- 准星与命中反馈 -->
+    <div id="crosshair"><span class="ch-dot"></span><i class="ch ch-t"></i><i class="ch ch-r"></i><i class="ch ch-b"></i><i class="ch ch-l"></i></div>
+
+    <!-- 阵亡等待重生 -->
+    <div id="respawn" hidden>
+      <strong id="respawn-time">3</strong>
+      <span>秒后重生</span>
+    </div>
+
+    <!-- 击杀 / 加入提示（DOM 池由 hud.ts 维护） -->
+    <div id="feed"></div>
+
+    <!-- 积分榜 -->
+    <aside id="rank-panel">
+      <h3>积分榜</h3>
+      <ol id="rank-list"></ol>
+    </aside>
+
+    <!-- 头顶姓名牌（DOM 池，投影坐标由 render/scene.project 提供） -->
+    <div id="nameplate-layer"></div>
+
+    <!-- 触屏双摇杆：左摇杆移动、右侧滑屏转向、右下按钮开火 / 瞄准 / 冲刺 -->
+    <div id="touch-ui" class="touch-ui">
+      <div id="joystick"><div id="joystick-knob"></div></div>
+      <div id="touch-buttons">
+        <button id="btn-dash" class="touch-btn small" type="button">冲刺</button>
+        <button id="btn-ads" class="touch-btn small" type="button">瞄准</button>
+        <button id="btn-fire" class="touch-btn fire" type="button">开火</button>
+      </div>
+    </div>
+
+    <button id="sound-toggle" type="button" title="静音 (M)" aria-label="音效开关">🔊</button>
+
+    <p id="hint">WASD 移动 · 鼠标转向 · 左键开火 · 右键瞄准 · Shift 冲刺 · M 静音 · R 重开</p>
+
+    <!-- 开始 / 加入房间遮罩 -->
+    <div id="start">
+      <div class="start-card">
+        <p class="eyebrow">CARTOON TPS · 能量弹 PvP</p>
+        <h1>超能弹战</h1>
+        <p id="start-mode" class="start-mode">本地演练 · 3 名机器人</p>
+
+        <div id="join-fields" hidden>
+          <label class="field">房间码<input id="input-room" maxlength="12" autocomplete="off" spellcheck="false" placeholder="ARENA" /></label>
+          <label class="field">昵称<input id="input-name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="能量射手" /></label>
+          <p class="join-tip">把地址栏链接发给朋友，同房间即可开打（最多 8 人）</p>
+        </div>
+
+        <button id="start-btn" type="button">开始战斗</button>
+        <p id="start-tip" class="tip">WASD 移动 · 鼠标转向 · 左键开火 · 右键瞄准 · Shift 冲刺</p>
+      </div>
+    </div>
+
+    <!-- 结算层 -->
+    <div id="over" hidden>
+      <strong id="over-title">对局结束</strong>
+      <ol id="over-rank"></ol>
+      <button id="over-restart" type="button">再来一局</button>
+      <span class="over-tip">按 R 也可以重开</span>
+    </div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

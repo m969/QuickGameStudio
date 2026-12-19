@@ -1,0 +1,11 @@
+时间: 2026-12-19T07:10:21.000Z
+预设: 无（直接传参，地面贴图参考）
+引擎: moss
+模型: moss_image_sft_int8_convrot.safetensors
+尺寸: 1024x1024
+种子: 42
+采样: steps=25 cfg=2.5 sampler=er_sde scheduler=simple
+负向提示词:
+（未传，使用引擎默认）
+提示词:
+low poly fantasy game terrain texture, seamless tileable top-down view of dark mossy grass ground, deep forest green base, soft moss patches, damp dark earth spots, sparse short grass tufts, small flat grey pebbles, thin cracks, muted nighttime valley palette, matte stylized hand-painted texture, even diffuse lighting, no shadows, no objects, no text, no border, no grid

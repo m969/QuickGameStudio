@@ -5,11 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b1220" />
     <title>PlayStudio 试玩台</title>
+      <script>
+      /*
+       * 主题初始化与切换：在样式解析前把 data-theme 写到根元素，避免首屏闪烁。
+       * 选择存 localStorage（键 qgs.theme），没存过时跟随系统 prefers-color-scheme。
+       * 任意带 data-theme-toggle 属性的元素点击即可切换，图标由 CSS 根据根属性显示。
+       */
+      (function () {
+        var KEY = "qgs.theme";
+        var root = document.documentElement;
+        var saved = null;
+        try {
+          saved = localStorage.getItem(KEY);
+        } catch (error) {
+          saved = null;
+        }
+        var initial =
+          saved === "light" || saved === "dark"
+            ? saved
+            : window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+        root.dataset.theme = initial;
+        root.style.colorScheme = initial;
+        document.addEventListener("click", function (event) {
+          var target = event.target;
+          while (target && target !== document) {
+            if (target.hasAttribute && target.hasAttribute("data-theme-toggle")) {
+              var next = root.dataset.theme === "dark" ? "light" : "dark";
+              root.dataset.theme = next;
+              root.style.colorScheme = next;
+              try {
+                localStorage.setItem(KEY, next);
+              } catch (error) {
+                /* 无可用存储时仍允许本次切换 */
+              }
+              return;
+            }
+            target = target.parentNode;
+          }
+        });
+      })();
+    </script>
   </head>
 
   <body>
     <!-- 顶部工具栏：游戏地址 + 设备选择 + 刷新 -->
     <header id="bar">
+      <div class="brand">
+        <span class="brand-mark">▶</span>
+        <div class="brand-copy">
+          <strong>PlayStudio</strong>
+          <span>试玩台</span>
+        </div>
+      </div>
+
       <div class="group">
         <label for="project">工程</label>
         <select id="project" title="自动发现的 GamePrograms 工程">
@@ -24,6 +74,11 @@
         <button id="reload" type="button" title="重新加载 iframe">刷新</button>
       </div>
 
+      <div class="group">
+        <button id="record" type="button" title="录制游戏 canvas 画面为 WebM（同源代理抓取，停止后下载到浏览器默认下载目录）">● 录制</button>
+        <span id="record-state" class="record-state" hidden></span>
+      </div>
+
       <div class="group" id="devices"></div>
 
       <div class="group">
@@ -35,6 +90,11 @@
         </label>
         <label class="check"><input id="safe-area" type="checkbox" /> 安全区</label>
       </div>
+
+      <button class="theme-toggle" type="button" data-theme-toggle title="切换暗色 / 亮色主题" aria-label="切换暗色 / 亮色主题">
+        <span class="theme-icon sun-icon" aria-hidden="true">☀</span>
+        <span class="theme-icon moon-icon" aria-hidden="true">☾</span>
+      </button>
     </header>
 
     <!-- 舞台：设备框按预设逻辑分辨率渲染，整体等比缩放到窗口内 -->

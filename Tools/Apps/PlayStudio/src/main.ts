@@ -8,12 +8,14 @@
  * 但浏览器窗口拉成任意比例时仍会看到"舞台被缩小"的假象；
  * 这里用设备框把比例钉死，看到的构图就是真机上的构图。
  *
- * 输入：顶栏填游戏地址（默认 http://localhost:4350）、选设备或填自定义宽高
- * 输出：设备框内的 iframe + 底部信息条（分辨率 / 宽高比 / 缩放比）
- * 副作用：写 localStorage（记住地址、设备、自定义宽高、安全区开关）
+ * 输入：顶栏选工程 / 填游戏地址（默认 http://localhost:4350）、选设备或填自定义宽高
+ * 输出：设备框内的 iframe（同源代理加载的游戏）+ 底部信息条（分辨率 / 宽高比 / 缩放比）
+ *       + 录制：抓 iframe 内游戏 canvas 的 `captureStream()`，`MediaRecorder` 录成 WebM 并触发浏览器下载
+ * 副作用：写 localStorage（记住地址、设备、自定义宽高、安全区开关）；
+ *         向 `/__playstudio/api/active` POST 目标 origin，让服务端把根路径代理到游戏
  *
- * 限制：iframe 与游戏不同源（端口不同），因此读不到游戏内部状态（FPS、canvas 尺寸），
- *       信息条里的数字都来自本地设置，不是从游戏里探的。
+ * 同源代理：页面运行在 `/__playstudio/` 下，服务端把根路径及游戏资源转发到目标游戏端口，
+ * 所以 iframe 与页面同源，可直接拿 canvas 录屏；静态部署没有服务端代理时自动降级为跨源直连（此时不能录屏）。
  */
 import { DEVICES, findDevice, type Device } from "./devices.ts";
 import "./style.css";
@@ -70,6 +72,13 @@ const iframe = document.querySelector("#game") as HTMLIFrameElement;
 const safeTop = document.querySelector("#safe-top") as HTMLElement;
 const safeBottom = document.querySelector("#safe-bottom") as HTMLElement;
 const info = document.querySelector("#info") as HTMLElement;
+const recordButton = document.querySelector("#record") as HTMLButtonElement;
+const recordState = document.querySelector("#record-state") as HTMLElement;
+
+/** 同源代理是否可用：dev / preview 由 Vite 插件提供；纯静态部署会降级为跨源直连（不能录屏）。 */
+let proxyEnabled = false;
+/** 当前打开的游戏名（用于录制文件名）：匹配到工程清单就用工程名，否则用目标 host。 */
+let currentGameLabel = "game";
 
 let prefs = loadPrefs();
 /** 当前设备框的逻辑尺寸；自定义模式下不来自预设（id 记为 custom）。 */
@@ -88,9 +97,14 @@ interface ProjectEntry {
 
 let projects: ProjectEntry[] = [];
 
+/** PlayStudio 自身 API 的地址（页面在 `/__playstudio/` 下，API 同前缀）。 */
+function apiUrl(name: string): string {
+    return new URL(`api/${name}`, document.baseURI).toString();
+}
+
 async function loadProjects(): Promise<void> {
     try {
-        const response = await fetch("/api/projects");
+        const response = await fetch(apiUrl("projects"));
         if (!response.ok) throw new Error(String(response.status));
         const data = (await response.json()) as { projects?: ProjectEntry[] };
         projects = data.projects ?? [];
@@ -142,7 +156,7 @@ function selectProject(name: string): void {
     urlInput.value = project.url;
     prefs.url = project.url;
     savePrefs(prefs);
-    openGame();
+    void openGame();
 }
 
 // ---- 顶栏：设备按钮 ----
@@ -212,27 +226,196 @@ function applyLayout(): void {
     info.textContent = `${current.name} · ${width}×${height} 逻辑像素 · 宽高比 ${aspect} · 设备 DPR ${current.dpr} · 缩放 ${Math.round(scale * 100)}%`;
 }
 
-/** 打开（或重新加载）游戏地址。 */
-function openGame(): void {
-    const value = urlInput.value.trim();
-    if (!value) return;
-
-    prefs.url = value;
-    savePrefs(prefs);
-    iframe.src = value;
-}
-
-// ---- 事件绑定 ----
-openButton.addEventListener("click", openGame);
-reloadButton.addEventListener("click", () => {
+/** 让 iframe 重新加载当前游戏（同源代理时加载根路径 `/`，降级直连时加载目标地址）。 */
+function reloadFrame(): void {
+    stopRecording();
     // 重置 src 才能强制重新加载（只设相同值浏览器不会重载）。
     iframe.src = "about:blank";
     requestAnimationFrame(() => {
-        iframe.src = prefs.url;
+        iframe.src = proxyEnabled ? "/" : prefs.url;
     });
+}
+
+/**
+ * 打开（或重新加载）游戏地址。
+ * 先 POST `/__playstudio/api/active` 把目标 origin 告诉服务端同源代理，再让 iframe 加载 `/`；
+ * 若服务端没有代理（静态部署），降级为直接 iframe.src = 地址（跨源直连，不能录屏）。
+ */
+async function openGame(): Promise<void> {
+    const value = urlInput.value.trim();
+    if (!value) return;
+
+    let targetOrigin: string;
+    try {
+        const parsed = new URL(value);
+        if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+            throw new Error("仅支持 http / https 地址");
+        }
+        targetOrigin = parsed.origin;
+    } catch (error) {
+        setRecordState(`地址无效：${error instanceof Error ? error.message : String(error)}`);
+        return;
+    }
+
+    prefs.url = value;
+    savePrefs(prefs);
+    stopRecording();
+
+    const matched = projects.find((project) => project.url && new URL(project.url).origin === targetOrigin);
+    currentGameLabel = matched?.name ?? targetOrigin.replace(/^https?:\/\//, "").replace(/[^a-zA-Z0-9.-]+/g, "_");
+
+    try {
+        const response = await fetch(apiUrl("active"), {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ url: targetOrigin }),
+        });
+        const data = (await response.json()) as { ok?: boolean };
+        if (!response.ok || !data.ok) throw new Error(`HTTP ${response.status}`);
+        proxyEnabled = true;
+    } catch (error) {
+        proxyEnabled = false;
+        setRecordState(`同源代理不可用（静态部署不支持录屏）：${error instanceof Error ? error.message : String(error)}`);
+    }
+
+    reloadFrame();
+}
+
+/** 更新录制状态文案（hidden 由内容控制；recording 时用红色高亮）。 */
+function setRecordState(text: string, recording = false): void {
+    recordState.textContent = text;
+    recordState.dataset.recording = recording ? "true" : "false";
+    recordState.hidden = text === "";
+}
+
+/** 选一个浏览器支持的录制容器：优先 WebM（VP9 / VP8），Safari 回退 MP4。 */
+function pickRecorderMime(): { mimeType: string; ext: string } {
+    const candidates: Array<[string, string]> = [
+        ["video/webm;codecs=vp9", "webm"],
+        ["video/webm;codecs=vp8", "webm"],
+        ["video/webm", "webm"],
+        ["video/mp4", "mp4"],
+    ];
+    for (const [mimeType, ext] of candidates) {
+        if (MediaRecorder.isTypeSupported(mimeType)) return { mimeType, ext };
+    }
+    return { mimeType: "", ext: "webm" };
+}
+
+/** 生成下载文件名的时戳：YYYYMMDD-HHmmss。 */
+function fileTimestamp(): string {
+    const now = new Date();
+    const pad = (value: number): string => String(value).padStart(2, "0");
+    return `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+}
+
+// ---- 录制（同源 iframe 内 canvas.captureStream + MediaRecorder → 触发浏览器下载） ----
+let recorder: MediaRecorder | null = null;
+let recordTimer: number | undefined;
+
+/** 开始录制：找 iframe 里第一个 `<canvas>`，输出其当前分辨率，停止时自动下载。 */
+function startRecording(): void {
+    if (recorder) return;
+    if (!proxyEnabled) {
+        setRecordState("当前为跨源直连模式，无法录屏（需通过 PlayStudio 服务访问）");
+        return;
+    }
+    if (typeof MediaRecorder === "undefined") {
+        setRecordState("当前浏览器不支持 MediaRecorder，无法录屏");
+        return;
+    }
+
+    let doc: Document | null = null;
+    try {
+        doc = iframe.contentDocument;
+    } catch {
+        doc = null;
+    }
+    if (!doc) {
+        setRecordState("无法访问游戏页面（iframe 尚未加载或被浏览器拦截）");
+        return;
+    }
+    const canvas = doc.querySelector("canvas") as HTMLCanvasElement | null;
+    if (!canvas || typeof canvas.captureStream !== "function") {
+        setRecordState("未找到游戏 canvas（游戏可能还没加载完，或未用 canvas 渲染）");
+        return;
+    }
+
+    let stream: MediaStream;
+    try {
+        stream = canvas.captureStream(30);
+    } catch (error) {
+        setRecordState(`启动画面捕获失败：${error instanceof Error ? error.message : String(error)}`);
+        return;
+    }
+
+    const { mimeType, ext } = pickRecorderMime();
+    const options: MediaRecorderOptions = { videoBitsPerSecond: 8_000_000 };
+    if (mimeType) options.mimeType = mimeType;
+
+    let activeRecorder: MediaRecorder;
+    try {
+        activeRecorder = new MediaRecorder(stream, options);
+    } catch (error) {
+        stream.getTracks().forEach((track) => track.stop());
+        setRecordState(`启动录制失败：${error instanceof Error ? error.message : String(error)}`);
+        return;
+    }
+
+    const chunks: Blob[] = [];
+    const startedAt = Date.now();
+    recorder = activeRecorder;
+
+    activeRecorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) chunks.push(event.data);
+    };
+    activeRecorder.onstop = () => {
+        window.clearInterval(recordTimer);
+        recordTimer = undefined;
+        const blob = new Blob(chunks, { type: activeRecorder.mimeType || "video/webm" });
+        const fileName = `playstudio-${currentGameLabel}-${fileTimestamp()}.${ext}`;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        stream.getTracks().forEach((track) => track.stop());
+        recorder = null;
+        recordButton.textContent = "● 录制";
+        recordButton.classList.remove("recording");
+        setRecordState(`已下载 ${fileName}（${(blob.size / 1024 / 1024).toFixed(2)} MB）`);
+    };
+
+    activeRecorder.start(1000);
+    recordButton.textContent = "■ 停止录制";
+    recordButton.classList.add("recording");
+    setRecordState("录制中 0:00", true);
+    recordTimer = window.setInterval(() => {
+        const seconds = Math.floor((Date.now() - startedAt) / 1000);
+        const label = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+        recordButton.textContent = `■ 停止录制 ${label}`;
+        setRecordState(`录制中 ${label}（canvas ${canvas.width}×${canvas.height}）`, true);
+    }, 500);
+}
+
+/** 停止录制；已录片段会在 onstop 里触发下载。 */
+function stopRecording(): void {
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+}
+
+// ---- 事件绑定 ----
+openButton.addEventListener("click", () => {
+    void openGame();
 });
+reloadButton.addEventListener("click", reloadFrame);
 urlInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") openGame();
+    if (event.key === "Enter") void openGame();
+});
+recordButton.addEventListener("click", () => {
+    if (recorder) stopRecording();
+    else startRecording();
 });
 projectSelect.addEventListener("change", () => selectProject(projectSelect.value));
 customWidth.addEventListener("change", applyCustomSize);
@@ -254,8 +437,8 @@ safeAreaToggle.checked = prefs.safeArea;
 current = { ...findDevice(prefs.deviceId) };
 applyLayout();
 
-// 工程清单是异步的：先按记忆里的地址把 iframe 挂上，扫完再对齐下拉框。
-iframe.src = prefs.url;
+// 工程清单是异步的：先按记忆里的地址发起代理并加载 iframe，扫完再对齐下拉框。
+void openGame();
 void loadProjects().then(() => {
     // 外部链接定位：PlayStudio?project=<工程名>（启动器/文档跳转用，优先于记忆）
     const wanted = new URLSearchParams(location.search).get("project");
@@ -278,6 +461,6 @@ void loadProjects().then(() => {
         prefs.url = remembered.url;
         urlInput.value = remembered.url;
         savePrefs(prefs);
-        iframe.src = remembered.url;
+        void openGame();
     }
 });

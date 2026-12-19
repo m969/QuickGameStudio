@@ -1,0 +1,11 @@
+时间: 2026-12-19T11:01:25.079Z
+预设: front-view
+引擎: moss
+模型: moss_image_sft_int8_convrot.safetensors
+尺寸: 1024x1024
+种子: 42
+采样: steps=25 cfg=2.5 sampler=er_sde scheduler=simple
+负向提示词:
+nsfw, worst quality, low quality, bad anatomy, deformed, blurry, text, letters, watermark, signature, logo, jpeg artifact, multiple panels, collage, cropped, multiple characters, three views, turnaround sheet, side view, back view, cropped head, cropped feet, cut off, close-up, portrait only, dynamic perspective, text, letters, labels, watermark, signature, frame, border, grid lines, split panels, collage, background scenery
+提示词:
+single character full-body front view reference, character facing directly forward, centered in frame, whole body visible from head to toe with margin, neutral standing pose, arms relaxed at sides, plain solid light gray background, flat even lighting, clean silhouette, game character concept art, no perspective distortion, no text, no labels, no watermark, no grid, no border, one character only, not a turnaround, no side view, no back view, chibi cartoon xianxia sword cultivator boy, super-deformed proportions, huge head and small body, big bright amber eyes, short dark brown hair in a topknot with jade hairpin and teal ribbon, white cross-collar inner robe, jade-green and teal short outer robe, dark teal sash with small jade pendant, brown cloth boots, tiny gourd and short sword on his back, cheerful confident smile, thick clean cartoon outlines, cel-shaded stylized colors

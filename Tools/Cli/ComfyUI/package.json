@@ -1,0 +1,12 @@
+{
+  "name": "comfyui-tool",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "QuickGameStudio 的本地 ComfyUI 图像生成 CLI / MCP 入口",
+  "scripts": {
+    "mcp": "node comfyui_mcp.mjs",
+    "typecheck": "node --check gen_image.mjs && node --check gen_cutout.mjs && node --check gen_model.mjs && node --check comfy_client.mjs && node --check comfyui_mcp.mjs",
+    "build": "npm run typecheck"
+  }
+}

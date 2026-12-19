@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.local
+
+# 运行期玩家存档（每名玩家一个 JSON，服务端自动生成）
+server/data/

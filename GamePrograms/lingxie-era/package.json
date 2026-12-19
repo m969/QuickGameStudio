@@ -1,0 +1,23 @@
+{
+  "name": "lingxie-era",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "serve": "node src/server/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/three": "^0.187.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.0.16"
+  },
+  "description": "灵械纪元 · 异世界科技修炼题材的 3D 固定 45° 俯视小服级 MMO 原型"
+}

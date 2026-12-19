@@ -293,7 +293,7 @@ function renderGames(needle: string): void {
                 () =>
                     void openAfterEnsuring(
                         { kind: "editor", dir: "PlayStudio" },
-                        `http://localhost:4326/?project=${encodeURIComponent(game.name)}`
+                        `http://localhost:4326/__playstudio/?project=${encodeURIComponent(game.name)}`
                     ),
                 { title: "用设备框试玩（会先确保 PlayStudio 在跑）" }
             )

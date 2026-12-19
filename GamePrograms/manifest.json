@@ -85,9 +85,9 @@
     "pixel-meadow": {
       "title": "像素原野",
       "path": "pixel-meadow",
-      "purpose": "像素偏向 2D 原型：低分辨率虚拟画布（短边 180）+ 最近邻整数倍放大 + ASCII 像素精灵，俯视收集金币 60 秒计分",
+      "purpose": "像素偏向 2D 多人术法大乱斗原型：低分辨率虚拟画布（短边 180）+ 最近邻整数倍放大 + ASCII 像素精灵，4~6 人自由乱斗（本地 1 真人 + 3 机器人 / 在线共享世界），四选一灵根术法 + 通用灵矢 / 位移 / 奥义，拾取灵草回血充能，先到 8 击败或 2 分钟结算",
       "engine": "2d",
-      "category": "休闲",
+      "category": "动作",
       "port": 4510,
       "start": "npm run dev",
       "status": "prototype"
@@ -99,6 +99,46 @@
       "engine": "3d",
       "category": "动作",
       "port": 4520,
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "lingxie-era": {
+      "title": "灵械纪元",
+      "path": "lingxie-era",
+      "purpose": "横屏 3D 固定 45° 俯视 · 异世界科技修炼 MMO 原型：灵械模块改造功法（御剑/雷法/回春三槽变体）+ 灵械核心解锁模块 + 灵机采集与境界突破 + 灵脉潮汐公共事件 / 陨星傀首领，SSE+POST 联服与 AOI 裁剪、玩家存档、头顶血条与伤害飘字、GLB 实体模型（缺失自动回退程序化几何）",
+      "engine": "3d",
+      "category": "MMO",
+      "port": 4530,
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "hex-connect": {
+      "title": "Hex 连阵",
+      "path": "hex-connect",
+      "purpose": "经典 Hex 连接棋：7/9/11/13 棋盘、Swap 交换规则、三档 AI、在线房间对战（观战 / 断线重连 / 换色重开）与本地双人，Canvas2D 五层结构；支持 PinPlay 第三方接入（web_embed 票据兑换 / 会话 / HMAC 生命周期回调与 iframe 观战）",
+      "engine": "2d",
+      "category": "棋类",
+      "port": 4540,
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "toon-tps": {
+      "title": "超能弹战",
+      "path": "toon-tps",
+      "purpose": "卡通第三人称射击（TPS）能量弹 PvP 原型：圆形浮空能量竞技场，最多 8 真人分房间混战，10 击败 / 150 秒决胜；键鼠指针锁 + 触屏双摇杆（含辅助瞄准），卡通 Shader 角色与能量弹、扫掠命中判定、SSE/POST 多房间服务端",
+      "engine": "3d",
+      "category": "射击",
+      "port": 4550,
+      "start": "npm run dev",
+      "status": "prototype"
+    },
+    "yujian-arena": {
+      "title": "御剑凌霄",
+      "path": "yujian-arena",
+      "purpose": "横屏修仙题材卡通第三人称射击（TPS）PvP 原型：浮空青玉仙台，三种可选剑气武器（拂云/镇岳/流光）与三种防御法器（护体玉符/玄龟甲/回春葫芦），阵亡后可点击重选装备，1/2/3 键释放符箓/天雷/御风；支持自由混战与 4v4 四象对阵双模式与两套地图（半径 28 / 34，含移动掩体与视线遮挡），最多 8 真人分房间混战，键鼠指针锁 + 触屏双摇杆（竖屏提示旋转），Sculta 建模 GLB 资产 + 卡通 Shader + WebAudio 程序化音效，SSE/POST 多房间服务端",
+      "engine": "3d",
+      "category": "射击",
+      "port": 4560,
       "start": "npm run dev",
       "status": "prototype"
     }

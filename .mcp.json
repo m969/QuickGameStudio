@@ -1,0 +1,45 @@
+{
+  "mcpServers": {
+    "sculta": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "-p",
+        "sculta-3d",
+        "sculta-mcp"
+      ]
+    },
+    "comfyui": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "D:\\QuickGameStudio\\Tools\\Cli\\ComfyUI\\comfyui_mcp.mjs"
+      ],
+      "env": {
+        "COMFYUI_SERVER": "127.0.0.1:8188"
+      },
+      "description": "本地 ComfyUI 生图 / 抠图：MOSS 文生图、Qwen-Image 2.1 透明底抠图与 SD checkpoint 文生图，调用 127.0.0.1:8188 HTTP API 并落盘（状态 / 模型 / 生成 / 抠图 / 队列 / 节点查询 / 中断；需要本地 ComfyUI 已启动）。"
+    },
+    "supersplat": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "D:\\QuickGameStudio\\Tools\\Cli\\SuperSplat\\supersplat_mcp.mjs"
+      ],
+      "env": {
+        "SUPERSPLAT_APP_DIR": "C:\\Users\\chengmin\\tools\\supersplat",
+        "SUPERSPLAT_DOWNLOAD_DIR": "C:\\Users\\chengmin\\Downloads\\SuperSplat"
+      },
+      "description": "SuperSplat 3D Gaussian Splat 编辑器 MCP：场景检查 / 选择裁剪 / 清理 / 分层 / 变换 / 调色 / 相机时间线 / 导入导出（WebMCP 桥接）；需要本地构建的 SuperSplat 与支持 WebMCP 的 Chrome。"
+    },
+    "dust3d": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "dust3d-web-mcp"
+      ],
+      "description": "Dust3D Web 低模建模 MCP（dust3d-web-mcp 0.1.2）：JSON spec 建模 / 检查接缝 / 绑骨与程序化动画 / 导出 GLB 与 .ds3；需要浏览器打开 Dust3D Web 标签页（https://dust3d.tarwin.art，右上角 Agent）连接到本地 127.0.0.1:41783-41790。"
+    }
+  }
+}

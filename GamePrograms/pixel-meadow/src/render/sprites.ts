@@ -6,6 +6,7 @@
  *
  * 约定：'.' 表示透明；其余字符在对应调色板里查颜色。
  */
+import { ROOTS, type RootId } from "../kernel/index.ts";
 
 /** 像素精灵：等宽字符串数组 + 字符 → 颜色表。 */
 export interface PixelSprite {
@@ -13,54 +14,71 @@ export interface PixelSprite {
     palette: Record<string, string>;
 }
 
-/** 主角小旅人：12×12 像素。H 草帽 / s 皮肤 / k 眼睛 / c 披风 / G 腰带 / b 靴子。 */
-export const PLAYER_SPRITE: PixelSprite = {
-    rows: [
-        "....HHHH....",
-        "...HHHHHH...",
-        "..HHssssHH..",
-        "..HssssssH..",
-        "..HskssksH..",
-        "..HssssssH..",
-        "...cccccc...",
-        "..cccccccc..",
-        "..ccGGGGcc..",
-        "..cccccccc..",
-        "...cc..cc...",
-        "...bb..bb...",
-    ],
-    palette: {
-        H: "#e8b84b",
-        s: "#f2c9a0",
-        k: "#2a1b3d",
-        c: "#2f9e6e",
-        G: "#ffe066",
-        b: "#6b3f2a",
-    },
-};
+/** 小修士基础造型：12×12 像素。H 灵根帽 / s 皮肤 / k 眼睛 / c 法袍 / G 腰带 / b 靴子。 */
+const PLAYER_ROWS = [
+    "....HHHH....",
+    "...HHHHHH...",
+    "..HHssssHH..",
+    "..HssssssH..",
+    "..HskssksH..",
+    "..HssssssH..",
+    "...cccccc...",
+    "..cccccccc..",
+    "..ccGGGGcc..",
+    "..cccccccc..",
+    "...cc..cc...",
+    "...bb..bb...",
+];
 
-/** 目标金币 / 星屑：8×8 像素。y 描边 / Y 主色 / W 高光。 */
-export const PICKUP_SPRITE: PixelSprite = {
+/** 按法袍配色与灵根缓存的修士精灵，避免每帧重建调色板对象。 */
+const playerSpriteCache = new Map<string, PixelSprite>();
+
+/**
+ * 取一名小修士的像素精灵：
+ * 帽子主色随灵根（一眼区分术法系别），法袍主色随玩家配色（区分同局修士）。
+ */
+export function playerSprite(color: string, rootId: RootId): PixelSprite {
+    const key = `${color}:${rootId}`;
+    const cached = playerSpriteCache.get(key);
+    if (cached) return cached;
+    const sprite: PixelSprite = {
+        rows: PLAYER_ROWS,
+        palette: {
+            H: ROOTS[rootId].color,
+            s: "#f2c9a0",
+            k: "#2a1b3d",
+            c: color,
+            G: ROOTS[rootId].accent,
+            b: "#5a3524",
+        },
+    };
+    playerSpriteCache.set(key, sprite);
+    return sprite;
+}
+
+/** 灵草：8×8 像素。g 深叶 / G 浅叶 / Y 花苞 / W 高光。 */
+export const GRASS_SPRITE: PixelSprite = {
     rows: [
-        "...yy...",
-        "..yYYy..",
-        ".yYWWYy.",
-        ".yYWWYy.",
-        ".yYWWYy.",
-        "..yYYy..",
-        "...yy...",
-        "........",
+        "...gg...",
+        "..gGGg..",
+        ".gGgGgG.",
+        ".gGYYGg.",
+        ".gGYWYg.",
+        "..gYYg..",
+        "...GG...",
+        "...gg...",
     ],
     palette: {
-        y: "#d98c1f",
-        Y: "#ffd166",
+        g: "#2f7d3b",
+        G: "#7ec850",
+        Y: "#ffe066",
         W: "#fff3b0",
     },
 };
 
 /**
  * 画一个像素精灵：以 (centerX, centerY) 为中心，每字符画 1×1 像素。
- * flipX 为 true 时水平镜像（主角朝左走）。
+ * flipX 为 true 时水平镜像（角色朝左走）。
  */
 export function drawSprite(
     ctx: CanvasRenderingContext2D,

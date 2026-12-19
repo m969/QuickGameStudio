@@ -1,0 +1,12 @@
+{
+  "name": "supersplat-tool",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "QuickGameStudio 的 SuperSplat（3D Gaussian Splat 编辑器）stdio MCP 桥接服务器",
+  "scripts": {
+    "mcp": "node supersplat_mcp.mjs",
+    "typecheck": "node --check supersplat_mcp.mjs",
+    "build": "node --check supersplat_mcp.mjs"
+  }
+}

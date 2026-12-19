@@ -84,6 +84,10 @@ createHud(actions)           → { update(vm, project) }
 
 只有这一层允许 `import three` 和写 DOM。玩家 / 妖物 / 掉落 / 特效使用对象池；
 姓名牌（160 上限）与飘字（32 上限）使用 DOM 池，运行期不随事件无限增长。
+地形平面用 `render/groundTexture.ts` 生成确定性无缝贴图（颜色 + 高度凹凸），要素与配色对齐 `assets/generated/ground/` 的 ComfyUI MOSS 参考图：草地底噪、苔藓/泥土斑块、草叶、裸土碎石簇与裂纹；营地石台用同模块生成石板贴图（三层环石拼缝 + 苔痕 + 细裂纹）；网格线降为半透明辅助线，运行时不引入外部图片资源。
+`render/models.ts` 负责载入 `public/models/*.glb`（Dust3D 低模、带 `idle`/`walk` 动画）：
+模板按名只解析一次，实例经 `SkeletonUtils.clone` 克隆后同样入池；模型未就绪或缺失时，
+`scene.ts` 沿用原来的程序化人形 / 树石占位，载入成功后静态 NPC 与障碍一次性替换，动态实体在下一帧同步时切换。
 
 ### server（`src/server/`）
 
@@ -138,6 +142,8 @@ loadServerContent(root) / loadSavedPlayer(root, id) / savePlayer(root, id, playe
 | 单机模式不存档 | 开发调试要快速重来；持久化只在联机模式验证 |
 | 掉落在妖物死亡处由先到者自动拾取，不做归属保护 | 原型简化，避免拾取权限 UI；后续可加 lastHitBy 归属计时 |
 | 没有单测/无头模拟/压测脚本 | 仓库规则禁止测试代码与测试流程；内核保持纯函数，人工用浏览器多窗口验收 |
+| GLB 低模 + 程序化几何双轨 | 模型由 Dust3D spec 生成（`assets/models/specs/*.json`），GLB 异步载入并在失败时回退程序化几何；美术替换只改资产与 `render/models.ts` 映射，不动内核与表现层 |
+| 不做骨骼动作状态机，只切 idle / walk | 原型战斗表现已由技能/受击特效承担；按位移阈值切片段足够，后续需要攻击动作时在 `models.ts` 增加片段即可 |
 
 ## 6. 改玩法从哪下手
 

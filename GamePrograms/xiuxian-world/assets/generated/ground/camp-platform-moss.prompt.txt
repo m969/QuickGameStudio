@@ -1,0 +1,11 @@
+时间: 2026-12-19T07:11:54.000Z
+预设: 无（直接传参，营地石台贴图参考）
+引擎: moss
+模型: moss_image_sft_int8_convrot.safetensors
+尺寸: 1024x1024
+种子: 77
+采样: steps=25 cfg=2.5 sampler=er_sde scheduler=simple
+负向提示词:
+（未传，使用引擎默认）
+提示词:
+low poly fantasy game stone platform top-down texture, circular dark slate stone disc, concentric ring joints, radial flagstone seams, weathered blue-grey stone with subtle speckles and fine cracks, faint moss at the outer rim, muted nighttime valley palette, matte hand-painted style, even diffuse lighting, no shadows, no text, no labels

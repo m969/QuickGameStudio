@@ -1,0 +1,552 @@
+Ó=DUST3D 1.0 xml 0000000135
+<?xml version="1.0" encoding="UTF-8"?>
+<ds3>
+    <model name="model.xml" offset="0" size="87998"/>
+</ds3>
+<?xml version="1.0" encoding="UTF-8"?>
+<canvas originX="0.276000" originY="1.134000" originZ="0.683800" rigType="None">
+ <nodes>
+  <node id="{01fa4aa7-17f8-591a-b0f3-02befeb41233}" partId="{3c792666-f4a7-226b-6275-08785b232258}" radius="0.021000" x="0.318000" y="0.962000" z="0.679800"/>
+  <node id="{03416793-fdbb-5db0-8669-74cbf02c63e0}" partId="{f411595e-5b43-e4b3-9158-13384e06544a}" radius="0.006000" x="0.336000" y="0.209000" z="0.663800"/>
+  <node id="{03edc3dc-ae89-5a72-b687-f1c46d45dd76}" partId="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" radius="0.021000" x="0.304000" y="0.352000" z="0.679800"/>
+  <node id="{04fc3842-76e7-5525-ae95-4c5113302a96}" partId="{5b4950fd-9f3f-9c02-8ea2-7e8f2465f8d4}" radius="0.060000" x="0.276000" y="0.236000" z="0.703800"/>
+  <node id="{05a8f6d4-b6ad-54b0-b576-e21bfbe96ad6}" partId="{5b4950fd-9f3f-9c02-8ea2-7e8f2465f8d4}" radius="0.059000" x="0.276000" y="0.206000" z="0.700800"/>
+  <node id="{061b8176-a01d-5f64-bf7a-ec1b2ff305dd}" partId="{7900269d-bfb1-9afe-4284-7587a578ebe1}" radius="0.036000" x="0.316000" y="0.599000" z="0.679800"/>
+  <node id="{0687e280-44f2-5c61-ac87-a69172b41c63}" partId="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" radius="0.052000" x="0.276000" y="0.199000" z="0.713800"/>
+  <node id="{08884b69-4040-55fd-88d2-7afe2d80a4b2}" partId="{f20a77dd-c224-c4ec-2ce4-eb709d588c5f}" radius="0.009000" x="0.276000" y="0.149000" z="0.643800"/>
+  <node id="{089a2f1c-eb20-5415-bfee-78854d0b8e30}" partId="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" radius="0.064000" x="0.276000" y="0.274000" z="0.741800"/>
+  <node id="{0942179f-bb66-576a-b840-0e92e65cc39b}" partId="{f0edc2f7-d50d-e26d-2da1-04b23531942c}" radius="0.008000" x="0.385000" y="0.608000" z="0.669800"/>
+  <node id="{0a2730bf-9975-53e9-9392-0dca7c379cbb}" partId="{785f73fc-c102-797d-7c7d-3a103b74229f}" radius="0.010000" x="0.306000" y="0.172000" z="0.659800"/>
+  <node id="{0b6dc3e8-b480-5a75-b667-832fb1e09100}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" radius="0.006000" x="0.342000" y="0.962000" z="0.679800"/>
+  <node id="{0cbd90c3-8772-5805-817d-d6b5df59a031}" partId="{3eff7761-e7fd-5777-6d6e-a98d0f089759}" radius="0.008000" x="0.306000" y="0.179000" z="0.728800"/>
+  <node id="{100bc5d2-2b68-551a-a74b-7c719d89e789}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" radius="0.009000" x="0.323000" y="0.519000" z="0.679800"/>
+  <node id="{12636ce5-e544-5753-a959-7c77c18e72b5}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" radius="0.006500" x="0.326000" y="0.348000" z="0.679800"/>
+  <node id="{13d797c0-190c-58ef-adee-c5e79026d411}" partId="{5098eec6-f928-9ad7-bdac-540a498cc812}" radius="0.004000" x="0.254000" y="0.356000" z="0.633800"/>
+  <node id="{16a895e1-093a-5d4c-985c-7048b09aaa7a}" partId="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" radius="0.027000" x="0.310000" y="0.582000" z="0.679800"/>
+  <node id="{178d8c6f-fcf7-566e-8466-c7353cdcb8a2}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" radius="0.006000" x="0.337600" y="0.962000" z="0.666300"/>
+  <node id="{17e4f85a-23e2-53a5-bb2c-190e127e4120}" partId="{f0086145-66c9-4e25-e820-b5aab978dfac}" radius="0.050000" x="0.276000" y="0.546000" z="0.679800"/>
+  <node id="{1b5366e9-5abf-5615-acf8-1fa7f737b0d2}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" radius="0.003500" x="0.322000" y="0.511000" z="0.679800"/>
+  <node id="{1c06a1fc-d218-567d-a046-3f8dab041815}" partId="{16f4445c-0eae-e6c9-0d21-a39eeba69c13}" radius="0.008000" x="0.340000" y="0.206000" z="0.665800"/>
+  <node id="{1cfe7fde-a325-5265-817e-11dfba07144d}" partId="{64caaf52-b827-40fc-fe22-e9657484dfc4}" radius="0.010500" x="0.299000" y="0.232000" z="0.615800"/>
+  <node id="{1d8e1fdd-f75f-5131-8ef3-d37e20a393f7}" partId="{7900269d-bfb1-9afe-4284-7587a578ebe1}" radius="0.038000" x="0.318000" y="0.644000" z="0.679800"/>
+  <node id="{1e371f07-9626-56c9-9b4f-2a48bc5ce62a}" partId="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" radius="0.016000" x="0.346000" y="0.392000" z="0.679800"/>
+  <node id="{2044aa61-707b-5d67-a8c3-bc45458a62ec}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" radius="0.003500" x="0.315800" y="0.511000" z="0.662800"/>
+  <node id="{248dd954-ccea-559a-be55-f89c62f680fd}" partId="{3e0a42d1-1882-0844-8c53-d3e071690694}" radius="0.019000" x="0.302000" y="0.382000" z="0.649800"/>
+  <node id="{2572731e-e192-5ebc-8774-b209ca281d99}" partId="{1c21dfbe-12d5-37c9-884f-809c5ceaad75}" radius="0.011000" x="0.292000" y="0.136000" z="0.651800"/>
+  <node id="{273db18b-dfeb-5743-bd20-46a94be801cd}" partId="{f0fe2ed9-c68e-2dfa-f20f-e579fb016175}" radius="0.053000" x="0.276000" y="0.432000" z="0.677800"/>
+  <node id="{27cbb1b6-c922-5db0-911e-9469fd56ca73}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" radius="0.003500" x="0.299000" y="0.511000" z="0.650400"/>
+  <node id="{2b0dfd98-d71c-585d-8e20-667e0dcd2db0}" partId="{d883a653-fa9e-f9e8-42b9-8f8f3bca5ec5}" radius="0.008000" x="0.230000" y="0.514000" z="0.651800"/>
+  <node id="{2c0aa332-25c3-536a-afbe-109c5e2a13f0}" partId="{f0086145-66c9-4e25-e820-b5aab978dfac}" radius="0.061000" x="0.276000" y="0.584000" z="0.679800"/>
+  <node id="{2ce81734-3dff-55af-b4d6-0a0afcceb299}" partId="{db19dc00-df17-f479-956d-1fb82b75e722}" radius="0.010000" x="0.306000" y="0.234000" z="0.753800"/>
+  <node id="{311d6391-0845-531e-ba10-19a8325b6edf}" partId="{4a1fdaa2-1d40-a56a-baf0-b834d5c2a9e5}" radius="0.006000" x="0.304000" y="0.561000" z="0.631800"/>
+  <node id="{31bf4a43-3718-509f-adae-fbc258029d0b}" partId="{f0fe2ed9-c68e-2dfa-f20f-e579fb016175}" radius="0.059000" x="0.276000" y="0.406000" z="0.674800"/>
+  <node id="{31c85b5b-3ae1-5a42-b23a-214f3a785776}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" radius="0.003500" x="0.276000" y="0.511000" z="0.645800"/>
+  <node id="{326605c9-3d43-5200-9e38-a3b312379bb0}" partId="{77c99ab5-ad79-7482-d434-a75fbd94ab2a}" radius="0.002800" x="0.295000" y="0.228000" z="0.604800"/>
+  <node id="{334d70f8-041c-5759-9783-ded124af5aa0}" partId="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" radius="0.023000" x="0.336000" y="0.357000" z="0.679800"/>
+  <node id="{3551883e-9325-5ae8-abd8-366b58dd4774}" partId="{f4a8a4e2-fa73-c629-5210-068b5f91cebf}" radius="0.003800" x="0.267000" y="0.271000" z="0.619800"/>
+  <node id="{3566a401-0af1-5806-a073-9c7a5f983a15}" partId="{38579cbd-9e95-e9a1-1fba-07d92aace3e6}" radius="0.013000" x="0.342000" y="0.399000" z="0.695800"/>
+  <node id="{356c838d-2343-5436-a518-513edf4e91cb}" partId="{a9fba2a8-db73-cc3c-99fa-e83c4c933421}" radius="0.011000" x="0.258000" y="0.530000" z="0.643800"/>
+  <node id="{35a74839-3a14-5929-84e6-4359d429c35e}" partId="{5b4950fd-9f3f-9c02-8ea2-7e8f2465f8d4}" radius="0.047000" x="0.276000" y="0.181000" z="0.695800"/>
+  <node id="{35b90706-c567-5c85-aa26-bddd51814af6}" partId="{f0086145-66c9-4e25-e820-b5aab978dfac}" radius="0.063000" x="0.276000" y="0.629000" z="0.679800"/>
+  <node id="{35e6fc58-da4a-5782-82f3-49c8ff2a7fef}" partId="{16f4445c-0eae-e6c9-0d21-a39eeba69c13}" radius="0.009000" x="0.348000" y="0.274000" z="0.635800"/>
+  <node id="{362a70fc-7d54-5b22-8a6e-46efded36793}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" radius="0.050000" x="0.276000" y="0.589000" z="0.679800"/>
+  <node id="{375b12ca-ded6-502b-ab8e-af14a716c908}" partId="{3e0a42d1-1882-0844-8c53-d3e071690694}" radius="0.022000" x="0.305000" y="0.395000" z="0.639800"/>
+  <node id="{3842e07c-5c60-5304-8887-73100230fd44}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" radius="0.009000" x="0.316700" y="0.519000" z="0.662300"/>
+  <node id="{387a7ef0-2724-5cc0-8d56-76f4f94daf66}" partId="{3c792666-f4a7-226b-6275-08785b232258}" radius="0.021000" x="0.319000" y="1.009000" z="0.679800"/>
+  <node id="{3c81d367-4cdc-569e-95eb-cf87e61622a8}" partId="{4d087c04-3e8e-9de7-527c-42d7c80cc006}" radius="0.014500" x="0.381900" y="0.591500" z="0.671100"/>
+  <node id="{3ee420cc-cd27-51b1-a5b2-913195af48b7}" partId="{3eff7761-e7fd-5777-6d6e-a98d0f089759}" radius="0.011000" x="0.314000" y="0.274000" z="0.761800"/>
+  <node id="{3f55e8cc-43c9-50da-a038-29f358a68e01}" partId="{3c792666-f4a7-226b-6275-08785b232258}" radius="0.020500" x="0.319000" y="1.059000" z="0.675800"/>
+  <node id="{41e8a07f-b66a-5dae-af79-84a3d45ad0cb}" partId="{824d1289-c7c3-bb98-a8d3-dfd5a4cdb60c}" radius="0.013000" x="0.242000" y="0.528000" z="0.642800"/>
+  <node id="{471e4cc0-65f5-5f1d-bce5-8bfad814d0cd}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" radius="0.003500" x="0.253000" y="0.511000" z="0.650400"/>
+  <node id="{49333e6a-1e05-5f40-9475-9c9988a153cc}" partId="{785f73fc-c102-797d-7c7d-3a103b74229f}" radius="0.014000" x="0.324000" y="0.189000" z="0.638800"/>
+  <node id="{4a3e8d3d-bf31-5254-9180-3b17cb195503}" partId="{3c792666-f4a7-226b-6275-08785b232258}" radius="0.020000" x="0.319000" y="1.086000" z="0.647800"/>
+  <node id="{4a7815a7-e4da-5255-a643-7cbcb80b0ffb}" partId="{25ec13e6-82c1-3876-9823-804a53c6f81d}" radius="0.005000" x="0.319000" y="0.984000" z="0.657800"/>
+  <node id="{4b2a376d-b8bf-5d62-b598-e3f1c2d3fca4}" partId="{30970175-8c4f-cf67-24fd-e88aee8522f5}" radius="0.004600" x="0.299000" y="0.233000" z="0.608800"/>
+  <node id="{4b2eea84-082a-5218-b388-72ad1d6b0960}" partId="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" radius="0.030000" x="0.315000" y="0.629000" z="0.679800"/>
+  <node id="{4b57f71d-00d0-5e2f-8ac2-61e07d15a60e}" partId="{4dec34a2-6a88-357a-91b0-1bbe16000224}" radius="0.012000" x="0.272000" y="0.170000" z="0.651800"/>
+  <node id="{4b78a80e-e401-5d2f-bd09-21cce670d174}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" radius="0.006500" x="0.319300" y="0.348000" z="0.661300"/>
+  <node id="{4beeb949-5c47-5d79-9aff-2d67fa22b512}" partId="{ca566b16-8b53-e558-6223-d9995130a0f8}" radius="0.007000" x="0.344000" y="0.589000" z="0.677800"/>
+  <node id="{4ce80ab1-5c94-5742-8a4a-0f711ec93345}" partId="{f0086145-66c9-4e25-e820-b5aab978dfac}" radius="0.054000" x="0.276000" y="0.672000" z="0.679800"/>
+  <node id="{4e5a576f-65cb-5b22-8393-e35f713e079e}" partId="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" radius="0.017000" x="0.366000" y="0.486000" z="0.673800"/>
+  <node id="{4efacad3-8c84-5059-8eef-7f9f5ce47149}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" radius="0.006500" x="0.301000" y="0.348000" z="0.647800"/>
+  <node id="{4ffaa072-9e40-5d6b-8307-27fe78480266}" partId="{f0fe2ed9-c68e-2dfa-f20f-e579fb016175}" radius="0.058000" x="0.276000" y="0.376000" z="0.675800"/>
+  <node id="{50bf564a-5fd4-500e-8181-d09deac1b7c1}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" radius="0.009000" x="0.299500" y="0.519000" z="0.649500"/>
+  <node id="{54590cc6-f465-5f92-ab1d-c7b2edb0c238}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" radius="0.040000" x="0.276000" y="0.519000" z="0.679800"/>
+  <node id="{57250120-8238-566b-952d-eeb14ec2e466}" partId="{636e1caa-220a-339d-878b-1f4b8b7ad5ab}" radius="0.003200" x="0.287000" y="0.212000" z="0.617800"/>
+  <node id="{59073b7b-bef2-5e92-8191-8b02df7f10f1}" partId="{c925d86a-df4f-b91c-a68a-19f39a29dba4}" radius="0.025500" x="0.342300" y="0.384000" z="0.678500"/>
+  <node id="{5969ea32-27b8-5623-821a-7886e552e9ab}" partId="{27e13708-921e-f3e3-c1e0-dab0bf244079}" radius="0.021500" x="0.375000" y="0.545400" z="0.672300"/>
+  <node id="{5a03af77-cb87-530a-9ef8-05b941f56bc2}" partId="{2d127223-aae1-794f-6911-0dee81cfed3a}" radius="0.007000" x="0.342000" y="0.142000" z="0.673800"/>
+  <node id="{5a1ab106-d8bb-5f2c-bc1d-05453975d8ec}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" radius="0.043000" x="0.276000" y="0.459000" z="0.677800"/>
+  <node id="{5a8a3889-ef65-5d6b-a0ec-b7a2a9b54700}" partId="{785f73fc-c102-797d-7c7d-3a103b74229f}" radius="0.006000" x="0.336000" y="0.216000" z="0.647800"/>
+  <node id="{5c581e41-8044-5254-a58c-8c87e8d658cc}" partId="{073f4028-798a-c377-e111-34aca1012290}" radius="0.004500" x="0.216000" y="0.146000" z="0.673800"/>
+  <node id="{5c8c98a8-2540-57a2-b11a-140d9393e9bd}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" radius="0.009000" x="0.276000" y="0.519000" z="0.644800"/>
+  <node id="{5d94aa9d-6611-521b-a90e-9f4b2c80fa6c}" partId="{0a4a46e5-a046-e4dc-d39d-4acbdf68608f}" radius="0.017000" x="0.332000" y="0.199000" z="0.671800"/>
+  <node id="{5e63c78d-bd27-5dc8-9f14-46607185d25a}" partId="{ca566b16-8b53-e558-6223-d9995130a0f8}" radius="0.010000" x="0.352000" y="0.634000" z="0.673800"/>
+  <node id="{5fbce542-9954-5f62-a8a3-7f5bb7e3663d}" partId="{073f4028-798a-c377-e111-34aca1012290}" radius="0.005500" x="0.276000" y="0.144000" z="0.671800"/>
+  <node id="{60d5e4c4-b44d-5f94-a8e3-ee99762b7985}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" radius="0.003500" x="0.236200" y="0.511000" z="0.662800"/>
+  <node id="{64bbd4d4-2fab-5074-a466-d9cf8c8d299d}" partId="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" radius="0.024000" x="0.364000" y="0.444000" z="0.685800"/>
+  <node id="{65f22ec8-9b4b-54b0-a01d-dbed7215aef6}" partId="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" radius="0.021500" x="0.318000" y="0.799000" z="0.677800"/>
+  <node id="{66592d17-62a4-5293-bb07-040244b17509}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" radius="0.009000" x="0.252500" y="0.519000" z="0.649500"/>
+  <node id="{67c91dde-dc72-518f-9f05-3e81bfc6964c}" partId="{d639496a-161f-c7a7-9297-ec5dba116153}" radius="0.028000" x="0.276000" y="0.156000" z="0.688800"/>
+  <node id="{69a863d3-307a-53e4-be8c-30b44cdce330}" partId="{f0edc2f7-d50d-e26d-2da1-04b23531942c}" radius="0.013000" x="0.390000" y="0.674000" z="0.675800"/>
+  <node id="{69bcb9bd-6d33-575b-87b2-555ccb6196fb}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" radius="0.006000" x="0.326100" y="0.962000" z="0.657900"/>
+  <node id="{6b15b078-b424-5687-8cfa-e50a917895f0}" partId="{38579cbd-9e95-e9a1-1fba-07d92aace3e6}" radius="0.022000" x="0.364000" y="0.474000" z="0.718800"/>
+  <node id="{6bcad97c-4a2c-5270-998f-47c5ed5a55ce}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" radius="0.006500" x="0.276000" y="0.348000" z="0.642800"/>
+  <node id="{6e2bb705-8419-593e-8f95-af57f25c9458}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" radius="0.003500" x="0.230000" y="0.511000" z="0.679800"/>
+  <node id="{6f9eb589-53ba-5649-bb26-797d200df3ce}" partId="{824d1289-c7c3-bb98-a8d3-dfd5a4cdb60c}" radius="0.017000" x="0.235000" y="0.584000" z="0.637800"/>
+  <node id="{6fe8d412-13a0-5485-b30e-59312ccf9ca1}" partId="{14394b15-3275-eba0-0c43-68dffa480ae8}" radius="0.016000" x="0.294000" y="0.169000" z="0.655800"/>
+  <node id="{70bb5031-b247-500e-a6b8-fbd0debb3937}" partId="{bfe8a400-7e70-882c-9024-e6cab1b32a40}" radius="0.020000" x="0.276000" y="0.286000" z="0.663800"/>
+  <node id="{725c55d9-7037-58b8-9340-ad40632a9fd8}" partId="{5b4950fd-9f3f-9c02-8ea2-7e8f2465f8d4}" radius="0.028000" x="0.276000" y="0.166000" z="0.693800"/>
+  <node id="{729f2a87-49f5-5eb8-a440-e6b41ccf1046}" partId="{f411595e-5b43-e4b3-9158-13384e06544a}" radius="0.009000" x="0.344000" y="0.264000" z="0.657800"/>
+  <node id="{72bc785a-d3a0-5236-8eab-540dde8855fd}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" radius="0.006500" x="0.251000" y="0.348000" z="0.647800"/>
+  <node id="{74d7e86c-a784-5d9a-883d-0a5f9307a32f}" partId="{d639496a-161f-c7a7-9297-ec5dba116153}" radius="0.034000" x="0.276000" y="0.136000" z="0.685800"/>
+  <node id="{761e5b1a-aa81-545d-9460-d1494a2aaaf2}" partId="{7900269d-bfb1-9afe-4284-7587a578ebe1}" radius="0.035000" x="0.320000" y="0.687000" z="0.678800"/>
+  <node id="{7840afb1-0539-5239-8bb4-67a04e9e83db}" partId="{4dec34a2-6a88-357a-91b0-1bbe16000224}" radius="0.011000" x="0.268000" y="0.188000" z="0.625800"/>
+  <node id="{7b54c42a-9a3c-557e-acdb-559034818303}" partId="{073f4028-798a-c377-e111-34aca1012290}" radius="0.004500" x="0.336000" y="0.142000" z="0.673800"/>
+  <node id="{7b5f53b4-cf19-53ec-83c5-c0b3863b4ddb}" partId="{16f4445c-0eae-e6c9-0d21-a39eeba69c13}" radius="0.007000" x="0.348000" y="0.354000" z="0.628800"/>
+  <node id="{7bab46fc-7484-5f94-b0ff-817a7d02595c}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" radius="0.009000" x="0.235300" y="0.519000" z="0.662300"/>
+  <node id="{7dd31edf-100d-56d7-9387-9d42f9bc156c}" partId="{bfe8a400-7e70-882c-9024-e6cab1b32a40}" radius="0.038000" x="0.276000" y="0.269000" z="0.659800"/>
+  <node id="{8092a0ff-7ce1-5c9d-91d2-5978f5444563}" partId="{824d1289-c7c3-bb98-a8d3-dfd5a4cdb60c}" radius="0.016000" x="0.230000" y="0.664000" z="0.639800"/>
+  <node id="{823ddc1a-b026-54a3-ad65-3b1ae0825a95}" partId="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" radius="0.014500" x="0.319000" y="0.979000" z="0.679800"/>
+  <node id="{84df346e-9a94-5a98-bdf7-522557a7dc2c}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" radius="0.006000" x="0.311900" y="0.962000" z="0.657900"/>
+  <node id="{85417d1e-316b-53e4-b4ff-212fc948b77e}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" radius="0.003500" x="0.236200" y="0.511000" z="0.696800"/>
+  <node id="{857dc561-b34f-51e5-8b81-9a3bc85fdc1f}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" radius="0.006000" x="0.300400" y="0.962000" z="0.666300"/>
+  <node id="{8b533925-5e29-5e63-95af-43daee433b90}" partId="{f411595e-5b43-e4b3-9158-13384e06544a}" radius="0.008000" x="0.346000" y="0.334000" z="0.655800"/>
+  <node id="{8dbe7d65-fafa-57fd-a505-5cd60e5d1040}" partId="{af8b5be5-f38d-831c-9858-b183825eaa0f}" radius="0.026500" x="0.343400" y="0.388900" z="0.678300"/>
+  <node id="{8fb6769c-6d31-5d22-ad6a-9264ca8226e8}" partId="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" radius="0.036000" x="0.390000" y="0.509000" z="0.693800"/>
+  <node id="{8fdba168-608d-586c-af1d-60aa665162dc}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" radius="0.052000" x="0.276000" y="0.399000" z="0.674800"/>
+  <node id="{8fed2e0e-9c2d-55c1-bc2f-d3639e827b3a}" partId="{a9143bad-c768-f779-c6f2-d0759262358b}" radius="0.021000" x="0.377100" y="0.559800" z="0.672000"/>
+  <node id="{90e47ee8-d060-55d7-9344-96497d307f22}" partId="{14394b15-3275-eba0-0c43-68dffa480ae8}" radius="0.022000" x="0.306000" y="0.184000" z="0.631800"/>
+  <node id="{919f1161-e54c-5202-95be-0fbedf85dd8c}" partId="{f4a8a4e2-fa73-c629-5210-068b5f91cebf}" radius="0.003800" x="0.285000" y="0.271000" z="0.619800"/>
+  <node id="{94135da9-11a9-5039-a71b-92f191353ebd}" partId="{71d11e05-6ccc-1faa-329c-a915d5ebf2c2}" radius="0.007000" x="0.304000" y="0.582000" z="0.637800"/>
+  <node id="{95b82169-5eae-5f31-a762-3a187f8fa603}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" radius="0.009000" x="0.229000" y="0.519000" z="0.679800"/>
+  <node id="{963ef7c4-edd4-5269-b74e-6b527e5dd472}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" radius="0.003500" x="0.253000" y="0.511000" z="0.709200"/>
+  <node id="{96439fb4-4f6f-558f-9fe0-947e9c935a8a}" partId="{824d1289-c7c3-bb98-a8d3-dfd5a4cdb60c}" radius="0.008000" x="0.236000" y="0.749000" z="0.643800"/>
+  <node id="{96fbc118-2d08-5c4c-893e-e4403b49e6f6}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" radius="0.009000" x="0.235300" y="0.519000" z="0.697300"/>
+  <node id="{985d8442-db4f-5f58-b4d4-dd451d585fd6}" partId="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" radius="0.012500" x="0.384000" y="0.606000" z="0.670800"/>
+  <node id="{98d3ef6f-c3ad-555e-85da-dae1076680dd}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" radius="0.003500" x="0.276000" y="0.511000" z="0.713800"/>
+  <node id="{99e248d0-7c97-5f21-a80a-c718750fea12}" partId="{bd479fbc-09f4-6c09-4b21-78d0ae05f586}" radius="0.026000" x="0.347000" y="0.404400" z="0.677600"/>
+  <node id="{9a6fe709-b245-57c8-a31d-65b222760af8}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" radius="0.006500" x="0.232700" y="0.348000" z="0.661300"/>
+  <node id="{9bd3a0e5-2dbe-55da-b1f6-69f6dbe25525}" partId="{3e0a42d1-1882-0844-8c53-d3e071690694}" radius="0.014000" x="0.304000" y="0.407000" z="0.633800"/>
+  <node id="{9e8eb825-4ab6-56fc-871f-013789a22bb2}" partId="{f0edc2f7-d50d-e26d-2da1-04b23531942c}" radius="0.011000" x="0.388000" y="0.744000" z="0.681800"/>
+  <node id="{9fc7e76b-cf2b-523d-9df6-efe567a50801}" partId="{f411595e-5b43-e4b3-9158-13384e06544a}" radius="0.004000" x="0.340000" y="0.394000" z="0.661800"/>
+  <node id="{a033e33a-b165-51f7-8440-a9d3bd9c43ed}" partId="{bfe8a400-7e70-882c-9024-e6cab1b32a40}" radius="0.052000" x="0.276000" y="0.244000" z="0.661800"/>
+  <node id="{a0c84a53-1c9f-59a7-88ba-4033d1e8e79d}" partId="{e3f3ee59-d543-8cf3-128a-2f69a9b46a3e}" radius="0.020500" x="0.374200" y="0.540800" z="0.672500"/>
+  <node id="{a321ec99-b6bc-5dbc-b5bc-a696b0016d84}" partId="{58d82a01-86b6-457d-5e44-03a41a2fcff3}" radius="0.015000" x="0.304000" y="0.561000" z="0.639800"/>
+  <node id="{a35ca963-a805-52dd-826b-78e96c5e11f0}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" radius="0.006000" x="0.296000" y="0.962000" z="0.679800"/>
+  <node id="{a75707e4-817e-5c50-a04f-0101639f6cd9}" partId="{f0edc2f7-d50d-e26d-2da1-04b23531942c}" radius="0.004000" x="0.380000" y="0.794000" z="0.687800"/>
+  <node id="{a868c91d-5cc5-5345-8ea2-34801cfe5659}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" radius="0.009000" x="0.252500" y="0.519000" z="0.710100"/>
+  <node id="{a93d5371-4e64-570f-af3a-354fdccc5de2}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" radius="0.003500" x="0.299000" y="0.511000" z="0.709200"/>
+  <node id="{a9a09036-003a-5488-b2e9-400cc7dcb108}" partId="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" radius="0.062000" x="0.276000" y="0.384000" z="0.747800"/>
+  <node id="{aa2f4f5e-c39a-51f1-9782-163770012249}" partId="{3c792666-f4a7-226b-6275-08785b232258}" radius="0.014000" x="0.319000" y="1.096000" z="0.617800"/>
+  <node id="{aa8f4c03-f5f4-5b16-b142-4267c6ca4660}" partId="{3eff7761-e7fd-5777-6d6e-a98d0f089759}" radius="0.010000" x="0.320000" y="0.374000" z="0.763800"/>
+  <node id="{accab36e-55b4-5443-9b55-f01a8c7ed5de}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" radius="0.006500" x="0.226000" y="0.348000" z="0.679800"/>
+  <node id="{ae3a8d9b-f181-554f-acb6-5ae5e341934e}" partId="{f35c0072-3ca2-5690-7872-ce9f6175bec4}" radius="0.005000" x="0.304000" y="0.588000" z="0.638800"/>
+  <node id="{ae7d8183-0e4c-5edc-b64e-06f64cd08cdf}" partId="{d883a653-fa9e-f9e8-42b9-8f8f3bca5ec5}" radius="0.013000" x="0.244000" y="0.522000" z="0.642800"/>
+  <node id="{af883dcb-3394-5fab-8933-d0b450494e4f}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" radius="0.006000" x="0.300400" y="0.962000" z="0.693300"/>
+  <node id="{b13b9c9f-f48e-5480-9729-7bc92c608282}" partId="{0a4a46e5-a046-e4dc-d39d-4acbdf68608f}" radius="0.016000" x="0.340000" y="0.259000" z="0.643800"/>
+  <node id="{b20c8754-29af-52f6-ae2b-f145606734c7}" partId="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" radius="0.015000" x="0.390000" y="0.640000" z="0.666800"/>
+  <node id="{b40041c7-9064-59b1-b558-3db30864acdd}" partId="{25ec13e6-82c1-3876-9823-804a53c6f81d}" radius="0.006000" x="0.319000" y="1.009000" z="0.655800"/>
+  <node id="{b4fdaf9b-5893-58a1-b4b9-5b3a6b895c08}" partId="{4dec34a2-6a88-357a-91b0-1bbe16000224}" radius="0.005000" x="0.274000" y="0.206000" z="0.613800"/>
+  <node id="{b5577672-e151-5195-9848-0beebf8cb291}" partId="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" radius="0.009500" x="0.393000" y="0.661000" z="0.662800"/>
+  <node id="{b7b0188e-d994-5b41-bcc9-ca78d571c64d}" partId="{d639496a-161f-c7a7-9297-ec5dba116153}" radius="0.022000" x="0.276000" y="0.122000" z="0.685800"/>
+  <node id="{b7b9818e-e2d4-5b47-b57b-e142503a1529}" partId="{bfe8a400-7e70-882c-9024-e6cab1b32a40}" radius="0.054000" x="0.276000" y="0.216000" z="0.667800"/>
+  <node id="{b8379493-ad5e-50de-89d3-4bb7ec57ff05}" partId="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" radius="0.052000" x="0.276000" y="0.484000" z="0.743800"/>
+  <node id="{b9213e36-6276-58fc-b486-119705f24cf3}" partId="{38579cbd-9e95-e9a1-1fba-07d92aace3e6}" radius="0.032000" x="0.384000" y="0.574000" z="0.738800"/>
+  <node id="{ba3220a9-068e-53b3-9071-fefb6ddeca38}" partId="{636e1caa-220a-339d-878b-1f4b8b7ad5ab}" radius="0.003800" x="0.301000" y="0.208000" z="0.618800"/>
+  <node id="{ba384886-d7f7-588f-8c74-75283caacff9}" partId="{58d82a01-86b6-457d-5e44-03a41a2fcff3}" radius="0.013000" x="0.304000" y="0.561000" z="0.633800"/>
+  <node id="{baa9b01f-4c04-5c36-8daf-639febb1faf6}" partId="{6a947b5d-a27c-8153-af87-43d490f6531f}" radius="0.010000" x="0.340000" y="0.199000" z="0.663800"/>
+  <node id="{bc035270-47d3-5c96-aff0-0e8112147120}" partId="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" radius="0.032000" x="0.276000" y="0.564000" z="0.735800"/>
+  <node id="{bccef3e0-664c-57db-8631-f3a0703edd68}" partId="{5098eec6-f928-9ad7-bdac-540a498cc812}" radius="0.005000" x="0.276000" y="0.360000" z="0.628800"/>
+  <node id="{bd60b668-8b4b-53ad-9c52-0341f2c253cb}" partId="{a9fba2a8-db73-cc3c-99fa-e83c4c933421}" radius="0.015000" x="0.264000" y="0.579000" z="0.639800"/>
+  <node id="{bdfc9e83-e712-5e73-994d-678baf7a613f}" partId="{25ec13e6-82c1-3876-9823-804a53c6f81d}" radius="0.005000" x="0.319000" y="1.034000" z="0.657800"/>
+  <node id="{c14c3d4b-e7d0-55ec-b289-6832a2312591}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" radius="0.044000" x="0.276000" y="0.349000" z="0.681800"/>
+  <node id="{c2b8668b-b70d-5845-b7fd-d4507d3c0d3b}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" radius="0.006500" x="0.232700" y="0.348000" z="0.698300"/>
+  <node id="{c30b9297-f21f-5f37-9117-96d94ddeadc1}" partId="{1c21dfbe-12d5-37c9-884f-809c5ceaad75}" radius="0.012000" x="0.306000" y="0.142000" z="0.653800"/>
+  <node id="{c3b8ccfb-efec-5f45-8513-aa1532b556b5}" partId="{d883a653-fa9e-f9e8-42b9-8f8f3bca5ec5}" radius="0.007000" x="0.258000" y="0.530000" z="0.644800"/>
+  <node id="{c58b6985-c862-5b68-a9c9-7557b60c8757}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" radius="0.003500" x="0.315800" y="0.511000" z="0.696800"/>
+  <node id="{c5fbe585-2e79-590f-87a6-31c9fa371f31}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" radius="0.006000" x="0.311900" y="0.962000" z="0.701700"/>
+  <node id="{c6b9c816-4075-5bc4-8f5c-12a115579bfc}" partId="{a9fba2a8-db73-cc3c-99fa-e83c4c933421}" radius="0.011000" x="0.271000" y="0.659000" z="0.641800"/>
+  <node id="{c6e79869-723e-56f6-b082-ba5f45eb403e}" partId="{db19dc00-df17-f479-956d-1fb82b75e722}" radius="0.009000" x="0.312000" y="0.354000" z="0.758800"/>
+  <node id="{c73b095e-7e75-51cd-9bfa-4ac0dc1b78df}" partId="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" radius="0.044000" x="0.408000" y="0.584000" z="0.701800"/>
+  <node id="{c7dbf885-2d01-5436-8375-6a3a791333b2}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" radius="0.020000" x="0.276000" y="0.314000" z="0.677800"/>
+  <node id="{c8399412-62ec-5ccb-af80-b2e54a8a0294}" partId="{e3f3ee59-d543-8cf3-128a-2f69a9b46a3e}" radius="0.020500" x="0.378600" y="0.570400" z="0.671700"/>
+  <node id="{c9b706da-5860-535b-b2ea-7c6961f4e90d}" partId="{c925d86a-df4f-b91c-a68a-19f39a29dba4}" radius="0.025500" x="0.349500" y="0.415200" z="0.677100"/>
+  <node id="{cbc2f374-7436-5a46-9e13-5f93c40ff533}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" radius="0.006000" x="0.326100" y="0.962000" z="0.701700"/>
+  <node id="{cbe49d1c-cf79-56af-ace2-6c716b0ea85a}" partId="{0a4a46e5-a046-e4dc-d39d-4acbdf68608f}" radius="0.014000" x="0.342000" y="0.334000" z="0.633800"/>
+  <node id="{ceeb198c-f4c3-5198-961b-85a3e2636797}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" radius="0.009000" x="0.276000" y="0.519000" z="0.714800"/>
+  <node id="{cff2fe57-a33a-5a70-b197-c720d2f4f1d4}" partId="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" radius="0.038000" x="0.412000" y="0.669000" z="0.705800"/>
+  <node id="{d16b86c3-5fb3-5d8e-ab17-68e4e3ec1659}" partId="{af8b5be5-f38d-831c-9858-b183825eaa0f}" radius="0.026500" x="0.344800" y="0.394700" z="0.678100"/>
+  <node id="{d1c1e3b0-be22-5bec-9a46-2228d96cbfac}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" radius="0.006500" x="0.251000" y="0.348000" z="0.711800"/>
+  <node id="{d2efa513-bbb8-59d5-bf3a-e8539917aec0}" partId="{e0be901e-3590-eca2-346d-73e46a43072e}" radius="0.004000" x="0.276000" y="0.248000" z="0.612800"/>
+  <node id="{d7006f3f-4dae-5ee8-a7e2-3140eef322bf}" partId="{5098eec6-f928-9ad7-bdac-540a498cc812}" radius="0.004000" x="0.298000" y="0.356000" z="0.633800"/>
+  <node id="{da0e3a9c-a5a8-54c7-b6b2-74de50b63dfe}" partId="{3eff7761-e7fd-5777-6d6e-a98d0f089759}" radius="0.005000" x="0.312000" y="0.454000" z="0.755800"/>
+  <node id="{dc2f4ecb-6643-5e37-b1c2-db1340401501}" partId="{27e13708-921e-f3e3-c1e0-dab0bf244079}" radius="0.021500" x="0.375800" y="0.551400" z="0.672100"/>
+  <node id="{dcec2eeb-b2e3-52c9-86d7-fbb380909aa4}" partId="{ca566b16-8b53-e558-6223-d9995130a0f8}" radius="0.006000" x="0.350000" y="0.676000" z="0.671800"/>
+  <node id="{e0ae5689-6cc8-5bcd-8487-a510852035ce}" partId="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" radius="0.012000" x="0.276000" y="0.619000" z="0.728800"/>
+  <node id="{e2a75750-dd7d-54aa-9cdb-67af9dc2b439}" partId="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" radius="0.017000" x="0.319000" y="1.044000" z="0.653800"/>
+  <node id="{e31c6fdb-445d-550d-853f-8a825fa8fb98}" partId="{bfe8a400-7e70-882c-9024-e6cab1b32a40}" radius="0.042000" x="0.276000" y="0.188000" z="0.671800"/>
+  <node id="{e44a83a0-d885-5f1c-9a57-bdb1c3a71338}" partId="{db19dc00-df17-f479-956d-1fb82b75e722}" radius="0.006000" x="0.304000" y="0.484000" z="0.751800"/>
+  <node id="{e6d81134-3d24-5154-993d-dce3ce7c2972}" partId="{14394b15-3275-eba0-0c43-68dffa480ae8}" radius="0.016000" x="0.322000" y="0.202000" z="0.631800"/>
+  <node id="{e6d9041c-8ab3-5f30-b6d7-61a754c7dcea}" partId="{d4dceb00-a82b-010b-74cb-f6ce6fb030f4}" radius="0.003500" x="0.298000" y="0.522000" z="0.645800"/>
+  <node id="{e767c5f1-e574-53d7-a8c9-2a9eaba9b61e}" partId="{bd479fbc-09f4-6c09-4b21-78d0ae05f586}" radius="0.026000" x="0.348400" y="0.410200" z="0.677400"/>
+  <node id="{e7709ab9-686c-53c1-94a4-9788170967c4}" partId="{a9fba2a8-db73-cc3c-99fa-e83c4c933421}" radius="0.005000" x="0.268000" y="0.704000" z="0.645800"/>
+  <node id="{e8d82e25-5753-5be3-95c0-5ab753b5948a}" partId="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" radius="0.016000" x="0.398000" y="0.749000" z="0.709800"/>
+  <node id="{ede9df6f-3ca5-5731-9f99-bce92504af51}" partId="{38579cbd-9e95-e9a1-1fba-07d92aace3e6}" radius="0.026000" x="0.384000" y="0.674000" z="0.747800"/>
+  <node id="{ee76d83f-cc7a-58af-aa6f-dfba1c14a5af}" partId="{f35c0072-3ca2-5690-7872-ce9f6175bec4}" radius="0.006000" x="0.302000" y="0.624000" z="0.643800"/>
+  <node id="{f09a03a2-33b4-5cad-b48a-0bdaab009693}" partId="{1c21dfbe-12d5-37c9-884f-809c5ceaad75}" radius="0.007000" x="0.317000" y="0.152000" z="0.661800"/>
+  <node id="{f0f2dd40-8e5b-5be0-b264-15a01b6031fe}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" radius="0.009000" x="0.299500" y="0.519000" z="0.710100"/>
+  <node id="{f1332932-4c03-5748-aa6d-c70da8381953}" partId="{14394b15-3275-eba0-0c43-68dffa480ae8}" radius="0.008000" x="0.331000" y="0.222000" z="0.643800"/>
+  <node id="{f1f07cac-76ae-51fd-9fe2-c85b4d85adfc}" partId="{0a4a46e5-a046-e4dc-d39d-4acbdf68608f}" radius="0.011000" x="0.340000" y="0.414000" z="0.633800"/>
+  <node id="{f20ebe8d-926e-5462-874c-14ce25bdbef5}" partId="{25ec13e6-82c1-3876-9823-804a53c6f81d}" radius="0.004000" x="0.319000" y="1.059000" z="0.661800"/>
+  <node id="{f2540114-c8d4-52bd-b4fb-94300bf9eead}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" radius="0.009000" x="0.316700" y="0.519000" z="0.697300"/>
+  <node id="{f282e59f-45ff-5ade-8c5a-9cd6def62530}" partId="{636e1caa-220a-339d-878b-1f4b8b7ad5ab}" radius="0.002400" x="0.314000" y="0.211000" z="0.624800"/>
+  <node id="{f5842274-0731-546d-903f-9eeca101c0f5}" partId="{16f4445c-0eae-e6c9-0d21-a39eeba69c13}" radius="0.003000" x="0.342000" y="0.424000" z="0.631800"/>
+  <node id="{f5e3943d-028a-5e5c-a996-8c721b5b0df1}" partId="{0a4a46e5-a046-e4dc-d39d-4acbdf68608f}" radius="0.005000" x="0.334000" y="0.479000" z="0.638800"/>
+  <node id="{f6a95fcc-e8e7-5610-a9db-809fa8b3d65b}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" radius="0.006500" x="0.276000" y="0.348000" z="0.716800"/>
+  <node id="{f6ce5cbe-5591-5aaa-b773-89b98c35e405}" partId="{d4dceb00-a82b-010b-74cb-f6ce6fb030f4}" radius="0.003500" x="0.304000" y="0.544000" z="0.638800"/>
+  <node id="{f761402c-2d63-5101-a1c6-0313589e0af5}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" radius="0.006500" x="0.301000" y="0.348000" z="0.711800"/>
+  <node id="{f9834bcc-b63f-52c9-ac33-72d2de75dd0f}" partId="{f0fe2ed9-c68e-2dfa-f20f-e579fb016175}" radius="0.047000" x="0.276000" y="0.346000" z="0.679800"/>
+  <node id="{fb8433f5-adc5-5907-84d0-cf8740381b39}" partId="{38579cbd-9e95-e9a1-1fba-07d92aace3e6}" radius="0.010000" x="0.376000" y="0.754000" z="0.749800"/>
+  <node id="{fbab8ba1-e1f3-53fd-aac6-35bf82bf80b0}" partId="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" radius="0.013000" x="0.319000" y="1.079000" z="0.628800"/>
+  <node id="{fd2ab43d-71fd-5c84-91f4-395c2aa68d26}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" radius="0.006000" x="0.337600" y="0.962000" z="0.693300"/>
+  <node id="{fdadca6e-965c-530d-9c45-485e81089e4d}" partId="{a9143bad-c768-f779-c6f2-d0759262358b}" radius="0.021000" x="0.377900" y="0.565800" z="0.671800"/>
+  <node id="{fe385741-752b-5ddc-bf66-99af7d9782b7}" partId="{f35c0072-3ca2-5690-7872-ce9f6175bec4}" radius="0.004000" x="0.300000" y="0.654000" z="0.647800"/>
+  <node id="{fe84c1ee-4bc9-5a9b-b344-a8b8f784c974}" partId="{4d087c04-3e8e-9de7-527c-42d7c80cc006}" radius="0.014500" x="0.383300" y="0.601300" z="0.670900"/>
+  <node id="{ff1cde0f-cecc-5acc-9f83-2ccde630886d}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" radius="0.017000" x="0.276000" y="0.282000" z="0.671800"/>
+  <node id="{fff50b87-8844-541b-9193-6fc1db73b8b4}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" radius="0.006500" x="0.319300" y="0.348000" z="0.698300"/>
+ </nodes>
+ <edges>
+  <edge from="{1e371f07-9626-56c9-9b4f-2a48bc5ce62a}" id="{00eb8730-211c-51a3-944b-fb5c066a696e}" partId="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" to="{64bbd4d4-2fab-5074-a466-d9cf8c8d299d}"/>
+  <edge from="{6bcad97c-4a2c-5270-998f-47c5ed5a55ce}" id="{0264e953-41f3-5e41-9352-1884cb9298b8}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" to="{72bc785a-d3a0-5236-8eab-540dde8855fd}"/>
+  <edge from="{9a6fe709-b245-57c8-a31d-65b222760af8}" id="{0601329f-544a-539d-8641-b4df943fcaa3}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" to="{accab36e-55b4-5443-9b55-f01a8c7ed5de}"/>
+  <edge from="{a9a09036-003a-5488-b2e9-400cc7dcb108}" id="{0985bed9-cf49-55a3-a579-acf8959692b7}" partId="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" to="{b8379493-ad5e-50de-89d3-4bb7ec57ff05}"/>
+  <edge from="{e6d9041c-8ab3-5f30-b6d7-61a754c7dcea}" id="{12a6861d-b1b1-54ee-a660-a881312de2a8}" partId="{d4dceb00-a82b-010b-74cb-f6ce6fb030f4}" to="{f6ce5cbe-5591-5aaa-b773-89b98c35e405}"/>
+  <edge from="{9e8eb825-4ab6-56fc-871f-013789a22bb2}" id="{1475e4eb-bfba-5c10-b527-a7c4047d7a20}" partId="{f0edc2f7-d50d-e26d-2da1-04b23531942c}" to="{a75707e4-817e-5c50-a04f-0101639f6cd9}"/>
+  <edge from="{3566a401-0af1-5806-a073-9c7a5f983a15}" id="{1550e888-e30a-5b38-aded-7863d4450c16}" partId="{38579cbd-9e95-e9a1-1fba-07d92aace3e6}" to="{6b15b078-b424-5687-8cfa-e50a917895f0}"/>
+  <edge from="{a868c91d-5cc5-5345-8ea2-34801cfe5659}" id="{155c54cf-a156-5d13-a9aa-3cc3238be832}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" to="{ceeb198c-f4c3-5198-961b-85a3e2636797}"/>
+  <edge from="{65f22ec8-9b4b-54b0-a01d-dbed7215aef6}" id="{15c5b9a0-1d8b-5a89-9785-c991a2742d88}" partId="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" to="{823ddc1a-b026-54a3-ad65-3b1ae0825a95}"/>
+  <edge from="{c58b6985-c862-5b68-a9c9-7557b60c8757}" id="{1a434961-b7f4-569c-aead-1a4ae45813d0}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" to="{1b5366e9-5abf-5615-acf8-1fa7f737b0d2}"/>
+  <edge from="{a35ca963-a805-52dd-826b-78e96c5e11f0}" id="{1d4a650e-588f-594f-a285-830bb8aedbeb}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" to="{af883dcb-3394-5fab-8933-d0b450494e4f}"/>
+  <edge from="{13d797c0-190c-58ef-adee-c5e79026d411}" id="{1eaa8c09-15f1-5e05-9ee1-95216c0bd6c6}" partId="{5098eec6-f928-9ad7-bdac-540a498cc812}" to="{bccef3e0-664c-57db-8631-f3a0703edd68}"/>
+  <edge from="{ee76d83f-cc7a-58af-aa6f-dfba1c14a5af}" id="{1f1d44b4-e6b4-5d36-a78a-d54a3b24b0f9}" partId="{f35c0072-3ca2-5690-7872-ce9f6175bec4}" to="{fe385741-752b-5ddc-bf66-99af7d9782b7}"/>
+  <edge from="{0687e280-44f2-5c61-ac87-a69172b41c63}" id="{1fb1633c-3aba-50ac-9f9f-5afa3919688f}" partId="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" to="{089a2f1c-eb20-5415-bfee-78854d0b8e30}"/>
+  <edge from="{5e63c78d-bd27-5dc8-9f14-46607185d25a}" id="{1fb905cd-4f7b-56f1-8cf0-be82e410cfbc}" partId="{ca566b16-8b53-e558-6223-d9995130a0f8}" to="{dcec2eeb-b2e3-52c9-86d7-fbb380909aa4}"/>
+  <edge from="{7bab46fc-7484-5f94-b0ff-817a7d02595c}" id="{22bc5a6a-741b-5287-aa91-093ac75c0579}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" to="{95b82169-5eae-5f31-a762-3a187f8fa603}"/>
+  <edge from="{98d3ef6f-c3ad-555e-85da-dae1076680dd}" id="{2336ebfe-6437-5058-8a0a-e3bb9bae9500}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" to="{a93d5371-4e64-570f-af3a-354fdccc5de2}"/>
+  <edge from="{a033e33a-b165-51f7-8440-a9d3bd9c43ed}" id="{24cdbf21-12c6-53f1-9a0b-0af5c9eb2b46}" partId="{bfe8a400-7e70-882c-9024-e6cab1b32a40}" to="{b7b9818e-e2d4-5b47-b57b-e142503a1529}"/>
+  <edge from="{69a863d3-307a-53e4-be8c-30b44cdce330}" id="{2854acf0-d5d2-5614-849d-1c87f3e6d8b8}" partId="{f0edc2f7-d50d-e26d-2da1-04b23531942c}" to="{9e8eb825-4ab6-56fc-871f-013789a22bb2}"/>
+  <edge from="{cff2fe57-a33a-5a70-b197-c720d2f4f1d4}" id="{2a9cea7c-451d-55c5-b1eb-c7d47c72c240}" partId="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" to="{e8d82e25-5753-5be3-95c0-5ab753b5948a}"/>
+  <edge from="{2c0aa332-25c3-536a-afbe-109c5e2a13f0}" id="{2be6b9a8-85fb-5019-be40-6e0ed226f387}" partId="{f0086145-66c9-4e25-e820-b5aab978dfac}" to="{35b90706-c567-5c85-aa26-bddd51814af6}"/>
+  <edge from="{b7b9818e-e2d4-5b47-b57b-e142503a1529}" id="{2db71e53-7803-542b-89bc-691ff84ab19b}" partId="{bfe8a400-7e70-882c-9024-e6cab1b32a40}" to="{e31c6fdb-445d-550d-853f-8a825fa8fb98}"/>
+  <edge from="{c6b9c816-4075-5bc4-8f5c-12a115579bfc}" id="{3078398a-3fc8-5cb1-84a6-2d59096c5167}" partId="{a9fba2a8-db73-cc3c-99fa-e83c4c933421}" to="{e7709ab9-686c-53c1-94a4-9788170967c4}"/>
+  <edge from="{99e248d0-7c97-5f21-a80a-c718750fea12}" id="{31c186e8-ff8a-5541-a35f-35eed7686c32}" partId="{bd479fbc-09f4-6c09-4b21-78d0ae05f586}" to="{e767c5f1-e574-53d7-a8c9-2a9eaba9b61e}"/>
+  <edge from="{17e4f85a-23e2-53a5-bb2c-190e127e4120}" id="{32263519-707c-5038-8100-de184e5d488c}" partId="{f0086145-66c9-4e25-e820-b5aab978dfac}" to="{2c0aa332-25c3-536a-afbe-109c5e2a13f0}"/>
+  <edge from="{f6a95fcc-e8e7-5610-a9db-809fa8b3d65b}" id="{349d414d-2d8d-5dc4-b10a-321e6fe01ff6}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" to="{f761402c-2d63-5101-a1c6-0313589e0af5}"/>
+  <edge from="{66592d17-62a4-5293-bb07-040244b17509}" id="{34da440b-2b70-5bcb-b8fb-bda0ab5aa6d6}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" to="{7bab46fc-7484-5f94-b0ff-817a7d02595c}"/>
+  <edge from="{03edc3dc-ae89-5a72-b687-f1c46d45dd76}" id="{36255522-cb21-5d9d-be68-986b8095722f}" partId="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" to="{334d70f8-041c-5759-9783-ded124af5aa0}"/>
+  <edge from="{a321ec99-b6bc-5dbc-b5bc-a696b0016d84}" id="{3747a69f-218d-5430-a60a-a37331543d65}" partId="{58d82a01-86b6-457d-5e44-03a41a2fcff3}" to="{ba384886-d7f7-588f-8c74-75283caacff9}"/>
+  <edge from="{089a2f1c-eb20-5415-bfee-78854d0b8e30}" id="{389c1d85-42f1-5299-885c-1abe95e44273}" partId="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" to="{a9a09036-003a-5488-b2e9-400cc7dcb108}"/>
+  <edge from="{5a1ab106-d8bb-5f2c-bc1d-05453975d8ec}" id="{3ac92ac4-4127-51d7-87ed-43847ab29c14}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" to="{8fdba168-608d-586c-af1d-60aa665162dc}"/>
+  <edge from="{6e2bb705-8419-593e-8f95-af57f25c9458}" id="{3c857639-4d60-54e5-ae9c-25d9a24b1f9d}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" to="{85417d1e-316b-53e4-b4ff-212fc948b77e}"/>
+  <edge from="{59073b7b-bef2-5e92-8191-8b02df7f10f1}" id="{3eb2d7ea-0a9a-5bef-b13c-c0c55b430bb7}" partId="{c925d86a-df4f-b91c-a68a-19f39a29dba4}" to="{c9b706da-5860-535b-b2ea-7c6961f4e90d}"/>
+  <edge from="{35e6fc58-da4a-5782-82f3-49c8ff2a7fef}" id="{3ebd8fe1-a031-5edc-8883-672f6f1a984e}" partId="{16f4445c-0eae-e6c9-0d21-a39eeba69c13}" to="{7b5f53b4-cf19-53ec-83c5-c0b3863b4ddb}"/>
+  <edge from="{27cbb1b6-c922-5db0-911e-9469fd56ca73}" id="{3ec7903f-cf51-5fcd-8c79-7d142e85cae6}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" to="{31c85b5b-3ae1-5a42-b23a-214f3a785776}"/>
+  <edge from="{d1c1e3b0-be22-5bec-9a46-2228d96cbfac}" id="{3f4c728a-2c22-5b18-ba56-14220648a53f}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" to="{f6a95fcc-e8e7-5610-a9db-809fa8b3d65b}"/>
+  <edge from="{5c581e41-8044-5254-a58c-8c87e8d658cc}" id="{43024cca-1ee4-5e06-b944-7bc1fede89fb}" partId="{073f4028-798a-c377-e111-34aca1012290}" to="{5fbce542-9954-5f62-a8a3-7f5bb7e3663d}"/>
+  <edge from="{05a8f6d4-b6ad-54b0-b576-e21bfbe96ad6}" id="{43f41ff7-765f-5d63-b24e-fb775c34386a}" partId="{5b4950fd-9f3f-9c02-8ea2-7e8f2465f8d4}" to="{35a74839-3a14-5929-84e6-4359d429c35e}"/>
+  <edge from="{90e47ee8-d060-55d7-9344-96497d307f22}" id="{44292ddc-791f-5769-9a23-1b72ca529146}" partId="{14394b15-3275-eba0-0c43-68dffa480ae8}" to="{e6d81134-3d24-5154-993d-dce3ce7c2972}"/>
+  <edge from="{8fdba168-608d-586c-af1d-60aa665162dc}" id="{4665d3fc-7b0e-56c7-9c5e-02562277c149}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" to="{c14c3d4b-e7d0-55ec-b289-6832a2312591}"/>
+  <edge from="{54590cc6-f465-5f92-ab1d-c7b2edb0c238}" id="{4900ae9d-7939-5811-ad9b-a04aaa2a4f1a}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" to="{5a1ab106-d8bb-5f2c-bc1d-05453975d8ec}"/>
+  <edge from="{5c8c98a8-2540-57a2-b11a-140d9393e9bd}" id="{4a2c7dbf-ff22-57af-bc35-480834a9c14d}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" to="{66592d17-62a4-5293-bb07-040244b17509}"/>
+  <edge from="{bdfc9e83-e712-5e73-994d-678baf7a613f}" id="{4c5481e5-3ebd-55a5-819b-213f148eee46}" partId="{25ec13e6-82c1-3876-9823-804a53c6f81d}" to="{f20ebe8d-926e-5462-874c-14ce25bdbef5}"/>
+  <edge from="{375b12ca-ded6-502b-ab8e-af14a716c908}" id="{4e365ea2-cbd7-5fa4-ad8e-55133f4c6e59}" partId="{3e0a42d1-1882-0844-8c53-d3e071690694}" to="{9bd3a0e5-2dbe-55da-b1f6-69f6dbe25525}"/>
+  <edge from="{35a74839-3a14-5929-84e6-4359d429c35e}" id="{4e6a4386-5b1d-5513-8738-ca6deff7901e}" partId="{5b4950fd-9f3f-9c02-8ea2-7e8f2465f8d4}" to="{725c55d9-7037-58b8-9340-ad40632a9fd8}"/>
+  <edge from="{accab36e-55b4-5443-9b55-f01a8c7ed5de}" id="{4e800873-7040-5fed-a695-4b6eee57ba76}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" to="{c2b8668b-b70d-5845-b7fd-d4507d3c0d3b}"/>
+  <edge from="{178d8c6f-fcf7-566e-8466-c7353cdcb8a2}" id="{508705dc-7f19-5732-814f-82e6f2cf72ec}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" to="{69bcb9bd-6d33-575b-87b2-555ccb6196fb}"/>
+  <edge from="{e2a75750-dd7d-54aa-9cdb-67af9dc2b439}" id="{5114d472-2d50-5820-8673-ad2a6840618b}" partId="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" to="{fbab8ba1-e1f3-53fd-aac6-35bf82bf80b0}"/>
+  <edge from="{6b15b078-b424-5687-8cfa-e50a917895f0}" id="{547f6524-e86d-5d39-87e2-b7209565ff6d}" partId="{38579cbd-9e95-e9a1-1fba-07d92aace3e6}" to="{b9213e36-6276-58fc-b486-119705f24cf3}"/>
+  <edge from="{823ddc1a-b026-54a3-ad65-3b1ae0825a95}" id="{5728fcd4-d14a-5cb9-8e3f-01f39ed4a8a8}" partId="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" to="{e2a75750-dd7d-54aa-9cdb-67af9dc2b439}"/>
+  <edge from="{96fbc118-2d08-5c4c-893e-e4403b49e6f6}" id="{580c4e80-285e-504f-916f-bb81c7671f50}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" to="{a868c91d-5cc5-5345-8ea2-34801cfe5659}"/>
+  <edge from="{f761402c-2d63-5101-a1c6-0313589e0af5}" id="{595485ea-b3af-5eca-b74b-6f4f81209f85}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" to="{fff50b87-8844-541b-9193-6fc1db73b8b4}"/>
+  <edge from="{b40041c7-9064-59b1-b558-3db30864acdd}" id="{5c2f44f2-4315-5dca-9bde-c03df55a804e}" partId="{25ec13e6-82c1-3876-9823-804a53c6f81d}" to="{bdfc9e83-e712-5e73-994d-678baf7a613f}"/>
+  <edge from="{cbc2f374-7436-5a46-9e13-5f93c40ff533}" id="{5c550ff1-511b-5cca-a87d-3c42a0679017}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" to="{fd2ab43d-71fd-5c84-91f4-395c2aa68d26}"/>
+  <edge from="{69bcb9bd-6d33-575b-87b2-555ccb6196fb}" id="{5d5cfacf-c484-52ad-9265-17725301d97c}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" to="{84df346e-9a94-5a98-bdf7-522557a7dc2c}"/>
+  <edge from="{bc035270-47d3-5c96-aff0-0e8112147120}" id="{5d8049c3-0078-577d-82ef-fdac4f47e770}" partId="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" to="{e0ae5689-6cc8-5bcd-8487-a510852035ce}"/>
+  <edge from="{16a895e1-093a-5d4c-985c-7048b09aaa7a}" id="{612c6c84-b488-5c73-8553-f9f86a3cde9c}" partId="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" to="{4b2eea84-082a-5218-b388-72ad1d6b0960}"/>
+  <edge from="{7b5f53b4-cf19-53ec-83c5-c0b3863b4ddb}" id="{624870dc-e48d-5dbb-9a3d-08ff505863c3}" partId="{16f4445c-0eae-e6c9-0d21-a39eeba69c13}" to="{f5842274-0731-546d-903f-9eeca101c0f5}"/>
+  <edge from="{ede9df6f-3ca5-5731-9f99-bce92504af51}" id="{62afba06-2428-5db1-9a0b-c00cd261ce5b}" partId="{38579cbd-9e95-e9a1-1fba-07d92aace3e6}" to="{fb8433f5-adc5-5907-84d0-cf8740381b39}"/>
+  <edge from="{7dd31edf-100d-56d7-9387-9d42f9bc156c}" id="{6363a71a-0be8-55c3-93d8-bdd34c2a384a}" partId="{bfe8a400-7e70-882c-9024-e6cab1b32a40}" to="{a033e33a-b165-51f7-8440-a9d3bd9c43ed}"/>
+  <edge from="{95b82169-5eae-5f31-a762-3a187f8fa603}" id="{65a88c3e-4660-5834-b103-269fe211fb01}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" to="{96fbc118-2d08-5c4c-893e-e4403b49e6f6}"/>
+  <edge from="{60d5e4c4-b44d-5f94-a8e3-ee99762b7985}" id="{685630ab-1293-5380-bb9d-2e8e97821046}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" to="{6e2bb705-8419-593e-8f95-af57f25c9458}"/>
+  <edge from="{1d8e1fdd-f75f-5131-8ef3-d37e20a393f7}" id="{6a5dfa76-574a-528d-8eb8-97685ff845dc}" partId="{7900269d-bfb1-9afe-4284-7587a578ebe1}" to="{761e5b1a-aa81-545d-9460-d1494a2aaaf2}"/>
+  <edge from="{356c838d-2343-5436-a518-513edf4e91cb}" id="{6a8ba317-1e86-52c1-9b9a-472d2f90a936}" partId="{a9fba2a8-db73-cc3c-99fa-e83c4c933421}" to="{bd60b668-8b4b-53ad-9c52-0341f2c253cb}"/>
+  <edge from="{64bbd4d4-2fab-5074-a466-d9cf8c8d299d}" id="{6c0881d9-ef1d-5ed8-af15-4142cdab38a4}" partId="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" to="{8fb6769c-6d31-5d22-ad6a-9264ca8226e8}"/>
+  <edge from="{857dc561-b34f-51e5-8b81-9a3bc85fdc1f}" id="{6e25d08a-862b-566f-b44a-3986a9a3bf93}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" to="{a35ca963-a805-52dd-826b-78e96c5e11f0}"/>
+  <edge from="{70bb5031-b247-500e-a6b8-fbd0debb3937}" id="{71876f25-1ebf-57e9-9ec6-f70bd81811fb}" partId="{bfe8a400-7e70-882c-9024-e6cab1b32a40}" to="{7dd31edf-100d-56d7-9387-9d42f9bc156c}"/>
+  <edge from="{4a7815a7-e4da-5255-a643-7cbcb80b0ffb}" id="{7486bcf6-b2cd-507f-82e2-5abdd09a175c}" partId="{25ec13e6-82c1-3876-9823-804a53c6f81d}" to="{b40041c7-9064-59b1-b558-3db30864acdd}"/>
+  <edge from="{e6d81134-3d24-5154-993d-dce3ce7c2972}" id="{752598df-6e97-5d3d-b3b4-9ff2f3788443}" partId="{14394b15-3275-eba0-0c43-68dffa480ae8}" to="{f1332932-4c03-5748-aa6d-c70da8381953}"/>
+  <edge from="{57250120-8238-566b-952d-eeb14ec2e466}" id="{7e988211-abb7-5d14-bc3d-6fba7a3cdbe9}" partId="{636e1caa-220a-339d-878b-1f4b8b7ad5ab}" to="{ba3220a9-068e-53b3-9071-fefb6ddeca38}"/>
+  <edge from="{ae3a8d9b-f181-554f-acb6-5ae5e341934e}" id="{7f4e35c3-dbc5-5b28-b21b-b9471f88fef3}" partId="{f35c0072-3ca2-5690-7872-ce9f6175bec4}" to="{ee76d83f-cc7a-58af-aa6f-dfba1c14a5af}"/>
+  <edge from="{7840afb1-0539-5239-8bb4-67a04e9e83db}" id="{7ffbb74b-4823-5bbb-b4a8-d7724829f8f7}" partId="{4dec34a2-6a88-357a-91b0-1bbe16000224}" to="{b4fdaf9b-5893-58a1-b4b9-5b3a6b895c08}"/>
+  <edge from="{2b0dfd98-d71c-585d-8e20-667e0dcd2db0}" id="{858d73dd-3a2b-5891-9e36-d7f859495511}" partId="{d883a653-fa9e-f9e8-42b9-8f8f3bca5ec5}" to="{ae7d8183-0e4c-5edc-b64e-06f64cd08cdf}"/>
+  <edge from="{4b57f71d-00d0-5e2f-8ac2-61e07d15a60e}" id="{86011571-4590-5eb4-adb2-a97af73e0c24}" partId="{4dec34a2-6a88-357a-91b0-1bbe16000224}" to="{7840afb1-0539-5239-8bb4-67a04e9e83db}"/>
+  <edge from="{35b90706-c567-5c85-aa26-bddd51814af6}" id="{86087719-66fa-59a0-b964-70e374dad30c}" partId="{f0086145-66c9-4e25-e820-b5aab978dfac}" to="{4ce80ab1-5c94-5742-8a4a-0f711ec93345}"/>
+  <edge from="{6fe8d412-13a0-5485-b30e-59312ccf9ca1}" id="{870c4f38-e6e2-5c47-8464-1d2286f03488}" partId="{14394b15-3275-eba0-0c43-68dffa480ae8}" to="{90e47ee8-d060-55d7-9344-96497d307f22}"/>
+  <edge from="{273db18b-dfeb-5743-bd20-46a94be801cd}" id="{8871acac-a93f-515b-99b1-a93d73f5b826}" partId="{f0fe2ed9-c68e-2dfa-f20f-e579fb016175}" to="{31bf4a43-3718-509f-adae-fbc258029d0b}"/>
+  <edge from="{963ef7c4-edd4-5269-b74e-6b527e5dd472}" id="{893fa372-509d-53dd-94c5-c5e36508ab07}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" to="{98d3ef6f-c3ad-555e-85da-dae1076680dd}"/>
+  <edge from="{8fb6769c-6d31-5d22-ad6a-9264ca8226e8}" id="{8aede473-4654-5682-8bc3-c5a06575ac46}" partId="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" to="{c73b095e-7e75-51cd-9bfa-4ac0dc1b78df}"/>
+  <edge from="{c73b095e-7e75-51cd-9bfa-4ac0dc1b78df}" id="{8f671db0-8cf2-5c40-bc27-46962da7d758}" partId="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" to="{cff2fe57-a33a-5a70-b197-c720d2f4f1d4}"/>
+  <edge from="{8092a0ff-7ce1-5c9d-91d2-5978f5444563}" id="{90982879-16d2-5c89-bd6a-3528384ad00b}" partId="{824d1289-c7c3-bb98-a8d3-dfd5a4cdb60c}" to="{96439fb4-4f6f-558f-9fe0-947e9c935a8a}"/>
+  <edge from="{8fed2e0e-9c2d-55c1-bc2f-d3639e827b3a}" id="{90df90c9-816d-530d-95e8-01dfae6e5736}" partId="{a9143bad-c768-f779-c6f2-d0759262358b}" to="{fdadca6e-965c-530d-9c45-485e81089e4d}"/>
+  <edge from="{c2b8668b-b70d-5845-b7fd-d4507d3c0d3b}" id="{92aa874c-f926-5693-9664-f501ae12cd96}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" to="{d1c1e3b0-be22-5bec-9a46-2228d96cbfac}"/>
+  <edge from="{bd60b668-8b4b-53ad-9c52-0341f2c253cb}" id="{93e130d3-6d12-5698-b8ce-4f7d06a3deab}" partId="{a9fba2a8-db73-cc3c-99fa-e83c4c933421}" to="{c6b9c816-4075-5bc4-8f5c-12a115579bfc}"/>
+  <edge from="{2ce81734-3dff-55af-b4d6-0a0afcceb299}" id="{969d1d35-dce5-584d-919c-6d663b1f852b}" partId="{db19dc00-df17-f479-956d-1fb82b75e722}" to="{c6e79869-723e-56f6-b082-ba5f45eb403e}"/>
+  <edge from="{4beeb949-5c47-5d79-9aff-2d67fa22b512}" id="{97d1bf96-9c31-560b-a536-f85c5a29c62b}" partId="{ca566b16-8b53-e558-6223-d9995130a0f8}" to="{5e63c78d-bd27-5dc8-9f14-46607185d25a}"/>
+  <edge from="{c6e79869-723e-56f6-b082-ba5f45eb403e}" id="{9a43e326-c8d8-510b-ad54-13acd0f901fb}" partId="{db19dc00-df17-f479-956d-1fb82b75e722}" to="{e44a83a0-d885-5f1c-9a57-bdb1c3a71338}"/>
+  <edge from="{2572731e-e192-5ebc-8774-b209ca281d99}" id="{9cb76e72-5f6f-554b-a510-bdd105cbe194}" partId="{1c21dfbe-12d5-37c9-884f-809c5ceaad75}" to="{c30b9297-f21f-5f37-9117-96d94ddeadc1}"/>
+  <edge from="{c14c3d4b-e7d0-55ec-b289-6832a2312591}" id="{9e49c524-0f1c-59ee-ba0e-6462f665db7b}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" to="{c7dbf885-2d01-5436-8375-6a3a791333b2}"/>
+  <edge from="{471e4cc0-65f5-5f1d-bce5-8bfad814d0cd}" id="{9f71e9db-8c02-5605-b415-a6e34d8f7dce}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" to="{60d5e4c4-b44d-5f94-a8e3-ee99762b7985}"/>
+  <edge from="{248dd954-ccea-559a-be55-f89c62f680fd}" id="{a1411840-bf40-5bb3-a206-2cfd6ba3c614}" partId="{3e0a42d1-1882-0844-8c53-d3e071690694}" to="{375b12ca-ded6-502b-ab8e-af14a716c908}"/>
+  <edge from="{4a3e8d3d-bf31-5254-9180-3b17cb195503}" id="{a2440d38-ad05-5ba8-b038-9f3116f466e5}" partId="{3c792666-f4a7-226b-6275-08785b232258}" to="{aa2f4f5e-c39a-51f1-9782-163770012249}"/>
+  <edge from="{a93d5371-4e64-570f-af3a-354fdccc5de2}" id="{a464b89f-0b5a-58b3-b6d4-64e60cf5f9c6}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" to="{c58b6985-c862-5b68-a9c9-7557b60c8757}"/>
+  <edge from="{5fbce542-9954-5f62-a8a3-7f5bb7e3663d}" id="{a552c7a5-1c25-550b-81de-27c55f079dfe}" partId="{073f4028-798a-c377-e111-34aca1012290}" to="{7b54c42a-9a3c-557e-acdb-559034818303}"/>
+  <edge from="{1c06a1fc-d218-567d-a046-3f8dab041815}" id="{a7bbcc94-2d38-50e0-90d1-760fae494f40}" partId="{16f4445c-0eae-e6c9-0d21-a39eeba69c13}" to="{35e6fc58-da4a-5782-82f3-49c8ff2a7fef}"/>
+  <edge from="{03416793-fdbb-5db0-8669-74cbf02c63e0}" id="{a83dbf90-f1f9-59f9-a5b9-f05194e68717}" partId="{f411595e-5b43-e4b3-9158-13384e06544a}" to="{729f2a87-49f5-5eb8-a440-e6b41ccf1046}"/>
+  <edge from="{74d7e86c-a784-5d9a-883d-0a5f9307a32f}" id="{a84baf75-6b95-545e-9e9e-4d9e6a90ffea}" partId="{d639496a-161f-c7a7-9297-ec5dba116153}" to="{b7b0188e-d994-5b41-bcc9-ca78d571c64d}"/>
+  <edge from="{4efacad3-8c84-5059-8eef-7f9f5ce47149}" id="{abc9b048-0a63-578d-80ee-460b9f1548c3}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" to="{6bcad97c-4a2c-5270-998f-47c5ed5a55ce}"/>
+  <edge from="{0a2730bf-9975-53e9-9392-0dca7c379cbb}" id="{adaf803f-738e-5046-991d-719a6f897920}" partId="{785f73fc-c102-797d-7c7d-3a103b74229f}" to="{49333e6a-1e05-5f40-9475-9c9988a153cc}"/>
+  <edge from="{ae7d8183-0e4c-5edc-b64e-06f64cd08cdf}" id="{af2586c3-dbe8-594f-bb82-506b308d5a66}" partId="{d883a653-fa9e-f9e8-42b9-8f8f3bca5ec5}" to="{c3b8ccfb-efec-5f45-8513-aa1532b556b5}"/>
+  <edge from="{b8379493-ad5e-50de-89d3-4bb7ec57ff05}" id="{b1dfbfc8-8216-5304-a0b8-f088de6c20b4}" partId="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" to="{bc035270-47d3-5c96-aff0-0e8112147120}"/>
+  <edge from="{fff50b87-8844-541b-9193-6fc1db73b8b4}" id="{b1e1567d-1be8-55d2-b186-04b84e922157}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" to="{12636ce5-e544-5753-a959-7c77c18e72b5}"/>
+  <edge from="{f2540114-c8d4-52bd-b4fb-94300bf9eead}" id="{b3c91ece-0893-5cc2-bb83-88ea36928045}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" to="{100bc5d2-2b68-551a-a74b-7c719d89e789}"/>
+  <edge from="{5969ea32-27b8-5623-821a-7886e552e9ab}" id="{b5a7dc5b-e5bc-5cc9-8f3c-4a01b3852239}" partId="{27e13708-921e-f3e3-c1e0-dab0bf244079}" to="{dc2f4ecb-6643-5e37-b1c2-db1340401501}"/>
+  <edge from="{aa8f4c03-f5f4-5b16-b142-4267c6ca4660}" id="{b6efc3c0-901b-5419-b988-f6811ef9ee20}" partId="{3eff7761-e7fd-5777-6d6e-a98d0f089759}" to="{da0e3a9c-a5a8-54c7-b6b2-74de50b63dfe}"/>
+  <edge from="{12636ce5-e544-5753-a959-7c77c18e72b5}" id="{ba60892d-79d7-514a-8c89-ab0741e87586}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" to="{4b78a80e-e401-5d2f-bd09-21cce670d174}"/>
+  <edge from="{061b8176-a01d-5f64-bf7a-ec1b2ff305dd}" id="{bc2e5657-f688-5e07-b612-76a0b7a20d20}" partId="{7900269d-bfb1-9afe-4284-7587a578ebe1}" to="{1d8e1fdd-f75f-5131-8ef3-d37e20a393f7}"/>
+  <edge from="{4ffaa072-9e40-5d6b-8307-27fe78480266}" id="{beadb158-3616-5a92-af33-c5dd2c00a40a}" partId="{f0fe2ed9-c68e-2dfa-f20f-e579fb016175}" to="{f9834bcc-b63f-52c9-ac33-72d2de75dd0f}"/>
+  <edge from="{f0f2dd40-8e5b-5be0-b264-15a01b6031fe}" id="{c323b5c0-2057-5c4c-95bf-9baef81848bf}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" to="{f2540114-c8d4-52bd-b4fb-94300bf9eead}"/>
+  <edge from="{f1f07cac-76ae-51fd-9fe2-c85b4d85adfc}" id="{c39db6c7-f737-5b3d-89aa-f46c2620e21a}" partId="{0a4a46e5-a046-e4dc-d39d-4acbdf68608f}" to="{f5e3943d-028a-5e5c-a996-8c721b5b0df1}"/>
+  <edge from="{c5fbe585-2e79-590f-87a6-31c9fa371f31}" id="{c462873d-eac1-5de7-85a5-cf240c0f945c}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" to="{cbc2f374-7436-5a46-9e13-5f93c40ff533}"/>
+  <edge from="{c30b9297-f21f-5f37-9117-96d94ddeadc1}" id="{c4a03d03-3bfb-5615-aac8-5665cb6eb78c}" partId="{1c21dfbe-12d5-37c9-884f-809c5ceaad75}" to="{f09a03a2-33b4-5cad-b48a-0bdaab009693}"/>
+  <edge from="{100bc5d2-2b68-551a-a74b-7c719d89e789}" id="{c597b2ed-eccc-5da8-9e4e-fe313c4caaff}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" to="{3842e07c-5c60-5304-8887-73100230fd44}"/>
+  <edge from="{cbe49d1c-cf79-56af-ace2-6c716b0ea85a}" id="{c5b82a25-a67a-56d7-91fe-18e8ffc64c3c}" partId="{0a4a46e5-a046-e4dc-d39d-4acbdf68608f}" to="{f1f07cac-76ae-51fd-9fe2-c85b4d85adfc}"/>
+  <edge from="{0b6dc3e8-b480-5a75-b667-832fb1e09100}" id="{c68fb01d-24e5-5206-a3bb-44a7ef9c3484}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" to="{178d8c6f-fcf7-566e-8466-c7353cdcb8a2}"/>
+  <edge from="{ba3220a9-068e-53b3-9071-fefb6ddeca38}" id="{c80b4646-c25a-5ddd-b607-de33cfdb2a44}" partId="{636e1caa-220a-339d-878b-1f4b8b7ad5ab}" to="{f282e59f-45ff-5ade-8c5a-9cd6def62530}"/>
+  <edge from="{31bf4a43-3718-509f-adae-fbc258029d0b}" id="{c9cededd-8a06-5aa9-9c44-ee0f4829ab98}" partId="{f0fe2ed9-c68e-2dfa-f20f-e579fb016175}" to="{4ffaa072-9e40-5d6b-8307-27fe78480266}"/>
+  <edge from="{04fc3842-76e7-5525-ae95-4c5113302a96}" id="{cb05c1c8-b085-57fb-8601-323d2d4459e6}" partId="{5b4950fd-9f3f-9c02-8ea2-7e8f2465f8d4}" to="{05a8f6d4-b6ad-54b0-b576-e21bfbe96ad6}"/>
+  <edge from="{a0c84a53-1c9f-59a7-88ba-4033d1e8e79d}" id="{cc99238c-4edc-55f7-a70a-8469fafbf884}" partId="{e3f3ee59-d543-8cf3-128a-2f69a9b46a3e}" to="{c8399412-62ec-5ccb-af80-b2e54a8a0294}"/>
+  <edge from="{729f2a87-49f5-5eb8-a440-e6b41ccf1046}" id="{ccdec5e9-0776-52ea-8271-c4f9de8be582}" partId="{f411595e-5b43-e4b3-9158-13384e06544a}" to="{8b533925-5e29-5e63-95af-43daee433b90}"/>
+  <edge from="{3c81d367-4cdc-569e-95eb-cf87e61622a8}" id="{cce908a5-508c-5a27-9bb5-4ab45d81e44b}" partId="{4d087c04-3e8e-9de7-527c-42d7c80cc006}" to="{fe84c1ee-4bc9-5a9b-b344-a8b8f784c974}"/>
+  <edge from="{01fa4aa7-17f8-591a-b0f3-02befeb41233}" id="{cd194e80-5415-5a82-be6f-4880aa0a5223}" partId="{3c792666-f4a7-226b-6275-08785b232258}" to="{387a7ef0-2724-5cc0-8d56-76f4f94daf66}"/>
+  <edge from="{84df346e-9a94-5a98-bdf7-522557a7dc2c}" id="{cfd2abba-08fd-5632-8a38-68bdacccf099}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" to="{857dc561-b34f-51e5-8b81-9a3bc85fdc1f}"/>
+  <edge from="{362a70fc-7d54-5b22-8a6e-46efded36793}" id="{cfe7b3ea-d4cd-5179-9639-15e78ec46ecf}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" to="{54590cc6-f465-5f92-ab1d-c7b2edb0c238}"/>
+  <edge from="{fd2ab43d-71fd-5c84-91f4-395c2aa68d26}" id="{d04d05ad-070c-5a69-9275-d59d11b3d80e}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" to="{0b6dc3e8-b480-5a75-b667-832fb1e09100}"/>
+  <edge from="{72bc785a-d3a0-5236-8eab-540dde8855fd}" id="{d314a19c-ef22-5c8e-9def-f32807e66985}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" to="{9a6fe709-b245-57c8-a31d-65b222760af8}"/>
+  <edge from="{4e5a576f-65cb-5b22-8393-e35f713e079e}" id="{d351a995-c959-506d-bd7e-3da91138bf6f}" partId="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" to="{985d8442-db4f-5f58-b4d4-dd451d585fd6}"/>
+  <edge from="{8dbe7d65-fafa-57fd-a505-5cd60e5d1040}" id="{d37fa316-e0a2-5bb5-a40d-4efac0cea7b2}" partId="{af8b5be5-f38d-831c-9858-b183825eaa0f}" to="{d16b86c3-5fb3-5d8e-ab17-68e4e3ec1659}"/>
+  <edge from="{3551883e-9325-5ae8-abd8-366b58dd4774}" id="{d4021821-e58f-5528-91c2-ba792ed07a9c}" partId="{f4a8a4e2-fa73-c629-5210-068b5f91cebf}" to="{919f1161-e54c-5202-95be-0fbedf85dd8c}"/>
+  <edge from="{5d94aa9d-6611-521b-a90e-9f4b2c80fa6c}" id="{d5fb5b4b-9a4d-50b9-afb2-20f0e9b572e2}" partId="{0a4a46e5-a046-e4dc-d39d-4acbdf68608f}" to="{b13b9c9f-f48e-5480-9729-7bc92c608282}"/>
+  <edge from="{8b533925-5e29-5e63-95af-43daee433b90}" id="{d8328a34-e0a2-5232-b7a1-59c400d25723}" partId="{f411595e-5b43-e4b3-9158-13384e06544a}" to="{9fc7e76b-cf2b-523d-9df6-efe567a50801}"/>
+  <edge from="{0cbd90c3-8772-5805-817d-d6b5df59a031}" id="{d94bcf6d-afe2-5bbe-a7ae-16dd6de8636e}" partId="{3eff7761-e7fd-5777-6d6e-a98d0f089759}" to="{3ee420cc-cd27-51b1-a5b2-913195af48b7}"/>
+  <edge from="{85417d1e-316b-53e4-b4ff-212fc948b77e}" id="{da1d6f79-5113-532f-8ee3-efd238ee6bc5}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" to="{963ef7c4-edd4-5269-b74e-6b527e5dd472}"/>
+  <edge from="{1b5366e9-5abf-5615-acf8-1fa7f737b0d2}" id="{da3cc471-9163-583a-a8dc-fdf767198ff5}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" to="{2044aa61-707b-5d67-a8c3-bc45458a62ec}"/>
+  <edge from="{b13b9c9f-f48e-5480-9729-7bc92c608282}" id="{db9feee9-d90b-52ef-837d-932cb99bb22e}" partId="{0a4a46e5-a046-e4dc-d39d-4acbdf68608f}" to="{cbe49d1c-cf79-56af-ace2-6c716b0ea85a}"/>
+  <edge from="{af883dcb-3394-5fab-8933-d0b450494e4f}" id="{dbfc745b-0bf0-5bc9-b4cd-2cac0bd6507c}" partId="{a084c641-128a-96be-eac3-f9cb28767712}" to="{c5fbe585-2e79-590f-87a6-31c9fa371f31}"/>
+  <edge from="{985d8442-db4f-5f58-b4d4-dd451d585fd6}" id="{ddccce2e-219b-5a51-888f-d051509d0d97}" partId="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" to="{b20c8754-29af-52f6-ae2b-f145606734c7}"/>
+  <edge from="{50bf564a-5fd4-500e-8181-d09deac1b7c1}" id="{df1bfaec-fcff-56a9-8a03-3813d2ed1c2e}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" to="{5c8c98a8-2540-57a2-b11a-140d9393e9bd}"/>
+  <edge from="{0942179f-bb66-576a-b840-0e92e65cc39b}" id="{e0b4b737-8b99-51e0-a261-b0a0b5e4d94c}" partId="{f0edc2f7-d50d-e26d-2da1-04b23531942c}" to="{69a863d3-307a-53e4-be8c-30b44cdce330}"/>
+  <edge from="{6f9eb589-53ba-5649-bb26-797d200df3ce}" id="{e0c70833-4ffd-5b9c-b121-913a98d32ca7}" partId="{824d1289-c7c3-bb98-a8d3-dfd5a4cdb60c}" to="{8092a0ff-7ce1-5c9d-91d2-5978f5444563}"/>
+  <edge from="{bccef3e0-664c-57db-8631-f3a0703edd68}" id="{e1075dce-3e8d-52e0-9ef9-781823e179a9}" partId="{5098eec6-f928-9ad7-bdac-540a498cc812}" to="{d7006f3f-4dae-5ee8-a7e2-3140eef322bf}"/>
+  <edge from="{3842e07c-5c60-5304-8887-73100230fd44}" id="{e1deb271-248a-5a0a-a52c-a23572880a87}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" to="{50bf564a-5fd4-500e-8181-d09deac1b7c1}"/>
+  <edge from="{49333e6a-1e05-5f40-9475-9c9988a153cc}" id="{e21088be-fb52-59d0-85f4-49ac1ea58eb3}" partId="{785f73fc-c102-797d-7c7d-3a103b74229f}" to="{5a8a3889-ef65-5d6b-a0ec-b7a2a9b54700}"/>
+  <edge from="{67c91dde-dc72-518f-9f05-3e81bfc6964c}" id="{e22c17cb-f499-5312-b829-79696c5c9a32}" partId="{d639496a-161f-c7a7-9297-ec5dba116153}" to="{74d7e86c-a784-5d9a-883d-0a5f9307a32f}"/>
+  <edge from="{3f55e8cc-43c9-50da-a038-29f358a68e01}" id="{e2eda2c2-232e-55a6-a3ba-c322e9c3face}" partId="{3c792666-f4a7-226b-6275-08785b232258}" to="{4a3e8d3d-bf31-5254-9180-3b17cb195503}"/>
+  <edge from="{387a7ef0-2724-5cc0-8d56-76f4f94daf66}" id="{e643528e-7062-5618-9db1-eb7c79f4d5dc}" partId="{3c792666-f4a7-226b-6275-08785b232258}" to="{3f55e8cc-43c9-50da-a038-29f358a68e01}"/>
+  <edge from="{2044aa61-707b-5d67-a8c3-bc45458a62ec}" id="{e86fd736-6f1f-54cb-b4e9-197270e62a19}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" to="{27cbb1b6-c922-5db0-911e-9469fd56ca73}"/>
+  <edge from="{4b2eea84-082a-5218-b388-72ad1d6b0960}" id="{ea8f3baf-e0bc-54f2-bd98-9ca078fa9e7c}" partId="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" to="{65f22ec8-9b4b-54b0-a01d-dbed7215aef6}"/>
+  <edge from="{41e8a07f-b66a-5dae-af79-84a3d45ad0cb}" id="{ed1e9627-207f-53ae-a967-ec5584fda8c1}" partId="{824d1289-c7c3-bb98-a8d3-dfd5a4cdb60c}" to="{6f9eb589-53ba-5649-bb26-797d200df3ce}"/>
+  <edge from="{4b78a80e-e401-5d2f-bd09-21cce670d174}" id="{ef0013b8-ecec-52e1-8146-8aa0eade8b07}" partId="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" to="{4efacad3-8c84-5059-8eef-7f9f5ce47149}"/>
+  <edge from="{b20c8754-29af-52f6-ae2b-f145606734c7}" id="{ef13be65-028b-5237-9e93-36baa26913cf}" partId="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" to="{b5577672-e151-5195-9848-0beebf8cb291}"/>
+  <edge from="{31c85b5b-3ae1-5a42-b23a-214f3a785776}" id="{f02bafbc-7898-5903-8f3b-6babe304f36e}" partId="{19d8516d-894d-387b-8f2a-22e655c1790c}" to="{471e4cc0-65f5-5f1d-bce5-8bfad814d0cd}"/>
+  <edge from="{ceeb198c-f4c3-5198-961b-85a3e2636797}" id="{f0915a70-254b-523d-b203-02ad5bb3de0d}" partId="{2c130f33-419b-2e5c-a88a-95baabe132fc}" to="{f0f2dd40-8e5b-5be0-b264-15a01b6031fe}"/>
+  <edge from="{334d70f8-041c-5759-9783-ded124af5aa0}" id="{f32c6656-b369-5248-a9b1-89f7d185029c}" partId="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" to="{4e5a576f-65cb-5b22-8393-e35f713e079e}"/>
+  <edge from="{b9213e36-6276-58fc-b486-119705f24cf3}" id="{f9964b13-4690-5718-b73d-5de3d9e91e6f}" partId="{38579cbd-9e95-e9a1-1fba-07d92aace3e6}" to="{ede9df6f-3ca5-5731-9f99-bce92504af51}"/>
+  <edge from="{c7dbf885-2d01-5436-8375-6a3a791333b2}" id="{f99ef505-5382-573c-aa75-ccc6024075c5}" partId="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" to="{ff1cde0f-cecc-5acc-9f83-2ccde630886d}"/>
+  <edge from="{3ee420cc-cd27-51b1-a5b2-913195af48b7}" id="{ff199d8d-74c2-5fee-887e-4727f9db3af3}" partId="{3eff7761-e7fd-5777-6d6e-a98d0f089759}" to="{aa8f4c03-f5f4-5b16-b142-4267c6ca4660}"/>
+ </edges>
+ <parts>
+  <part chamfered="false" disabled="false" id="{073f4028-798a-c377-e111-34aca1012290}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" deformThickness="0.550000" disabled="false" id="{0a4a46e5-a046-e4dc-d39d-4acbdf68608f}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.220000" disabled="false" id="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" deformThickness="0.400000" disabled="false" id="{14394b15-3275-eba0-0c43-68dffa480ae8}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.450000" disabled="false" id="{16f4445c-0eae-e6c9-0d21-a39eeba69c13}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{19d8516d-894d-387b-8f2a-22e655c1790c}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" deformThickness="0.550000" disabled="false" id="{1c21dfbe-12d5-37c9-884f-809c5ceaad75}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.240000" disabled="false" id="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{25ec13e6-82c1-3876-9823-804a53c6f81d}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{27e13708-921e-f3e3-c1e0-dab0bf244079}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{2c130f33-419b-2e5c-a88a-95baabe132fc}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{2d127223-aae1-794f-6911-0dee81cfed3a}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{30970175-8c4f-cf67-24fd-e88aee8522f5}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.180000" disabled="false" id="{38579cbd-9e95-e9a1-1fba-07d92aace3e6}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{3c792666-f4a7-226b-6275-08785b232258}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformWidth="0.600000" disabled="false" id="{3e0a42d1-1882-0844-8c53-d3e071690694}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.300000" disabled="false" id="{3eff7761-e7fd-5777-6d6e-a98d0f089759}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{4a1fdaa2-1d40-a56a-baf0-b834d5c2a9e5}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{4d087c04-3e8e-9de7-527c-42d7c80cc006}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{4dec34a2-6a88-357a-91b0-1bbe16000224}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" deformThickness="0.500000" disabled="false" id="{5098eec6-f928-9ad7-bdac-540a498cc812}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{58d82a01-86b6-457d-5e44-03a41a2fcff3}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" deformThickness="0.940000" disabled="false" id="{5b4950fd-9f3f-9c02-8ea2-7e8f2465f8d4}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" deformWidth="0.500000" disabled="false" id="{636e1caa-220a-339d-878b-1f4b8b7ad5ab}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{64caaf52-b827-40fc-fe22-e9657484dfc4}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{6a947b5d-a27c-8153-af87-43d490f6531f}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{71d11e05-6ccc-1faa-329c-a915d5ebf2c2}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{77c99ab5-ad79-7482-d434-a75fbd94ab2a}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.720000" disabled="false" id="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" deformThickness="0.350000" disabled="false" id="{785f73fc-c102-797d-7c7d-3a103b74229f}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.880000" disabled="false" id="{7900269d-bfb1-9afe-4284-7587a578ebe1}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.220000" disabled="false" id="{824d1289-c7c3-bb98-a8d3-dfd5a4cdb60c}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{a084c641-128a-96be-eac3-f9cb28767712}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{a9143bad-c768-f779-c6f2-d0759262358b}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.220000" disabled="false" id="{a9fba2a8-db73-cc3c-99fa-e83c4c933421}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{af8b5be5-f38d-831c-9858-b183825eaa0f}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{bd479fbc-09f4-6c09-4b21-78d0ae05f586}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.950000" disabled="false" id="{bfe8a400-7e70-882c-9024-e6cab1b32a40}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{c925d86a-df4f-b91c-a68a-19f39a29dba4}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.500000" disabled="false" id="{ca566b16-8b53-e558-6223-d9995130a0f8}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{d4dceb00-a82b-010b-74cb-f6ce6fb030f4}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" deformThickness="0.900000" disabled="false" id="{d639496a-161f-c7a7-9297-ec5dba116153}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{d883a653-fa9e-f9e8-42b9-8f8f3bca5ec5}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.400000" disabled="false" id="{db19dc00-df17-f479-956d-1fb82b75e722}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" disabled="false" id="{e0be901e-3590-eca2-346d-73e46a43072e}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{e3f3ee59-d543-8cf3-128a-2f69a9b46a3e}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.720000" disabled="false" id="{f0086145-66c9-4e25-e820-b5aab978dfac}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" deformThickness="0.200000" disabled="false" id="{f0edc2f7-d50d-e26d-2da1-04b23531942c}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformThickness="0.780000" disabled="false" id="{f0fe2ed9-c68e-2dfa-f20f-e579fb016175}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" disabled="false" id="{f20a77dd-c224-c4ec-2ce4-eb709d588c5f}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" deformThickness="0.400000" disabled="false" id="{f35c0072-3ca2-5690-7872-ce9f6175bec4}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+  <part chamfered="false" deformThickness="0.300000" disabled="false" id="{f411595e-5b43-e4b3-9158-13384e06544a}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="true"/>
+  <part chamfered="false" deformWidth="0.600000" disabled="false" id="{f4a8a4e2-fa73-c629-5210-068b5f91cebf}" locked="false" rounded="true" subdived="true" visible="true" xMirrored="false"/>
+ </parts>
+ <components>
+  <component color="#ffe9b99a" combineMode="Normal" expanded="false" id="{e4429f7d-e782-9271-7faa-6255aeac4df4}" linkData="{77e4975a-55ab-86bb-5a3a-b9154ce1ccd0}" linkDataType="partId" name="torso_skin" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffe9b99a" combineMode="Normal" expanded="false" id="{7362df47-3518-9d92-3db8-9279909cadeb}" linkData="{bfe8a400-7e70-882c-9024-e6cab1b32a40}" linkDataType="partId" name="head_skin" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffe9b99a" combineMode="Normal" expanded="false" id="{d49f9936-8707-b3ac-15a9-5ed55ffc2594}" linkData="{d8f05db6-e788-d43f-77b7-b172e3c306a5}" linkDataType="partId" name="arm_skin" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffe9b99a" combineMode="Normal" expanded="false" id="{a798306c-c8f9-8e9c-f3c4-8cd619632d0d}" linkData="{cdc8a8f6-364b-a96e-434b-a20f9abf35d4}" linkDataType="partId" name="leg_skin" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff15151d" combineMode="Uncombined" expanded="false" id="{78b17a4c-cfc4-62f5-b6f3-78b4a83b8c0c}" linkData="{5b4950fd-9f3f-9c02-8ea2-7e8f2465f8d4}" linkDataType="partId" name="hair_cap" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff15151d" combineMode="Uncombined" expanded="false" id="{bcae391c-b4b4-ca3f-3363-08b4c8b68bbb}" linkData="{d639496a-161f-c7a7-9297-ec5dba116153}" linkDataType="partId" name="hair_bun" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff15151d" combineMode="Uncombined" expanded="false" id="{9360e1bb-6ff7-c27e-ae45-c170ff8d3056}" linkData="{14394b15-3275-eba0-0c43-68dffa480ae8}" linkDataType="partId" name="bangs" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff15151d" combineMode="Uncombined" expanded="false" id="{96a1769a-9720-e3f9-3ca5-d65e85122f5a}" linkData="{4dec34a2-6a88-357a-91b0-1bbe16000224}" linkDataType="partId" name="bangs_center" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff252537" combineMode="Uncombined" expanded="false" id="{34b95fe2-4087-fcd7-4b50-f10b7e8c9c53}" linkData="{785f73fc-c102-797d-7c7d-3a103b74229f}" linkDataType="partId" name="bangs_side_hi" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff15151d" combineMode="Uncombined" expanded="false" id="{ebd67dd1-652f-22c7-a782-ea8a247282b6}" linkData="{0a4a46e5-a046-e4dc-d39d-4acbdf68608f}" linkDataType="partId" name="side_lock" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff252537" combineMode="Uncombined" expanded="false" id="{342f30a6-44b5-b8dc-b1b2-a0f4249ca9f6}" linkData="{16f4445c-0eae-e6c9-0d21-a39eeba69c13}" linkDataType="partId" name="side_lock_hi" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff15151d" combineMode="Uncombined" expanded="false" id="{c7e172b8-73ac-5622-2835-8492afada4ee}" linkData="{12ca8b3c-42ad-497c-6514-4d2589814fc2}" linkDataType="partId" name="back_hair" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff252537" combineMode="Uncombined" expanded="false" id="{8d6e31d7-55a4-bb2f-c202-320caa3e824b}" linkData="{db19dc00-df17-f479-956d-1fb82b75e722}" linkDataType="partId" name="back_hair_hi" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff86ccc3" combineMode="Uncombined" expanded="false" id="{aec8b90f-7c5e-518e-4aba-7b4afe116652}" linkData="{3eff7761-e7fd-5777-6d6e-a98d0f089759}" linkDataType="partId" name="back_hair_ribbon" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffcfe9dc" combineMode="Uncombined" expanded="false" id="{51675f42-01fb-78c9-fc8f-0ec24f5239cb}" linkData="{6a947b5d-a27c-8153-af87-43d490f6531f}" linkDataType="partId" name="side_bead" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff86ccc3" combineMode="Uncombined" expanded="false" id="{fd9eb3bd-1c84-51fe-57fe-0121d299cd09}" linkData="{f411595e-5b43-e4b3-9158-13384e06544a}" linkDataType="partId" name="side_tassel" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffcfe9dc" combineMode="Uncombined" expanded="false" id="{d6dcc6ff-b485-06cb-1f6b-dc23fdf6478a}" linkData="{1c21dfbe-12d5-37c9-884f-809c5ceaad75}" linkDataType="partId" name="bun_jade_petal" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffc9a75a" combineMode="Uncombined" expanded="false" id="{a4a827b3-0ebd-3ab6-1235-62f9ef6efa7a}" linkData="{f20a77dd-c224-c4ec-2ce4-eb709d588c5f}" linkDataType="partId" name="bun_gold_center" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffc9a75a" combineMode="Uncombined" expanded="false" id="{02cd0a6f-5813-4979-0813-658eac6975dc}" linkData="{073f4028-798a-c377-e111-34aca1012290}" linkDataType="partId" name="hairpin" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffcfe9dc" combineMode="Uncombined" expanded="false" id="{a9e0b0e3-d599-e238-cf9b-101b66615546}" linkData="{2d127223-aae1-794f-6911-0dee81cfed3a}" linkDataType="partId" name="hairpin_jade_tip" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff4a2e20" combineMode="Uncombined" expanded="false" id="{d6820ddc-0739-2c9d-d3ea-6382b4761f49}" linkData="{64caaf52-b827-40fc-fe22-e9657484dfc4}" linkDataType="partId" name="eye_iris" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff17110f" combineMode="Uncombined" expanded="false" id="{daed407d-f179-05d1-5437-020827a4d34e}" linkData="{30970175-8c4f-cf67-24fd-e88aee8522f5}" linkDataType="partId" name="eye_pupil" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffffffff" combineMode="Uncombined" expanded="false" id="{9c9c4873-fa1d-44d6-4ce7-deb1e7030746}" linkData="{77c99ab5-ad79-7482-d434-a75fbd94ab2a}" linkDataType="partId" name="eye_highlight" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff22191b" combineMode="Uncombined" expanded="false" id="{26b1bb69-e071-e023-9088-ae6648dd40c9}" linkData="{636e1caa-220a-339d-878b-1f4b8b7ad5ab}" linkDataType="partId" name="eyebrow" smoothCutoffDegrees="60.000000">
+  </component>
+  <component color="#ffc97f77" combineMode="Uncombined" expanded="false" id="{2ac66e2c-9900-8c8b-d441-c85e895fa898}" linkData="{f4a8a4e2-fa73-c629-5210-068b5f91cebf}" linkDataType="partId" name="mouth" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffe9b99a" combineMode="Uncombined" expanded="false" id="{3ce0daf6-b549-7245-1d93-bfda088e8acf}" linkData="{e0be901e-3590-eca2-346d-73e46a43072e}" linkDataType="partId" name="nose" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#fff0f0ec" combineMode="Uncombined" expanded="false" id="{572c96d5-fd8b-d7ff-955e-fcc43ac01f36}" linkData="{f0fe2ed9-c68e-2dfa-f20f-e579fb016175}" linkDataType="partId" name="crop_top" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#fff0f0ec" combineMode="Uncombined" expanded="false" id="{65cafb79-9db4-dc32-ac2d-2ec735f002bd}" linkData="{3e0a42d1-1882-0844-8c53-d3e071690694}" linkDataType="partId" name="bust" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff86ccc3" combineMode="Uncombined" expanded="false" id="{94549626-1525-eecc-4843-30aee02a91a6}" linkData="{b6c2a4a0-96b2-3ebb-520c-7c81c3e8c279}" linkDataType="partId" name="top_trim" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff3f938a" combineMode="Uncombined" expanded="false" id="{65683f2f-fc3e-600d-a322-2f0e1ce342c0}" linkData="{5098eec6-f928-9ad7-bdac-540a498cc812}" linkDataType="partId" name="top_wave" smoothCutoffDegrees="60.000000">
+  </component>
+  <component color="#ff1e4c49" combineMode="Uncombined" expanded="false" id="{cd080c95-6352-5761-a5af-c5c5a9532f50}" linkData="{f0086145-66c9-4e25-e820-b5aab978dfac}" linkDataType="partId" name="shorts" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff1e4c49" combineMode="Uncombined" expanded="false" id="{79e0b839-49a1-8c1d-19b6-657f3b0adba2}" linkData="{7900269d-bfb1-9afe-4284-7587a578ebe1}" linkDataType="partId" name="shorts_leg" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff86ccc3" combineMode="Uncombined" expanded="false" id="{7309f301-a6f1-8353-8efa-05a22108b33f}" linkData="{ca566b16-8b53-e558-6223-d9995130a0f8}" linkDataType="partId" name="shorts_trim" smoothCutoffDegrees="60.000000">
+  </component>
+  <component color="#ff3f938a" combineMode="Uncombined" expanded="false" id="{65a406b5-0cfa-3dc1-643c-9b3a72fd8368}" linkData="{2c130f33-419b-2e5c-a88a-95baabe132fc}" linkDataType="partId" name="sash_ring" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff86ccc3" combineMode="Uncombined" expanded="false" id="{be76cc52-b551-caa1-11e8-df25da4e5650}" linkData="{19d8516d-894d-387b-8f2a-22e655c1790c}" linkDataType="partId" name="sash_ring_hi" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff3f938a" combineMode="Uncombined" expanded="false" id="{0082430e-6445-4b06-1d03-81a0683bf393}" linkData="{d883a653-fa9e-f9e8-42b9-8f8f3bca5ec5}" linkDataType="partId" name="sash_knot" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff3f938a" combineMode="Uncombined" expanded="false" id="{a602ae4d-5bb8-a6d3-cfa0-bf03c64bbf7c}" linkData="{824d1289-c7c3-bb98-a8d3-dfd5a4cdb60c}" linkDataType="partId" name="sash_ribbon_a" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff86ccc3" combineMode="Uncombined" expanded="false" id="{1c8fdc2a-45ca-d62d-5376-bff474f27a10}" linkData="{a9fba2a8-db73-cc3c-99fa-e83c4c933421}" linkDataType="partId" name="sash_ribbon_b" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff3f938a" combineMode="Uncombined" expanded="false" id="{2324ab93-5ffa-24a5-c70f-05512bc218e4}" linkData="{d4dceb00-a82b-010b-74cb-f6ce6fb030f4}" linkDataType="partId" name="jade_cord" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffcfe9dc" combineMode="Uncombined" expanded="false" id="{69ca0f19-706c-52b4-ba89-d87160e94c00}" linkData="{58d82a01-86b6-457d-5e44-03a41a2fcff3}" linkDataType="partId" name="jade_disc" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff3f938a" combineMode="Uncombined" expanded="false" id="{e8f64dd4-acd4-ba84-878f-ec065f7ffc98}" linkData="{4a1fdaa2-1d40-a56a-baf0-b834d5c2a9e5}" linkDataType="partId" name="jade_disc_center" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffcfe9dc" combineMode="Uncombined" expanded="false" id="{f6589382-0a34-97dd-9385-d9c36f48220a}" linkData="{71d11e05-6ccc-1faa-329c-a915d5ebf2c2}" linkDataType="partId" name="jade_bead" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff86ccc3" combineMode="Uncombined" expanded="false" id="{a90e982a-87fa-12b6-8070-6aff1191461e}" linkData="{f35c0072-3ca2-5690-7872-ce9f6175bec4}" linkDataType="partId" name="jade_tassel" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#fff0f0ec" combineMode="Uncombined" expanded="false" id="{19c8c4d9-5de7-5473-00b0-c4d563321f98}" linkData="{c925d86a-df4f-b91c-a68a-19f39a29dba4}" linkDataType="partId" name="upper_cuff" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff86ccc3" combineMode="Uncombined" expanded="false" id="{558d7c83-3b60-1327-8671-553af3c7174a}" linkData="{af8b5be5-f38d-831c-9858-b183825eaa0f}" linkDataType="partId" name="upper_cuff_trim_a" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff86ccc3" combineMode="Uncombined" expanded="false" id="{3497404b-6f2d-13f7-898d-ad06f52288b0}" linkData="{bd479fbc-09f4-6c09-4b21-78d0ae05f586}" linkDataType="partId" name="upper_cuff_trim_b" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#fff0f0ec" combineMode="Uncombined" expanded="false" id="{0c7851cc-2b83-7e57-9c46-042b27e62b19}" linkData="{e3f3ee59-d543-8cf3-128a-2f69a9b46a3e}" linkDataType="partId" name="fore_cuff" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff86ccc3" combineMode="Uncombined" expanded="false" id="{6a380c2e-8eff-aa53-cfb6-13c2e520ee42}" linkData="{27e13708-921e-f3e3-c1e0-dab0bf244079}" linkDataType="partId" name="fore_cuff_trim_a" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff86ccc3" combineMode="Uncombined" expanded="false" id="{57560097-8b6c-621d-312c-18b15a286d0a}" linkData="{a9143bad-c768-f779-c6f2-d0759262358b}" linkDataType="partId" name="fore_cuff_trim_b" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff3f938a" combineMode="Uncombined" expanded="false" id="{b03171f8-5e55-0212-3606-c821c4a508f1}" linkData="{4d087c04-3e8e-9de7-527c-42d7c80cc006}" linkDataType="partId" name="wrist_band" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffc9ebe6" combineMode="Uncombined" expanded="false" id="{3f2d5461-f565-811e-4ea7-98d3e598a672}" linkData="{22121a9e-9bb4-31cb-9cf7-b7f855500c5d}" linkDataType="partId" name="sleeve_main" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffe2f6f3" combineMode="Uncombined" expanded="false" id="{30be7787-584c-67ac-c971-827cf2de8b18}" linkData="{38579cbd-9e95-e9a1-1fba-07d92aace3e6}" linkDataType="partId" name="sleeve_inner" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ffb7e3dd" combineMode="Uncombined" expanded="false" id="{1ff8b534-c244-60e7-2739-55e954d41106}" linkData="{f0edc2f7-d50d-e26d-2da1-04b23531942c}" linkDataType="partId" name="wrist_ribbon" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#fff0f0ec" combineMode="Uncombined" expanded="false" id="{a55c9fca-51e4-0fdf-87e4-9c994ae5686a}" linkData="{3c792666-f4a7-226b-6275-08785b232258}" linkDataType="partId" name="boot" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff86ccc3" combineMode="Uncombined" expanded="false" id="{edc03e72-5410-ac84-f32b-e58caa719d2d}" linkData="{a084c641-128a-96be-eac3-f9cb28767712}" linkDataType="partId" name="boot_cuff" smoothCutoffDegrees="90.000000">
+  </component>
+  <component color="#ff3f938a" combineMode="Uncombined" expanded="false" id="{0680d95d-d7f2-e5d5-2bcd-3da3f0c109de}" linkData="{25ec13e6-82c1-3876-9823-804a53c6f81d}" linkDataType="partId" name="boot_front_trim" smoothCutoffDegrees="90.000000">
+  </component>
+ </components>
+ <animations>
+ </animations>
+</canvas>

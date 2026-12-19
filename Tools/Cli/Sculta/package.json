@@ -1,0 +1,17 @@
+{
+  "name": "sculta-tool",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "QuickGameStudio 的 Sculta 硬表面建模 CLI / MCP 入口",
+  "scripts": {
+    "mcp": "sculta-mcp",
+    "spec": "sculta spec",
+    "version": "sculta --version",
+    "typecheck": "node --check gen_glb.mjs",
+    "build": "node --check gen_glb.mjs"
+  },
+  "dependencies": {
+    "sculta-3d": "0.4.6"
+  }
+}

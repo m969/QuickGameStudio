@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#080c13" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Hex 连阵</title>
+  </head>
+
+  <body>
+    <!-- 顶栏：品牌 / 对局双方 / 操作按钮 -->
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-mark">H</span>
+        <div class="brand-copy">
+          <strong>Hex 连阵</strong>
+          <span id="top-mode">人机对战</span>
+        </div>
+      </div>
+
+      <div class="players-bar" id="players-bar">
+        <div class="player-chip black" id="player-black">
+          <i class="stone-swatch black"></i>
+          <div class="player-chip-copy">
+            <strong id="black-name">黑方</strong>
+            <span id="black-sub">上下相连</span>
+          </div>
+        </div>
+        <span class="turn-sep" id="turn-sep" aria-hidden="true">·</span>
+        <div class="player-chip white" id="player-white">
+          <i class="stone-swatch white"></i>
+          <div class="player-chip-copy">
+            <strong id="white-name">白方</strong>
+            <span id="white-sub">左右相连</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="swap-btn" type="button" class="accent-btn" hidden title="把黑棋让给对手，白方继续落子">交换执子（Swap）</button>
+        <button id="room-chip" type="button" class="chip-btn" hidden title="点击复制房间邀请链接">房间 <span id="room-code">----</span></button>
+        <button id="menu-btn" type="button" class="ghost-btn">大厅</button>
+      </div>
+    </header>
+
+    <!-- 舞台：画布与对局浮层 -->
+    <main id="stage">
+      <canvas id="game"></canvas>
+
+      <div id="waiting-overlay" class="stage-overlay waiting-overlay" hidden>
+        <div class="waiting-card">
+          <span class="eyebrow">在线对战</span>
+          <strong id="waiting-title">等待对手加入…</strong>
+          <p id="waiting-sub">把房间码或邀请链接发给对手：</p>
+          <div class="waiting-room">
+            <code id="waiting-code">----</code>
+            <button id="waiting-copy" type="button" class="mini-btn">复制邀请链接</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="result-overlay" class="stage-overlay" hidden>
+        <div class="result-card">
+          <span class="eyebrow" id="result-eyebrow">对局结束</span>
+          <h2 id="result-title">黑方胜</h2>
+          <p id="result-sub"></p>
+          <div class="result-actions">
+            <button id="result-restart" type="button" class="primary">再来一局</button>
+            <button id="result-lobby" type="button">返回大厅</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" hidden></div>
+    </main>
+
+    <!-- 底部状态条 -->
+    <footer id="statusbar">
+      <span id="status-text">点击空格落子</span>
+      <span id="move-count" class="move-count">第 0 手</span>
+      <span class="legend">
+        <i class="legend-dot black"></i>黑方 · 上下相连
+        <i class="legend-dot white"></i>白方 · 左右相连
+      </span>
+    </footer>
+
+    <!-- 大厅弹窗 -->
+    <div id="lobby" class="modal" role="dialog" aria-modal="true" aria-labelledby="lobby-heading">
+      <div class="lobby-card">
+        <div class="lobby-brand">
+          <span class="brand-mark large">H</span>
+          <div>
+            <h1 id="lobby-heading">Hex 连阵</h1>
+            <p>经典 Hex 连接棋 · 人机对战 / 在线对战 / 本地双人</p>
+          </div>
+        </div>
+
+        <div class="mode-tabs" id="mode-tabs" role="tablist">
+          <button type="button" class="mode-tab active" data-mode="ai">人机对战</button>
+          <button type="button" class="mode-tab" data-mode="online">在线对战</button>
+          <button type="button" class="mode-tab" data-mode="local">本地双人</button>
+        </div>
+
+        <div class="lobby-field">
+          <span class="lobby-label">棋盘尺寸</span>
+          <div class="chips" id="size-options">
+            <button type="button" class="chip" data-size="7">7×7<small>快速</small></button>
+            <button type="button" class="chip" data-size="9">9×9<small>紧凑</small></button>
+            <button type="button" class="chip active" data-size="11">11×11<small>标准</small></button>
+            <button type="button" class="chip" data-size="13">13×13<small>大局</small></button>
+          </div>
+        </div>
+
+        <!-- 人机选项 -->
+        <div id="ai-options" class="lobby-block">
+          <div class="lobby-row">
+            <div class="lobby-field grow">
+              <span class="lobby-label">执子</span>
+              <div class="chips" id="side-options">
+                <button type="button" class="chip active" data-side="1">执黑 · 先手</button>
+                <button type="button" class="chip" data-side="2">执白 · 后手</button>
+              </div>
+            </div>
+            <div class="lobby-field grow">
+              <span class="lobby-label">AI 难度</span>
+              <div class="chips" id="difficulty-options">
+                <button type="button" class="chip" data-difficulty="easy">简单</button>
+                <button type="button" class="chip active" data-difficulty="normal">普通</button>
+                <button type="button" class="chip" data-difficulty="hard">困难</button>
+              </div>
+            </div>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="swap-ai" checked />
+            <span>启用交换规则（Swap）：白方可在黑方第一手后选择交换执子</span>
+          </label>
+        </div>
+
+        <!-- 在线选项 -->
+        <div id="online-options" class="lobby-block" hidden>
+          <div class="lobby-row">
+            <label class="lobby-field grow">
+              <span class="lobby-label">昵称</span>
+              <input id="online-name" type="text" maxlength="12" placeholder="棋手名（可留空）" autocomplete="off" spellcheck="false" />
+            </label>
+            <label class="lobby-field grow">
+              <span class="lobby-label">房间码</span>
+              <div class="room-code-row">
+                <input id="online-room" type="text" maxlength="12" placeholder="例如 K7M2" autocomplete="off" spellcheck="false" />
+                <button id="room-random" type="button" class="mini-btn">随机</button>
+              </div>
+            </label>
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="swap-online" checked />
+            <span>启用交换规则（Swap，由首个进入房间的人决定）</span>
+          </label>
+          <p class="lobby-note">两人输入同一房间码即可对战：首个进入者执黑，第二个执白，之后进入为观战。断线后凭同一浏览器可重连回原座位。</p>
+          <p id="lobby-error" class="lobby-error" hidden></p>
+        </div>
+
+        <!-- 本地双人选项 -->
+        <div id="local-options" class="lobby-block" hidden>
+          <p class="lobby-note">同一台设备轮流落子：黑方连接上下两边，白方连接左右两边，先连通者获胜。</p>
+        </div>
+
+        <div class="lobby-rules">
+          规则速览：轮流在空格落子 · 不可移动或提子 · 黑方上下连通获胜 · 白方左右连通获胜 · 棋盘填满必分胜负
+        </div>
+
+        <button id="lobby-start" type="button" class="primary big-btn">开始对弈</button>
+      </div>
+    </div>
+
+    <!-- PinPlay 第三方入口启动失败遮罩 -->
+    <div id="pinplay-error" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="pinplay-error-title" hidden>
+      <div class="pinplay-error-card">
+        <span class="eyebrow">PINPLAY 启动失败</span>
+        <h2 id="pinplay-error-title">无法进入第三方游戏</h2>
+        <p id="pinplay-error-text"></p>
+        <p class="pinplay-error-hint">请返回 PinPlay 房间重新启动本游戏。</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

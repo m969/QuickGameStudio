@@ -6,27 +6,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#101820" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <title>像素原野</title>
+    <title>像素原野 · 术法大乱斗</title>
   </head>
 
   <body>
     <!-- 2D 画布：铺满三行 grid 作为背景层，绘制全在 src/render/canvas.ts。 -->
     <canvas id="game"></canvas>
 
+    <!-- 鼠标准星：桌面指针在画布上时跟随鼠标显示（画布系统光标隐藏），触屏 / 离开画布时隐藏。 -->
+    <div id="crosshair" hidden aria-hidden="true">
+      <img id="crosshair-icon" alt="" draggable="false" />
+    </div>
+
     <!-- 倒计时进度条：宽度由 render/hud.ts 按比例写入。 -->
     <div id="hud-bar"><span id="hud-bar-fill"></span></div>
 
-    <!-- 顶部 HUD：数字全部来自 present 的 ViewModel，这里只显示。 -->
+    <!-- 顶部 HUD：本人状态 + 计时 + 实时排名，数字全部来自 present 的 ViewModel。 -->
     <div id="hud">
-      <span id="hud-score">得分 0</span>
-      <span id="hud-timer">60 秒</span>
+      <div class="hud-self">
+        <div class="hud-root-line">
+          <img id="hud-root-icon" class="hud-root-icon" alt="" draggable="false" />
+          <span id="hud-root-element">火 · 离火灵根</span>
+          <span id="hud-root-name">炎符</span>
+        </div>
+        <div class="hud-meter hp">
+          <span id="hud-hp-fill"></span>
+          <b id="hud-hp-text">生命 100/100</b>
+        </div>
+        <div class="hud-meter energy" id="hud-energy-meter">
+          <span id="hud-energy-fill"></span>
+          <b id="hud-energy-text">灵能 0/100</b>
+        </div>
+      </div>
+      <div class="hud-timer">
+        <span id="hud-timer">剩余 120 秒</span>
+        <small id="hud-rule">先到 8 击败</small>
+      </div>
+      <ol id="hud-rank" class="hud-rank"></ol>
     </div>
 
-    <p id="hint">方向键 / WASD 移动 · 按住拖拽跟随 · R 重开 · 低分辨率像素渲染</p>
+    <!-- 底部技能冷却条 -->
+    <div id="hud-dock">
+      <span class="dock-item" id="hud-skill">术法 · 炎符 <b>就绪</b></span>
+      <span class="dock-item" id="hud-dash">位移 · 草上飞 <b>就绪</b></span>
+      <span class="dock-item" id="hud-ult">奥义 · 灵脉爆发 <b>灵能 0%</b></span>
+    </div>
 
+    <p id="hint">WASD 移动 · 鼠标瞄准 · 左键灵矢 · 右键/1 术法 · 空格/Shift/3 位移 · Q/2 奥义 · R 重开</p>
+
+    <!-- 触屏按钮：只在 body.touch 时显示；画布上拖拽当虚拟摇杆。 -->
+    <div id="touch-buttons">
+      <button id="btn-skill" type="button">术法</button>
+      <button id="btn-dash" type="button">位移</button>
+      <button id="btn-ultimate" type="button">奥义</button>
+      <button id="btn-fire" type="button">灵矢</button>
+    </div>
+
+    <!-- 开始界面：选择本命灵根后进入本地演练或在线房间。 -->
+    <div id="start">
+      <div class="start-card">
+        <p class="eyebrow">PIXEL MEADOW · SPELL BRAWL</p>
+        <h1>像素原野 · 术法大乱斗</h1>
+        <p class="start-desc">选择本命灵根，在草地上与其他修士混战；拾取灵草回复生命并充能奥义。</p>
+        <div id="root-picker" class="root-picker"></div>
+        <p class="start-tip">4 人自由乱斗 · 先到 8 击败或 2 分钟结束 · 键鼠 / 触屏皆可</p>
+      </div>
+    </div>
+
+    <!-- 结算层：点击任意处或按 R 重开。 -->
     <div id="over" hidden>
-      <strong id="over-score">本局得分 0</strong>
-      <span>按 R 或点击屏幕再来一局</span>
+      <strong id="over-title">本局结束</strong>
+      <ol id="over-rank" class="over-rank"></ol>
+      <span id="over-tip">按 R 或点击屏幕再来一局</span>
     </div>
 
     <script type="module" src="/src/client/main.ts"></script>

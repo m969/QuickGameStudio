@@ -35,7 +35,7 @@
     "PlayStudio": {
       "form": "app",
       "path": "Apps/PlayStudio",
-      "purpose": "试玩台：按设备预设的逻辑分辨率试玩游戏工程（等比缩放 + 安全区参考线）",
+      "purpose": "试玩台：按设备预设的逻辑分辨率试玩游戏工程（等比缩放 + 安全区参考线）；同源代理加载嵌套 iframe（根路径转发游戏、/__playstudio/ 为自身），可直接抓 canvas 录屏下载 WebM",
       "scope": "generic",
       "start": "npm run dev",
       "status": "prototype"
@@ -71,6 +71,46 @@
       "scope": "generic",
       "start": "npm run dev",
       "status": "prototype"
+    },
+    "Sculta": {
+      "form": "cli",
+      "path": "Cli/Sculta",
+      "purpose": "Sculta 参数化 B-rep 硬表面建模：.sculta 脚本 → GLB / STEP / 3MF / STL / OBJ 与预览 PNG / 蓝图 SVG（gen_glb.mjs 包装 sculta-3d@0.4.6），并提供 sculta-mcp stdio MCP 服务（eval / inspect / tx / export）",
+      "scope": "generic",
+      "start": "node gen_glb.mjs --script examples/example_hard_surface.sculta --out <目标工程>/public/models/part.glb --scene",
+      "status": "usable"
+    },
+    "ComfyUI": {
+      "form": "cli",
+      "path": "Cli/ComfyUI",
+      "purpose": "本地 ComfyUI 生图 / 抠图 / 3D 模型：MOSS-Image 文生图（gen_image.mjs 默认引擎，另支持 --engine sd）、Qwen-Image 2.1 纯文生图（--engine qwen，方图）与透明底抠图（gen_cutout.mjs）；混元 3D 2.1 参考图 → 白模 → 多视图 PBR 贴图 GLB（gen_model.mjs，可 --no-paint 只出白模）；--preset turnaround 低模三视图 / front-view 混元 3D 单主体正面全身参考图 / tile-texture 无缝地表贴图 / prop-texture 俯视场景表面贴图 / pixel-item / pixel-character 像素底图预设（像素预设默认 Qwen 2.1 文生图，可 --engine moss / sd 覆盖，自动写 .prompt.txt 记录），调用 127.0.0.1:8188 HTTP API 并落盘到目标工程；提供 comfyui stdio MCP 服务器（状态 / 模型 / 生成 / 抠图 / 3D 模型 / 队列 / 节点 / 中断）",
+      "scope": "generic",
+      "start": "node gen_image.mjs --prompt \"pixel art sword icon\" --out <目标工程>/assets/generated/sword.png",
+      "status": "usable"
+    },
+    "PixelSearch": {
+      "form": "cli",
+      "path": "Cli/PixelSearch",
+      "purpose": "本地像素图检索：用中文 / 英文从 140 万张 CC0 16×16 像素图（Pixel Art Atlas 1.4M）按语义搜图，导出放大 PNG、整套道具图或拼图（gen_pixel_assets.mjs 包装本机 ~/.agents/skills/pixel-search-zh skill，零依赖 Node ≥ 22.6，强制显式 --out）；附像素素材 / Aseprite 图集静态体检 pixel_check.mjs（尺寸 / 颜色数 / 透明底 / 帧越界）",
+      "scope": "generic",
+      "start": "node gen_pixel_assets.mjs kit \"剑,盾牌,血瓶\" --each 4 --out <目标工程>/assets/pixel-kit",
+      "status": "usable"
+    },
+    "SuperSplat": {
+      "form": "cli",
+      "path": "Cli/SuperSplat",
+      "purpose": "SuperSplat 3D Gaussian Splat 编辑器 MCP 桥接：把本地构建的 SuperSplat（v3.10.2）+ 隔离 Chrome 的原生 WebMCP 32 个工具（场景检查 / 选择裁剪 / 清理 / 分层 / 变换 / 调色 / 相机时间线 / 导入导出）转发为 stdio MCP，附本地文件导入与指定目录导出工具，以及程序化高斯角色生成器示例（古风短装女修约 1.7 万高斯）",
+      "scope": "generic",
+      "start": "node supersplat_mcp.mjs",
+      "status": "usable"
+    },
+    "Dust3D": {
+      "form": "cli",
+      "path": "Cli/Dust3D",
+      "purpose": "Dust3D 低模建模工具链：桌面版 v1.1.6（~/tools/dust3d，MIT）低模 / 自动绑骨 / 程序化动画 GUI + 批量导出包装器 gen_dust3d_asset.mjs（.ds3 或 snapshot XML → GLB / FBX / OBJ）；Web MCP（dust3d-web-mcp@0.1.2）通过浏览器 Dust3D Web Agent 标签页提供 18 个建模 / 检查 / 绑骨动画 / 导出工具",
+      "scope": "generic",
+      "start": "node gen_dust3d_asset.mjs --input <源模型.ds3> --out <目标模型>.glb",
+      "status": "usable"
     }
   }
 }

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover：让 safe-area-inset-* 生效，刘海与手势条不挡 UI。 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2b3a9a" />
+    <!-- 应用图标：MOSS 生成的 public/art/app-icon.png（旧 favicon.svg 保留作备用）。 -->
+    <link rel="icon" type="image/png" href="/art/app-icon.png" />
+    <link rel="apple-touch-icon" href="/art/app-icon.png" />
+    <title>御剑凌霄</title>
+  </head>
+
+  <body>
+    <!-- 3D 画布：铺满视口作为背景层，场景内容全在 src/render/scene.ts 里搭。 -->
+    <canvas id="game"></canvas>
+
+    <!-- 对局倒计时进度条：宽度由 render/hud.ts 按比例写入。 -->
+    <div id="hud-bar"><span id="hud-bar-fill"></span></div>
+
+    <!-- 顶部 HUD：数字全部来自 present 的 ViewModel，这里只显示。 -->
+    <div id="hud">
+      <div class="hud-group">
+        <span class="hud-chip hp">生命 <b id="hud-hp">100</b></span>
+        <span class="hud-chip shield" id="hud-shield-chip" hidden>护盾 <b id="hud-shield">0</b></span>
+        <span class="hud-chip">击败 <b id="hud-kills">0</b></span>
+        <span class="hud-chip hide-narrow">阵亡 <b id="hud-deaths">0</b></span>
+        <span class="hud-chip hide-narrow loadout-chip">装备 <b id="hud-loadout">拂云·护体</b></span>
+      </div>
+      <div class="hud-group center">
+        <span id="hud-timer" class="hud-timer">2:30</span>
+        <div class="hud-center-sub">
+          <span id="hud-room" class="hud-room">本地演练</span>
+          <span id="hud-team-score" class="hud-team-score" hidden>
+            <i class="team-pip team-a"></i><b id="team-kills-a">0</b>
+            <span class="team-colon">:</span>
+            <b id="team-kills-b">0</b><i class="team-pip team-b"></i>
+          </span>
+        </div>
+      </div>
+      <div class="hud-group right">
+        <span class="hud-chip hide-narrow">目标 <b id="hud-limit">10</b></span>
+        <span class="hud-chip">排名 <b id="hud-rank">#1/4</b></span>
+      </div>
+    </div>
+
+    <!-- 准星与命中反馈 -->
+    <div id="crosshair"><span class="ch-dot"></span><i class="ch ch-t"></i><i class="ch ch-r"></i><i class="ch ch-b"></i><i class="ch ch-l"></i></div>
+
+    <!-- 阵亡后装备选择：武器（剑气）、防御法器与五行灵器，点击即可更换，重生后生效 -->
+    <div id="loadout" class="loadout-overlay" hidden>
+      <div class="loadout-card">
+        <div class="loadout-head">
+          <div class="loadout-title">
+            <span class="eyebrow">阵亡 · 重整旗鼓</span>
+            <h2>选择剑气、防御法器与五行灵器</h2>
+          </div>
+          <div class="loadout-timer">
+            <strong id="loadout-time">4</strong>
+            <span>秒后重生</span>
+          </div>
+        </div>
+        <section class="loadout-section">
+          <h3>剑气武器</h3>
+          <div id="loadout-weapons" class="loadout-grid"></div>
+        </section>
+        <section class="loadout-section">
+          <h3>防御法器</h3>
+          <div id="loadout-artifacts" class="loadout-grid"></div>
+        </section>
+        <section class="loadout-section">
+          <h3>五行灵器（主动 + 被动）</h3>
+          <div id="loadout-spirits" class="loadout-grid loadout-spirits"></div>
+        </section>
+        <p class="loadout-tip">点击卡片立即更换，重生后生效 · 五行灵器占 1 / 右键 槽位 · 重生后点击画面重新锁定鼠标 / 继续滑屏</p>
+      </div>
+    </div>
+
+    <!-- 击杀 / 加入提示（DOM 池由 hud.ts 维护） -->
+    <div id="feed"></div>
+
+    <!-- 积分榜 -->
+    <aside id="rank-panel">
+      <h3>积分榜</h3>
+      <ol id="rank-list"></ol>
+    </aside>
+
+    <!-- 桌面端技能冷却条：五行灵器 / 天雷 / 御风 -->
+    <div id="ability-bar">
+      <div class="ability" id="ab-spirit">
+        <span class="ab-icon ab-emblem" id="ab-spirit-icon">金</span>
+        <span class="ab-key">1 / 右键</span>
+        <span class="ab-name" id="ab-spirit-name">庚金剑阵</span>
+        <span class="ab-state" id="ab-spirit-state">就绪</span>
+      </div>
+      <div class="ability" id="ab-thunder">
+        <img class="ab-icon" src="/art/icon-skill-thunder.png" alt="" />
+        <span class="ab-key">2 / Q</span>
+        <span class="ab-name">天雷</span>
+        <span class="ab-state" id="ab-thunder-state">就绪</span>
+      </div>
+      <div class="ability" id="ab-dash">
+        <img class="ab-icon" src="/art/icon-skill-dash.png" alt="" />
+        <span class="ab-key">3 / Shift</span>
+        <span class="ab-name">御风</span>
+        <span class="ab-state" id="ab-dash-state">就绪</span>
+      </div>
+    </div>
+
+    <!-- 头顶姓名牌（DOM 池，投影坐标由 render/scene.project 提供） -->
+    <div id="nameplate-layer"></div>
+
+    <!-- 音效开关 -->
+    <button id="sound-toggle" type="button" title="静音 (M)" aria-label="音效开关">🔊</button>
+
+    <!-- 触屏双摇杆：左摇杆移动、右侧滑屏转向、右下剑气 / 五行灵器 / 天雷 / 御风 -->
+    <div id="touch-ui" class="touch-ui">
+      <div id="joystick"><div id="joystick-knob"></div></div>
+      <div id="touch-buttons">
+        <div class="touch-cluster">
+          <button id="btn-spirit" class="touch-btn small" type="button"><span class="btn-icon btn-emblem" id="btn-spirit-icon">金</span><span class="btn-label" id="btn-spirit-label">剑阵</span><span class="btn-cd"></span></button>
+          <button id="btn-thunder" class="touch-btn small" type="button"><img class="btn-icon" src="/art/icon-skill-thunder.png" alt="" /><span class="btn-label">天雷</span><span class="btn-cd"></span></button>
+          <button id="btn-dash" class="touch-btn small wide" type="button"><img class="btn-icon" src="/art/icon-skill-dash.png" alt="" /><span class="btn-label">御风</span><span class="btn-cd"></span></button>
+        </div>
+        <button id="btn-fire" class="touch-btn fire" type="button"><span class="btn-label">剑气</span></button>
+      </div>
+    </div>
+
+    <p id="hint">WASD 移动 · 鼠标转向 · 左键剑气 · 1/右键 五行灵器 · 2/Q 天雷 · 3/Shift 御风 · M 静音 · R 重开</p>
+
+    <!-- 开始 / 加入房间遮罩 -->
+    <div id="start">
+      <!-- 开始界面背景：MOSS 生成的仙台对战主视觉，压暗后作为背景层。 -->
+      <img class="start-bg" src="/art/splash-yujian-lingxiao.png" alt="" aria-hidden="true" />
+      <div class="start-card">
+        <p class="eyebrow">XIANXIA TPS · 剑气 / 五行灵器 / 天雷</p>
+        <h1>御剑凌霄</h1>
+        <p id="start-mode" class="start-mode">本地演练 · 自由混战 · 3 名机器人</p>
+
+        <div class="mode-picker" id="mode-picker" role="group" aria-label="选择游戏模式">
+          <button type="button" class="mode-option active" data-mode="ffa">自由混战</button>
+          <button type="button" class="mode-option" data-mode="team4v4">4v4 四象对阵</button>
+        </div>
+
+        <div id="join-fields" hidden>
+          <label class="field">房间码<input id="input-room" maxlength="12" autocomplete="off" spellcheck="false" placeholder="ARENA" /></label>
+          <label class="field">昵称<input id="input-name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="无名修士" /></label>
+          <p class="join-tip">把地址栏链接发给朋友，同房间即可开打（最多 8 人）</p>
+        </div>
+
+        <button id="start-btn" type="button">开始战斗</button>
+        <p id="start-tip" class="tip">WASD 移动 · 鼠标转向 · 左键剑气 · 1/右键 五行灵器 · 2/Q 天雷 · 3/Shift 御风 · 阵亡后可重选武器、法器与灵器</p>
+      </div>
+    </div>
+
+    <!-- 竖屏旋转提示：本作为横屏 TPS，竖屏时遮罩引导旋转设备 -->
+    <div id="rotate-overlay" class="rotate-overlay" role="status" aria-live="polite">
+      <div class="rotate-card">
+        <span class="rotate-glyph" aria-hidden="true">⟳</span>
+        <strong>请横屏游玩</strong>
+        <p>《御剑凌霄》为横屏第三人称射击，请将设备旋转到横屏。</p>
+      </div>
+    </div>
+
+    <!-- 结算层 -->
+    <div id="over" hidden>
+      <strong id="over-title">对局结束</strong>
+      <ol id="over-rank"></ol>
+      <button id="over-restart" type="button">再来一局</button>
+      <span class="over-tip">按 R 也可以重开</span>
+    </div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

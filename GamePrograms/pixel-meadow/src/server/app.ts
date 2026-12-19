@@ -7,6 +7,9 @@
  * 为什么把 app 与入口分开：开发期（scripts 等价物）与上线（index.ts）必须用同一份实现，
  * 否则"本地能跑、线上不一样"这类问题会在最难查的时候出现。
  *
+ * 当前形态（首版多人）：单个共享世界；每位 SSE 连接用查询参数 `sid` 作为玩家 id 加入，
+ * 断开即移除；`POST /api/input?sid=` 强制用 `sid` 作为 playerId。房间码与多房间留待后续阶段。
+ *
  * 输入：{ root, serveStatic } —— root 是工程根（静态文件在 root/dist）
  * 输出：{ listen(port, host), close() }
  * 副作用：开一个 30 Hz 定时器、持有 SSE 连接、读 dist/ 下的静态文件
@@ -14,8 +17,21 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { applyIntent, createWorld, drainEvents, snapshot, step, DT } from "../kernel/index.ts";
-import type { GameEvent, Intent } from "../kernel/index.ts";
+import {
+    DEFAULT_ROOT_ID,
+    DT,
+    addPlayer,
+    applyIntent,
+    createWorld,
+    drainEvents,
+    isRootId,
+    parseIntent,
+    removePlayer,
+    snapshot,
+    step,
+    type GameEvent,
+    type RootId,
+} from "../kernel/index.ts";
 
 /** 每推进多少 tick 广播一次快照：30 Hz 模拟 → 15 Hz 快照。 */
 const SNAPSHOT_EVERY = 2;
@@ -54,8 +70,8 @@ export function createAppServer(opts: AppOptions): AppHandle {
     // 服务端决定种子：种子是"这次运行"的属性，所以 Date 只允许出现在这一层（内核里禁止）。
     const world = createWorld({ seed: Date.now() >>> 0 });
 
-    /** 已连上的 SSE 客户端。 */
-    const clients = new Set<ServerResponse>();
+    /** 已连上的 SSE 客户端 → 其玩家 id（sid）。 */
+    const clients = new Map<ServerResponse, string>();
     /** 攒到下一次广播的事件。没人在线时直接丢弃，避免无限增长。 */
     let events: GameEvent[] = [];
     let tick = 0;
@@ -83,27 +99,73 @@ export function createAppServer(opts: AppOptions): AppHandle {
 
         const payload = `data: ${JSON.stringify({ type: "snapshot", tick, snapshot: snapshot(world), events })}\n\n`;
         events = [];
-        for (const client of clients) client.write(payload);
+        for (const client of clients.keys()) client.write(payload);
     }
 
-    /** SSE：先发一份 hello（当前快照），之后按 15 Hz 推。 */
-    function openStream(req: IncomingMessage, res: ServerResponse): void {
+    /** 从查询参数里读玩家昵称；空串回退到带 sid 前缀的默认名，并限制长度。 */
+    function resolveName(url: URL, sid: string): string {
+        const raw = (url.searchParams.get("name") ?? "").trim().slice(0, 12);
+        return raw || `修士${sid.slice(0, 4)}`;
+    }
+
+    /** 从查询参数里读灵根；非法或缺失回退到默认灵根。 */
+    function resolveRoot(url: URL): RootId {
+        const raw = url.searchParams.get("root");
+        return isRootId(raw) ? raw : DEFAULT_ROOT_ID;
+    }
+
+    /** SSE：用 sid 加入世界，先发一份 hello（当前快照），之后按 15 Hz 推。 */
+    function openStream(req: IncomingMessage, res: ServerResponse, url: URL): void {
+        const sid = (url.searchParams.get("sid") ?? "").trim().slice(0, 32) || `p-${crypto.randomUUID().slice(0, 8)}`;
+        const existing = world.players.find((player) => player.id === sid);
+        if (!existing) {
+            const name = resolveName(url, sid);
+            const rootId = resolveRoot(url);
+            const added = addPlayer(world, { id: sid, name, isBot: false, rootId });
+            if (!added) {
+                res.writeHead(409, { "content-type": "text/plain; charset=utf-8" });
+                res.end("room full");
+                return;
+            }
+        }
+
         res.writeHead(200, {
             "content-type": "text/event-stream; charset=utf-8",
             "cache-control": "no-cache, no-transform",
             connection: "keep-alive",
         });
-        res.write(`data: ${JSON.stringify({ type: "hello", tick, snapshot: snapshot(world), events: [] })}\n\n`);
+        res.write(
+            `data: ${JSON.stringify({ type: "hello", tick, selfId: sid, snapshot: snapshot(world), events: [] })}\n\n`
+        );
 
-        clients.add(res);
+        clients.set(res, sid);
         req.on("close", () => {
+            if (clients.get(res) !== sid) return;
             clients.delete(res);
+            const stillConnected = [...clients.values()].includes(sid);
+            if (!stillConnected) {
+                removePlayer(world, sid);
+                broadcast();
+            }
         });
     }
 
-    /** POST /api/input：读一条 Intent 应用到权威世界。 */
-    async function handleInput(req: IncomingMessage, res: ServerResponse): Promise<void> {
-        const intent = (await readJsonBody(req)) as Intent;
+    /** POST /api/input?sid=：读一条 Intent，用 sid 覆盖 playerId 后应用到权威世界。 */
+    async function handleInput(req: IncomingMessage, res: ServerResponse, url: URL): Promise<void> {
+        const sid = (url.searchParams.get("sid") ?? "").trim();
+        if (!sid) {
+            res.writeHead(400, { "content-type": "text/plain; charset=utf-8" });
+            res.end("missing sid");
+            return;
+        }
+        const raw = await readJsonBody(req).catch(() => null);
+        const candidate = raw && typeof raw === "object" ? { ...(raw as Record<string, unknown>), playerId: sid } : raw;
+        const intent = parseIntent(candidate);
+        if (!intent) {
+            res.writeHead(400, { "content-type": "text/plain; charset=utf-8" });
+            res.end("bad intent");
+            return;
+        }
         applyIntent(world, intent);
         res.writeHead(204).end();
     }
@@ -115,9 +177,9 @@ export function createAppServer(opts: AppOptions): AppHandle {
             JSON.stringify({
                 tick,
                 phase: world.phase,
-                score: world.score,
                 timeLeft: world.timeLeft,
                 clients: clients.size,
+                players: world.players.length,
             })
         );
     }
@@ -161,11 +223,11 @@ export function createAppServer(opts: AppOptions): AppHandle {
         const url = new URL(req.url ?? "/", "http://localhost");
 
         if (url.pathname === "/api/stream") {
-            openStream(req, res);
+            openStream(req, res, url);
             return;
         }
         if (url.pathname === "/api/input" && req.method === "POST") {
-            await handleInput(req, res);
+            await handleInput(req, res, url);
             return;
         }
         if (url.pathname === "/api/health") {
@@ -195,7 +257,7 @@ export function createAppServer(opts: AppOptions): AppHandle {
 
     function close(): Promise<void> {
         clearInterval(timer);
-        for (const client of clients) client.end();
+        for (const client of clients.keys()) client.end();
         clients.clear();
 
         if (!server) return Promise.resolve();

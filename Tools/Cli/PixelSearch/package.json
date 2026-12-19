@@ -1,0 +1,11 @@
+{
+  "name": "pixel-search-tool",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "QuickGameStudio 的 Pixel Search（pixel-search-zh）本地像素图检索 CLI 包装器",
+  "scripts": {
+    "typecheck": "node --check gen_pixel_assets.mjs && node --check pixel_check.mjs",
+    "build": "node --check gen_pixel_assets.mjs"
+  }
+}

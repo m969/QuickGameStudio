@@ -1,0 +1,11 @@
+时间: 2026-12-18T14:43:35.982Z
+预设: turnaround
+引擎: moss
+模型: moss_image_sft_int8_convrot.safetensors
+尺寸: 1024x576
+种子: 271
+采样: steps=25 cfg=2.5 sampler=er_sde scheduler=simple
+负向提示词:
+nsfw, worst quality, low quality, bad anatomy, deformed, blurry, text, letters, watermark, signature, logo, jpeg artifact, multiple panels, collage, cropped
+提示词:
+low poly game asset turnaround reference sheet, orthographic three-view: front view facing forward, side view facing right, back view arranged side by side, same height and proportions, aligned head and feet height, no perspective, full body, neutral pose, plain light gray background, flat even lighting, clean silhouette, no text, no labels, no grid, low poly mossy mountain spirit golem, bark and gray stone body with green moss patches and sprouting leaves, glowing green eyes, stubby arms and legs, game monster

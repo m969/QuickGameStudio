@@ -1,4 +1,6 @@
-# QuickGameStudio
+<h1 align="center">
+  <img src="./docs/assets/qgs-logo.png" alt="QuickGameStudio" width="380" />
+</h1>
 
 **快速开发小游戏**的组装式工作台。
 

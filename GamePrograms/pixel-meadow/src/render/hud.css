@@ -1,11 +1,11 @@
 /*
- * render · HUD 样式（像素原野 · 复古像素风）
+ * render · HUD 与界面样式（像素原野 · 术法大乱斗）
  *
  * 竖屏约定（TEMPLATE-SPEC §8.5）：
  *   - 根容器 100dvh，不用 100vh（移动端地址栏会顶掉底部）
  *   - 四周留 safe-area，刘海与手势条不挡内容
- *   - 三行 grid：顶部 HUD / 场景 / 底部提示，不靠绝对定位叠放
- *   - touch-action: none 只给画布，不掐死整页滚动
+ *   - 三行 grid：顶部 HUD / 场景 / 底部提示；固定层只给 HUD、技能条与触屏按钮
+ *   - touch-action: none 只给画布与触屏按钮，不掐死整页
  */
 :root {
     color-scheme: dark;
@@ -46,38 +46,37 @@ body {
     touch-action: none;
 }
 
-#hud {
-    grid-row: 1;
-    grid-column: 1;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 16px;
+/* 准星显示时隐藏画布系统指针，由 #crosshair 的 32px 像素准星接管；首次移动前仍可见系统指针。 */
+#game.crosshair-active {
+    cursor: none;
+}
+
+/* ---------- 鼠标准星（16×16 素材按最近邻放大到 32px，中心对准指针位置） ---------- */
+#crosshair {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
     pointer-events: none;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-shadow: 2px 2px 0 #080d12;
+    transform: translate(-50%, -50%);
+    image-rendering: pixelated;
+    filter: drop-shadow(2px 2px 0 rgba(8, 13, 18, 0.65));
 }
 
-#hud-score {
-    padding: 4px 10px;
-    background: #3b2a1a;
-    border: 3px solid #e8b84b;
-    box-shadow: 3px 3px 0 #080d12;
-    color: #ffe066;
+#crosshair[hidden] {
+    display: none;
 }
 
-#hud-timer {
-    margin-left: auto;
-    padding: 4px 10px;
-    background: #22352a;
-    border: 3px solid #7ec850;
-    box-shadow: 3px 3px 0 #080d12;
-    color: #b8f28b;
+#crosshair img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
 }
 
+/* ---------- 顶部经验 / 倒计时进度条 ---------- */
 #hud-bar {
     position: fixed;
     left: 0;
@@ -87,6 +86,7 @@ body {
     height: 6px;
     background: #080d12;
     border-bottom: 2px solid #3b2a1a;
+    pointer-events: none;
 }
 
 #hud-bar-fill {
@@ -97,12 +97,253 @@ body {
     transition: width 0.12s linear;
 }
 
+/* ---------- 顶部 HUD ---------- */
+#hud {
+    grid-row: 1;
+    grid-column: 1;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(140px, auto) 1fr minmax(150px, auto);
+    align-items: start;
+    gap: 10px;
+    padding: 12px 14px 0;
+    pointer-events: none;
+    text-shadow: 1px 1px 0 #080d12;
+}
+
+.hud-self {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.hud-root-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hud-root-icon {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    padding: 1px;
+    background: rgba(8, 13, 18, 0.72);
+    border: 2px solid #e8b84b;
+    box-shadow: 2px 2px 0 #080d12;
+    image-rendering: pixelated;
+    object-fit: contain;
+}
+
+#hud-root-element {
+    padding: 1px 5px;
+    background: rgba(8, 13, 18, 0.72);
+    border: 2px solid currentColor;
+    box-shadow: 2px 2px 0 #080d12;
+}
+
+#hud-root-name {
+    color: #ffe066;
+    font-size: 11px;
+}
+
+.hud-meter {
+    position: relative;
+    height: 16px;
+    background: #1a1418;
+    border: 2px solid #e8b84b;
+    box-shadow: 2px 2px 0 #080d12;
+    overflow: hidden;
+}
+
+.hud-meter > span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    transition: width 0.12s linear;
+}
+
+.hud-meter.hp > span {
+    background: linear-gradient(180deg, #9be86a, #5aa832);
+}
+
+.hud-meter.hp > span.low {
+    background: linear-gradient(180deg, #ff9b8a, #c94c3c);
+}
+
+.hud-meter.energy {
+    border-color: #6fd6ff;
+}
+
+.hud-meter.energy > span {
+    background: linear-gradient(180deg, #9be9ff, #3b8fc9);
+}
+
+.hud-meter.energy.ready {
+    border-color: #fff3b0;
+    box-shadow: 0 0 0 2px rgba(255, 243, 176, 0.28), 2px 2px 0 #080d12;
+}
+
+.hud-meter > b {
+    position: relative;
+    display: block;
+    padding: 1px 5px;
+    font-size: 10px;
+    line-height: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hud-timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding-top: 2px;
+}
+
+#hud-timer {
+    padding: 3px 10px;
+    background: #22352a;
+    border: 2px solid #7ec850;
+    box-shadow: 2px 2px 0 #080d12;
+    color: #b8f28b;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#hud-rule {
+    color: rgba(244, 241, 222, 0.72);
+    font-size: 10px;
+}
+
+.hud-rank {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    justify-self: end;
+    max-width: 220px;
+    min-width: 140px;
+}
+
+.rank-row {
+    display: grid;
+    grid-template-columns: 6px 12px minmax(56px, 1fr) auto auto;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    background: rgba(8, 13, 18, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 11px;
+    line-height: 14px;
+}
+
+.rank-row.self {
+    border-color: #fff3b0;
+    background: rgba(59, 42, 26, 0.86);
+}
+
+.rank-row.dead {
+    opacity: 0.55;
+}
+
+.rank-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--player-color, #fff);
+}
+
+.rank-emblem {
+    font-weight: 700;
+    text-align: center;
+}
+
+.rank-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #f4f1de;
+}
+
+.rank-kills {
+    color: #ffe066;
+    font-variant-numeric: tabular-nums;
+}
+
+.rank-deaths {
+    color: rgba(244, 241, 222, 0.6);
+    font-size: 10px;
+}
+
+/* ---------- 底部技能冷却条 ---------- */
+#hud-dock {
+    position: fixed;
+    left: 50%;
+    bottom: calc(46px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: max-content;
+    max-width: 94vw;
+    pointer-events: none;
+    font-size: 11px;
+    text-shadow: 1px 1px 0 #080d12;
+}
+
+.dock-item {
+    padding: 3px 7px;
+    background: rgba(8, 13, 18, 0.78);
+    border: 2px solid #3b8047;
+    box-shadow: 2px 2px 0 #080d12;
+    color: #f4f1de;
+    white-space: nowrap;
+}
+
+.dock-item b {
+    margin-left: 3px;
+    color: #b8f28b;
+    font-variant-numeric: tabular-nums;
+}
+
+.dock-item.cooling {
+    border-color: #5d6870;
+    opacity: 0.82;
+}
+
+.dock-item.cooling b {
+    color: #ffd166;
+}
+
+.dock-item.ready {
+    border-color: #fff3b0;
+}
+
+.dock-item.ready b {
+    color: #fff3b0;
+}
+
 #hint {
     grid-row: 3;
     grid-column: 1;
     z-index: 1;
     margin: 0;
-    padding: 10px 16px 14px;
+    padding: 8px 14px 12px;
     font-size: 11px;
     line-height: 1.5;
     color: rgba(244, 241, 222, 0.55);
@@ -110,18 +351,196 @@ body {
     pointer-events: none;
 }
 
+/* ---------- 触屏按钮（body.touch 时显示） ---------- */
+#touch-buttons {
+    display: none;
+    position: fixed;
+    right: calc(12px + env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 2;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+body.touch #touch-buttons {
+    display: flex;
+}
+
+body.touch #hint {
+    display: none;
+}
+
+body.touch #hud-dock {
+    left: calc(10px + env(safe-area-inset-left));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    transform: none;
+    justify-content: flex-start;
+    max-width: 48vw;
+}
+
+#touch-buttons button {
+    min-width: 50px;
+    min-height: 50px;
+    padding: 4px 8px;
+    border-radius: 0;
+    border: 3px solid #e8b84b;
+    background: rgba(8, 13, 18, 0.82);
+    box-shadow: 3px 3px 0 #080d12;
+    color: #ffe066;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    touch-action: none;
+}
+
+#touch-buttons #btn-fire {
+    min-width: 72px;
+    min-height: 72px;
+    border-color: #7ec850;
+    background: rgba(34, 53, 42, 0.9);
+    color: #b8f28b;
+    font-size: 14px;
+}
+
+#btn-dash {
+    border-color: #6fd6ff;
+    color: #c9f4ff;
+}
+
+#btn-ultimate {
+    border-color: #fff3b0;
+    color: #fff3b0;
+}
+
+/* ---------- 开始界面 ---------- */
+#start {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: radial-gradient(circle at 50% 35%, rgba(47, 107, 58, 0.92), rgba(8, 13, 18, 0.96));
+    overflow: auto;
+}
+
+#start[hidden] {
+    display: none;
+}
+
+.start-card {
+    width: min(760px, 100%);
+    padding: 18px 18px 14px;
+    background: rgba(8, 13, 18, 0.84);
+    border: 3px solid #e8b84b;
+    box-shadow: 6px 6px 0 #080d12;
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: rgba(244, 241, 222, 0.55);
+}
+
+#start h1 {
+    margin: 0 0 8px;
+    font-size: clamp(22px, 4vw, 34px);
+    color: #ffe066;
+    text-shadow: 3px 3px 0 #080d12;
+}
+
+.start-desc {
+    margin: 0 auto 14px;
+    max-width: 560px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: rgba(244, 241, 222, 0.82);
+}
+
+.root-picker {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.root-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 9px 10px;
+    border: 3px solid var(--root-color, #e8b84b);
+    background: rgba(8, 13, 18, 0.78);
+    box-shadow: 3px 3px 0 #080d12;
+    color: #f4f1de;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.root-card:hover {
+    background: rgba(34, 53, 42, 0.86);
+}
+
+.root-card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.root-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    padding: 2px;
+    border: 2px solid var(--root-color, #fff3b0);
+    background: rgba(255, 255, 255, 0.06);
+    image-rendering: pixelated;
+    object-fit: contain;
+}
+
+.root-card strong {
+    color: var(--root-color, #ffe066);
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.root-skill {
+    color: rgba(244, 241, 222, 0.76);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.start-tip {
+    margin: 12px 0 0;
+    font-size: 10px;
+    color: rgba(244, 241, 222, 0.56);
+}
+
+/* ---------- 结算层 ---------- */
 #over {
     position: fixed;
     inset: 0;
-    z-index: 2;
+    z-index: 4;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 14px;
-    background: rgba(8, 13, 18, 0.82);
+    padding: 20px;
+    background: rgba(8, 13, 18, 0.84);
     color: #b8f28b;
-    font-size: 15px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#over[hidden] {
+    display: none;
 }
 
 #over strong {
@@ -129,11 +548,67 @@ body {
     background: #22352a;
     border: 3px solid #e8b84b;
     box-shadow: 4px 4px 0 #080d12;
-    font-size: 28px;
+    font-size: clamp(22px, 4vw, 30px);
     font-weight: 800;
     color: #ffe066;
+    text-align: center;
 }
 
-#over[hidden] {
-    display: none;
+.over-rank {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: min(420px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.over-rank .rank-row {
+    grid-template-columns: 8px 14px minmax(80px, 1fr) auto auto;
+    padding: 5px 8px;
+    font-size: 12px;
+    line-height: 16px;
+}
+
+#over-tip {
+    color: rgba(244, 241, 222, 0.68);
+    font-size: 11px;
+}
+
+@media (max-width: 720px) {
+    #hud {
+        grid-template-columns: minmax(120px, 1fr) auto;
+        padding: 10px 10px 0;
+    }
+
+    .hud-timer {
+        grid-column: 2;
+        grid-row: 1;
+        align-items: flex-end;
+    }
+
+    .hud-rank {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: stretch;
+        max-width: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+
+    .rank-row {
+        grid-template-columns: 6px 10px auto auto;
+        flex: 1 1 46%;
+        font-size: 10px;
+    }
+
+    .rank-deaths {
+        display: none;
+    }
+
+    .root-picker {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }

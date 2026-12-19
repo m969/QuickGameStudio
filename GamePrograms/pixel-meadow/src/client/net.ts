@@ -4,13 +4,13 @@
  * 定位：client 层里唯一碰网络的文件。只在 `?net=server` 时启用。
  *
  * 协议（与 src/server/app.ts 对齐）：
- *   GET  /api/stream?sid=   SSE：hello（初始快照）→ snapshot（≤15 Hz，含 events）
- *   POST /api/input?sid=    单条 Intent
+ *   GET  /api/stream?sid=&name=&root=   SSE：hello（初始快照，含 selfId）→ snapshot（≤15 Hz，含 events）
+ *   POST /api/input?sid=                单条 Intent（服务端用 sid 绑定玩家身份）
  *
  * 设计要点：客户端不做预测，只按"收到快照的时间"做 alpha 插值——
  * 30 Hz 的模拟 + 15 Hz 的快照在 60/120 fps 屏幕上依然顺滑。
  */
-import type { GameEvent, Intent, Snapshot } from "../kernel/index.ts";
+import type { GameEvent, Intent, RootId, Snapshot } from "../kernel/index.ts";
 
 /** 一次快照采样的结果，字段与本地模式对齐，方便 main 用同一段渲染代码。 */
 export interface NetSample {
@@ -21,17 +21,30 @@ export interface NetSample {
 }
 
 export interface NetHandle {
+    /** 本连接在服务端世界里的玩家 id（等于 URL 上的 sid，连接建立前即可知道）。 */
+    selfId: string;
     send(intent: Intent): void;
-    /** 取当前插值状态；还没收到第二份快照时返回 null。 */
+    /** 取当前插值状态；还没收到首份快照时返回 null。 */
     sample(now: number): NetSample | null;
     close(): void;
 }
 
-/** 建立连接。默认同源，服务端在 4332 时由页面地址决定。 */
-export function connectServer(baseUrl: string = ""): NetHandle {
-    // 会话 id 只是服务端用来分组推送的标签，与玩法随机无关（玩法随机只走 world.rng）。
+/** SSE 载荷（hello / snapshot 都带 snapshot，hello 额外带 selfId）。 */
+interface StreamPayload {
+    type: string;
+    snapshot?: Snapshot;
+    events?: GameEvent[];
+    selfId?: string;
+}
+
+/** 建立连接：sid 由客户端生成，作为服务端玩家 id 与 SSE / 输入接口的绑定凭据。 */
+export function connectServer(opts: { rootId: RootId; name?: string; baseUrl?: string }): NetHandle {
+    const baseUrl = opts.baseUrl ?? "";
+    // 会话 id 只是服务端用来分组推送与绑定玩法的标签，与玩法随机无关（玩法随机只走 world.rng）。
     const sid = crypto.randomUUID().slice(0, 8);
-    const source = new EventSource(`${baseUrl}/api/stream?sid=${sid}`);
+    const query = new URLSearchParams({ sid, root: opts.rootId });
+    if (opts.name) query.set("name", opts.name);
+    const source = new EventSource(`${baseUrl}/api/stream?${query.toString()}`);
 
     let prev: Snapshot | null = null;
     let cur: Snapshot | null = null;
@@ -40,8 +53,8 @@ export function connectServer(baseUrl: string = ""): NetHandle {
     let interval = 1000 / 15;
 
     source.addEventListener("message", (event: MessageEvent<string>) => {
-        const payload = JSON.parse(event.data) as { type: string; snapshot?: Snapshot; events?: GameEvent[] };
-        if (payload.type !== "snapshot" || !payload.snapshot) return;
+        const payload = JSON.parse(event.data) as StreamPayload;
+        if ((payload.type !== "snapshot" && payload.type !== "hello") || !payload.snapshot) return;
 
         const now = performance.now();
         if (cur) {
@@ -80,5 +93,5 @@ export function connectServer(baseUrl: string = ""): NetHandle {
         source.close();
     }
 
-    return { send, sample, close };
+    return { selfId: sid, send, sample, close };
 }

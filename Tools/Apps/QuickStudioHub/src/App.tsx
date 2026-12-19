@@ -142,11 +142,14 @@ export default function App() {
   return (
     <main className="app">
       <header className="top">
-        <div>
-          <h1>QuickStudioHub</h1>
-          <p className="repo" title={overview.repo}>
-            仓库根：<code>{overview.repo}</code>
-          </p>
+        <div className="brand-block">
+          <span className="brand-mark">Q</span>
+          <div>
+            <h1>QuickStudioHub</h1>
+            <p className="repo" title={overview.repo}>
+              仓库根：<code>{overview.repo}</code>
+            </p>
+          </div>
         </div>
         <div className="top-actions">
           <button onClick={handlers.refresh} disabled={busy !== null}>
@@ -157,6 +160,16 @@ export default function App() {
           </button>
           <button className="primary" onClick={handlers.docs} disabled={busy !== null}>
             {busy === "docs" ? "派生中…" : "重新派生索引表"}
+          </button>
+          <button
+            className="theme-toggle"
+            type="button"
+            data-theme-toggle="1"
+            title="切换暗色 / 亮色主题"
+            aria-label="切换暗色 / 亮色主题"
+          >
+            <span className="theme-icon sun-icon" aria-hidden="true">☀</span>
+            <span className="theme-icon moon-icon" aria-hidden="true">☾</span>
           </button>
         </div>
       </header>

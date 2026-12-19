@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover：让 safe-area-inset-* 生效，刘海与手势条不挡 UI。 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0f17" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>灵械纪元</title>
+  </head>
+
+  <body>
+    <!-- 3D 画布：铺满视口，场景内容全在 src/render/scene.ts 里搭。 -->
+    <canvas id="game"></canvas>
+
+    <!-- 远端玩家名字牌：由 HUD 按相机投影逐帧定位。 -->
+    <div id="nameplates" aria-hidden="true"></div>
+    <div id="healthbars" aria-hidden="true"></div>
+    <div id="floats" aria-hidden="true"></div>
+
+    <!-- HUD 覆盖层：只展示 present 的 ViewModel，不写规则。 -->
+    <div id="hud-layer">
+      <header id="hud-top-left" class="hud-panel player-panel">
+        <div class="brand-row">
+          <span class="brand-mark">灵</span>
+          <div class="brand-copy">
+            <strong>灵械纪元</strong>
+            <span id="mode-text">单机开发模式</span>
+          </div>
+        </div>
+
+        <div class="player-head">
+          <strong id="player-name">无名修士</strong>
+          <span id="realm-name" class="realm-pill">练气一层</span>
+        </div>
+
+        <div class="bar hp-bar"><span id="hp-fill"></span></div>
+        <div class="bar-meta">
+          <span id="hp-text">130 / 130</span>
+          <span id="shield-text"></span>
+        </div>
+        <div class="bar shield-bar" id="shield-bar" hidden><span id="shield-fill"></span></div>
+
+        <div class="bar exp-bar"><span id="exp-fill"></span></div>
+        <div class="bar-meta">
+          <span id="exp-text">修为 0 / 70</span>
+          <span id="next-realm"></span>
+        </div>
+
+        <div class="cores-row">
+          <span class="cores-label">灵械核心</span>
+          <strong id="cores-text">0</strong>
+        </div>
+      </header>
+
+      <div id="hud-top-center">
+        <div class="tide-banner calm" id="tide-banner">
+          <span class="tide-dot"></span>
+          <strong id="tide-label">灵脉潮汐</strong>
+        </div>
+        <div id="tide-sub" class="tide-sub"></div>
+        <div id="boss-panel" class="boss-panel" hidden>
+          <div class="boss-head">
+            <span id="boss-name">陨星傀</span>
+            <span class="boss-tag">公共首领</span>
+          </div>
+          <div class="bar boss-bar"><span id="boss-fill"></span></div>
+        </div>
+        <div id="messages" class="messages"></div>
+      </div>
+
+      <aside id="hud-top-right">
+        <div class="hud-panel target-panel" id="target-panel" hidden>
+          <div class="panel-label">当前目标</div>
+          <div class="target-head">
+            <strong id="target-name">…</strong>
+            <span id="target-badge" class="target-badge" hidden>精英</span>
+            <span id="target-distance" class="target-distance">0m</span>
+          </div>
+          <div class="bar target-bar"><span id="target-fill"></span></div>
+          <div class="bar-meta">
+            <span id="target-hp-text">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="hud-panel module-panel">
+          <div class="panel-title-row">
+            <span class="panel-label">灵械装配</span>
+            <span id="module-slot-text" class="slot-count">0 / 2</span>
+          </div>
+          <div id="module-list" class="module-list"></div>
+        </div>
+      </aside>
+
+      <div id="gather-hint" class="gather-hint" hidden></div>
+
+      <footer id="hud-bottom">
+        <div id="skill-bar" class="skill-bar"></div>
+        <span id="hint-line" class="hint-line">WASD 移动 · 点击怪物锁定 · 1/2/3 施放功法 · E 采集灵机 · Tab 切换目标</span>
+      </footer>
+    </div>
+
+    <div id="net-banner" class="net-banner" hidden></div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>
